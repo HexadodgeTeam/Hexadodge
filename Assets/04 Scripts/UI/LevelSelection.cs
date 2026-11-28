@@ -81,6 +81,7 @@ public class LevelSelection : MonoBehaviour
     {
         UpdateMaterials();
         Refresh();
+        SoundManager.Instance.ClearSound();
         SoundManager.Instance.PlaySound("Ambiance");
     }
 
@@ -328,6 +329,12 @@ public class LevelSelection : MonoBehaviour
 
     public void SetFight()
     {
+        SoundManager.Instance.ClearSound();
+        SoundManager.Instance.PlaySound("Combat");
         FightDataTransfer.Instance.SetData(CurrentFight);
+    }
+    public void PlayHitSound()
+    {
+        SoundManager.Instance.PlaySound("Hit");
     }
 }

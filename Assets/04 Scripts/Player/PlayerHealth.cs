@@ -62,7 +62,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        
         if (IsInvincible) return;
+        if(SoundManager.Instance!=null)SoundManager.Instance.PlaySound("Hit");
         
         UIManager.Instance.OnHit();
         Health -= amount;

@@ -16,12 +16,19 @@ public class SoundManager : MonoBehaviour
    [SerializeField] private Sound[] SoundEffects;
    [SerializeField] private int PoolSize = 7;
    
-   private List<AudioSource> audioSources = new List<AudioSource>();
+   public List<AudioSource> audioSources = new List<AudioSource>();
    private Dictionary<string, AudioClip> soundsDictionary = new Dictionary<string, AudioClip>();
   private float globalVolume =  1.0f;
 
   public static SoundManager Instance {get; private set;}
 
+  public void ClearSound()
+  {
+     foreach (AudioSource source in audioSources) 
+     {
+        source.Stop();
+     }
+  }
   private void Awake()
   {
      if (Instance == null)
