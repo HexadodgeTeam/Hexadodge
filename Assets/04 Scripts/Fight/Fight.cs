@@ -71,6 +71,7 @@ public class Fight : AbstractFight
 
     private void EarnRewards()
     {
+        PlayerState.Instance.Fights[data].beaten = true;
         foreach (SkillData skill in data.skillRewards)
         {
             PlayerState.Instance.UpcomingSkills.Add(skill);
@@ -79,7 +80,6 @@ public class Fight : AbstractFight
         foreach (FightData fight in data.fightUnlocks)
         {
             PlayerState.Instance.Fights[fight].unlocked = true;
-            PlayerState.Instance.Fights[data].beaten = true;
         }
         
         PlayerState.Instance.SaveData();

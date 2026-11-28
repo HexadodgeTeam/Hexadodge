@@ -28,12 +28,6 @@ public class MainMenu : MonoBehaviour
         string playerName = PlayerIdentity.GetPseudo();
         if (playerName == "Joueur")
         {
-            PlayerIdentity.SetPseudo("JoueurET");
-            FightDataTransfer.Instance.SetData(tutorialFight);
-            SwitchToGame();
-        }
-        else if (playerName == "JoueurET")
-        {
             setPseudo.SetActive(true);
         }
         

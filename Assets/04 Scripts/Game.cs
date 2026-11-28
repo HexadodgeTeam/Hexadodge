@@ -57,6 +57,7 @@ public class Game : MonoBehaviour
         }
         fill.OnAttack();
         subRun.stockPallierSkill(skillIndex);
+        if(SoundManager.Instance != null)SoundManager.Instance.PlaySound("Swipe&Punch");
         player.AnimationTrigger("Attack");
         
         return true;

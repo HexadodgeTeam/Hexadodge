@@ -249,13 +249,13 @@ public class LevelSelection : MonoBehaviour
     }
     private void UpdateMaterials()
     {
-        int count = Mathf.Min(runtimeMats.Length, fights.Count);
+        int count = Mathf.Min(materialsToApply.Count, fights.Count);
         for (int i = 0; i < count; i++)
         {
             if (PlayerState.Instance.Fights.TryGetValue(fights[i], out var data))
             {
-                runtimeMats[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
-                runtimeMats[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
+                materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
+                materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
                 int[] levels = SlotLevels();
                 displayedLevels = levels;
             }
