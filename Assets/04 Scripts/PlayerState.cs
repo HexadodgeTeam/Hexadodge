@@ -29,6 +29,11 @@ public class PlayerState : MonoBehaviour
     private void LoadData()
     {
         SaveData saveData = SaveSystem.Load();
+        
+        ObtainedSkills.Clear();
+        EquippedSkills.Clear();
+        UpcomingSkills.Clear();
+        Fights.Clear();
 
         if (saveData.freshSave) // If fresh save, instantiate what must be instantiated.
         {
@@ -101,24 +106,22 @@ public class PlayerState : MonoBehaviour
     /// </summary>
     public void LoadFullSave()
     {
-        SaveData saveData = new SaveData
-        {
-            freshSave = false
-        };
+        ObtainedSkills.Clear();
+        EquippedSkills.Clear();
+        UpcomingSkills.Clear();
+        Fights.Clear();
 
-        foreach (SkillData skill in gameData.gameSkills) // All skills unlocked !!
+        foreach (SkillData skill in gameData.gameSkills) // All skills unlocked!!
         {
             ObtainedSkills.Add(skill);
         }
 
-        for (int i = 0; i < gameData.gameFights.Length; i++) // All fights unlocked !!
+        foreach (var fight in gameData.gameFights) // All fights unlocked!!
         {
-            FightData fight = gameData.gameFights[i];
-            Fights.Add(fight, saveData.fights[i]);
-            Fights[fight].unlocked = true;
+            Fights.Add(fight, new SaveData.FightSaveData{ unlocked = true });
         }
         
-        SaveSystem.Save(saveData);
+        SaveData();
         LoadData();
     }
 }

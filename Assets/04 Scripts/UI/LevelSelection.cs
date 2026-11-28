@@ -208,7 +208,7 @@ public class LevelSelection : MonoBehaviour
         isChanging = false;
     }
 
-    private void Refresh()
+    public void Refresh()
     {
         for (int i = 0; i < SlotCount; i++)
             rects[i].anchoredPosition = slots[i];
@@ -316,14 +316,14 @@ public class LevelSelection : MonoBehaviour
     private bool IsUnlocked(int level)
     {
         return level >= 0 && level < fights.Count &&
-               PlayerState.Instance.Fights.TryGetValue(fights[level], out var d) &&
+               PlayerState.Instance.Fights.TryGetValue(fights[level], out SaveData.FightSaveData d) &&
                d.unlocked;
     }
 
     private bool IsBeaten(int level)
     {
         return level >= 0 && level < fights.Count &&
-               PlayerState.Instance.Fights.TryGetValue(fights[level], out var d) &&
+               PlayerState.Instance.Fights.TryGetValue(fights[level], out SaveData.FightSaveData d) &&
                d.beaten;
     }
 
