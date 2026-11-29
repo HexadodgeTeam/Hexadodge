@@ -233,6 +233,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6178449192171375075}
+  - component: {fileID: 619999207550847703}
   m_Layer: 5
   m_Name: Parents_victory_screen
   m_TagString: Untagged
@@ -253,8 +254,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1254123141395634435}
-  - {fileID: 4530807364303608496}
   - {fileID: 2982203393710182190}
+  - {fileID: 4530807364303608496}
   - {fileID: 8048738680752712157}
   - {fileID: 3891783595801431243}
   m_Father: {fileID: 4431404620661150993}
@@ -264,6 +265,18 @@ RectTransform:
   m_AnchoredPosition: {x: -27.783295, y: -98.15546}
   m_SizeDelta: {x: 2042.6641, y: 2698.6572}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &619999207550847703
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6174213876147198835}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6350433206651444802
 GameObject:
   m_ObjectHideFlags: 0
@@ -462,9 +475,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -901,14 +914,6 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2134524247994591966, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.7393055
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134524247994591966, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 2.4848998
-      objectReference: {fileID: 0}
-    - target: {fileID: 2134524247994591966, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -955,6 +960,10 @@ PrefabInstance:
     - target: {fileID: 2134524247994591966, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700392712685672643, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
+      propertyPath: m_UpdateMode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8583712752040386120, guid: 642f8dc7574f29a4cb7a06e31c1595c5, type: 3}
       propertyPath: m_Name
