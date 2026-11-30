@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Rotate", menuName = "Scriptable Objects/Bullets/ThrowTransform/Rotate")]
+[CreateAssetMenu(fileName = "TTR_Name", menuName = "Scriptable Objects/Bullets/ThrowTransform/Rotate")]
 public class TTRotate : ThrowTransform
 {
     [Tooltip("Centre de la rotation.")]

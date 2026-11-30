@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "Cartesian", menuName = "Scriptable Objects/Bullets/Spawning/Cartesian")]
+[CreateAssetMenu(fileName = "BSC_Name", menuName = "Scriptable Objects/Bullets/Spawning/Cartesian")]
 public class BSCartesian : BulletSpawning
 {
     [Tooltip("Ensemble de positions où le bullet peut apparaître au hasard.")]

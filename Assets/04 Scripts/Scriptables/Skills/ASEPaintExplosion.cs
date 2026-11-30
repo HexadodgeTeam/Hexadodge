@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ASE_PaintExplosion", menuName = "Scriptable Objects/Skills/Active Effects/Paint Explosion")]
+[CreateAssetMenu(fileName = "ASE_PE_Name", menuName = "Scriptable Objects/Skills/Active Effects/Paint Explosion")]
 public class ASEPaintExplosion : ActiveSkillEffect
 {
     [SerializeField] private float radius;

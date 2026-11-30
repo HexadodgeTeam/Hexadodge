@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "Phase", menuName = "Scriptable Objects/Fight/Phase")]
+[CreateAssetMenu(fileName = "P_Name", menuName = "Scriptable Objects/Fight/Phase")]
 public class FightPhase : ScriptableObject, IGizmosDrawer
 {
     [Tooltip("La période utilisée pour les curves de la phase. Doit être supérieure à 0.\n" +

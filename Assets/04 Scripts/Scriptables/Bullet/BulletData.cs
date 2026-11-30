@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Bullet", menuName = "Scriptable Objects/Bullets/Bullet")]
+[CreateAssetMenu(fileName = "B_Name", menuName = "Scriptable Objects/Bullets/Bullet")]
 public class BulletData : ScriptableObject
 {
     public BulletTransform transform;
