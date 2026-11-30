@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
+    public readonly string Level = "MenuLevel";
+    
     public static PlayerState Instance;
 
     public GameData gameData;
@@ -123,5 +125,20 @@ public class PlayerState : MonoBehaviour
         
         SaveData();
         LoadData();
+    }
+
+    public int GetLevel()
+    {
+        if (!PlayerPrefs.HasKey(Level))
+        {
+            PlayerPrefs.SetInt(Level, 0);
+        }
+
+        return PlayerPrefs.GetInt(Level);
+    }
+
+    public void SetLevel(int lvl)
+    {
+        PlayerPrefs.SetInt(Level, lvl);
     }
 }

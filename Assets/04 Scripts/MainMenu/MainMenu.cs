@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,6 +12,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject setPseudo;
     [SerializeField] private SkillRewardMenu skillRewardMenu;
     [SerializeField] private LevelSelection levelSelection;
+    [SerializeField] private TextMeshProUGUI sensitivityText;
     
     private async void Start()
     {
@@ -53,5 +55,27 @@ public class MainMenu : MonoBehaviour
         yield return new WaitForSeconds(launchGameDelay);
         
         SceneManager.LoadScene(gameScene);
+    }
+
+    public void LoadFullSave()
+    {
+        PlayerState.Instance.LoadFullSave();
+    }
+
+    public void ResetSave()
+    {
+        PlayerState.Instance.ResetData();
+    }
+    
+    public void SetControlType(int value)
+    {
+        PlayerPrefs.SetInt("ControlType", value);
+    }
+    
+    public void UpdateSensitivity(float value)
+    {
+        PlayerPrefs.SetFloat("Sensitivity", value);
+        if (sensitivityText) sensitivityText.text = "Sensitivity: " + value.ToString("0.00");
+        PlayerInputHandler.PlayerSensitivity = value;
     }
 }

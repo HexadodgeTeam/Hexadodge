@@ -24,7 +24,6 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private List<GameObject> enemy = new();
     [SerializeField] private List<Image> materials = new();
     [SerializeField] private List<Material> materialsToApply = new();
-    [SerializeField] private List<FightData> fights = new();
     [SerializeField] private List<LeaderboardView> LeaderBoard = new();
     [SerializeField] private GameObject BG;
     [SerializeField] private TextMeshProUGUI ennemyName;
@@ -54,7 +53,8 @@ public class LevelSelection : MonoBehaviour
 
     private bool CanChange => !isChanging && rects != null && enemyAnim.Count > 0;
     private int FloorCount => Mathf.CeilToInt(enemyAnim.Count / (float)LevelsPerFloor);
-    private FightData CurrentFight => fights[currentLevel < fights.Count ? currentLevel : 0];
+    private FightData[] Fights => PlayerState.Instance.gameData.gameFights;
+    private FightData CurrentFight => Fights[currentLevel < Fights.Length ? currentLevel : 0];
     private int FloorSize(int floor) => Mathf.Clamp(enemyAnim.Count - floor * LevelsPerFloor, 1, LevelsPerFloor);
 
     private static Vector3 BgPosition(int floor) => new Vector3(0f, -floor * FloorHeight, 0f);
@@ -88,6 +88,8 @@ public class LevelSelection : MonoBehaviour
         Refresh();
         SoundManager.Instance.ClearSound();
         SoundManager.Instance.PlaySound("Ambiance");
+
+        ChangeSpecificLevel(PlayerState.Instance.GetLevel());
     }
 
     private void OnDestroy()
@@ -133,6 +135,7 @@ public class LevelSelection : MonoBehaviour
         BG.transform.position = BgPosition(actualFloor);
         ShowLeaderboard(currentLevel % LevelsPerFloor);
         Refresh();
+        PlayerState.Instance.SetLevel(lvl);
     }
 
     public void ChangeLevel(int dir)
@@ -255,10 +258,10 @@ public class LevelSelection : MonoBehaviour
     }
     private void UpdateMaterials()
     {
-        int count = Mathf.Min(materialsToApply.Count, fights.Count);
+        int count = Mathf.Min(materialsToApply.Count, Fights.Length);
         for (int i = 0; i < count; i++)
         {
-            if (PlayerState.Instance.Fights.TryGetValue(fights[i], out var data))
+            if (PlayerState.Instance.Fights.TryGetValue(Fights[i], out var data))
             {
                 materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
                 materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
@@ -289,6 +292,7 @@ public class LevelSelection : MonoBehaviour
 
         img.material = runtimeMats[level];
     }
+    
     private void SetController(Animator anim, int level)
     {
         if (level < 0 || level >= enemyAnim.Count || anim.runtimeAnimatorController == enemyAnim[level])
@@ -321,15 +325,15 @@ public class LevelSelection : MonoBehaviour
 
     private bool IsUnlocked(int level)
     {
-        return level >= 0 && level < fights.Count &&
-               PlayerState.Instance.Fights.TryGetValue(fights[level], out SaveData.FightSaveData d) &&
+        return level >= 0 && level < Fights.Length &&
+               PlayerState.Instance.Fights.TryGetValue(Fights[level], out SaveData.FightSaveData d) &&
                d.unlocked;
     }
 
     private bool IsBeaten(int level)
     {
-        return level >= 0 && level < fights.Count &&
-               PlayerState.Instance.Fights.TryGetValue(fights[level], out SaveData.FightSaveData d) &&
+        return level >= 0 && level < Fights.Length &&
+               PlayerState.Instance.Fights.TryGetValue(Fights[level], out SaveData.FightSaveData d) &&
                d.beaten;
     }
 
