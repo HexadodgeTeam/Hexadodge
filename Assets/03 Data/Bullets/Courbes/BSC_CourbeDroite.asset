@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 882d592421ce413bae0f5b9db6036b91, type: 3}
-  m_Name: BulletSpawning_CourbeDroite
+  m_Name: BSC_CourbeDroite
   m_EditorClassIdentifier: Assembly-CSharp::BSPosition
+  subSpawning: {fileID: 0}
   positions:
   - x:
       curve:
@@ -85,6 +86,8 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 2.2
         m_ConstantMax: 2.87
+  positionsXFromCount: 0
+  positionsYFromCount: 0
   rotations:
   - curve:
       m_Mode: 0
@@ -121,4 +124,5 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: -56.18
       m_ConstantMax: -90
+  rotationsFromCount: 0
   pairPositionWithRotation: 1

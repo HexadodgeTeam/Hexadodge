@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2545f9fcc63c4417a6b31c994301ff72, type: 3}
-  m_Name: BulletTransform_CoupVersLaDroite_StraightLine
+  m_Name: BTC_CoupVersLaDroite_StraightLine
   m_EditorClassIdentifier: Assembly-CSharp::BTGeneral
   period:
     curve:
@@ -31,7 +31,7 @@ MonoBehaviour:
       m_ConstantMin: 0
       m_ConstantMax: 0
   subTransform: {fileID: 11400000, guid: 83ea81456dd991b44b73468849e3c81e, type: 2}
-  subTransformPeriod:
+  subPeriodOverride:
     curve:
       m_Mode: 0
       m_CurveMultiplier: 0
@@ -86,7 +86,6 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
-  disableForwardSpeed: 1
   worldSpeed:
     x:
       curve:
@@ -124,7 +123,6 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: -4
-  disableWorldSpeed: 0
   playerFollowMultiplier:
     curve:
       m_Mode: 0
@@ -143,7 +141,6 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 0
-  disablePFM: 1
   rotationSpeed:
     curve:
       m_Mode: 0
@@ -162,7 +159,6 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 0
-  disableRotationSpeed: 1
   scale:
     x:
       curve:
@@ -218,4 +214,3 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 1
-  disableScale: 1

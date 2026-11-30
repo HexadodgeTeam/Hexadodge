@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 882d592421ce413bae0f5b9db6036b91, type: 3}
-  m_Name: "BulletSpawning_Laser_Arraign\xE9e"
+  m_Name: "BSC_Laser_Arraign\xE9e"
   m_EditorClassIdentifier: Assembly-CSharp::BSPosition
+  subSpawning: {fileID: 0}
   positions:
   - x:
       curve:
@@ -49,6 +50,8 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: -2.3
         m_ConstantMax: 2.3
+  positionsXFromCount: 0
+  positionsYFromCount: 0
   rotations:
   - curve:
       m_Mode: 0
@@ -67,4 +70,5 @@ MonoBehaviour:
         m_RotationOrder: 0
       m_ConstantMin: 0
       m_ConstantMax: -90
+  rotationsFromCount: 0
   pairPositionWithRotation: 1
