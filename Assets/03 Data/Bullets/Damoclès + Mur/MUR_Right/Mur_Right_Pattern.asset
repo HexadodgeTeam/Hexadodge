@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbab8d94972011544bcb0fd61bf3b71a, type: 3}
-  m_Name: Pattern
+  m_Name: Mur_Right_Pattern
   m_EditorClassIdentifier: Assembly-CSharp::BulletPattern
   period:
     curve:
@@ -31,9 +31,9 @@ MonoBehaviour:
       m_ConstantMin: 0
       m_ConstantMax: 0
   bulletThrows:
-  - bullet: {fileID: 11400000, guid: c424e682d3c361443ae716955476f281, type: 2}
+  - bullet: {fileID: 11400000, guid: e2a84cc0108986a4fb5ba413957b5f12, type: 2}
     throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: e4e87b343e692d841b651606bab921c1, type: 2}
+    spawn: {fileID: 11400000, guid: 803581354c904664eb271db1f114d908, type: 2}
     spawnCount:
       curve:
         m_Mode: 0
@@ -51,7 +51,7 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 5
     spawnPeriodOverride:
       curve:
         m_Mode: 0
@@ -72,6 +72,8 @@ MonoBehaviour:
         m_ConstantMax: 0
     mirrorX: 0
     mirrorY: 0
+    mirrorSpawnX: 0
+    mirrorSpawnY: 0
   throwInterval:
     curve:
       m_Mode: 0
@@ -89,4 +91,4 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0.8
+      m_ConstantMax: 4

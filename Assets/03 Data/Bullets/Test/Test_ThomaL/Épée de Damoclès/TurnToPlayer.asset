@@ -89,8 +89,8 @@ MonoBehaviour:
         m_ConstantMax: 0
   rotationSpeed:
     curve:
-      m_Mode: 0
-      m_CurveMultiplier: 0
+      m_Mode: 1
+      m_CurveMultiplier: 1
       m_CurveMin:
         serializedVersion: 2
         m_Curve: []
@@ -99,9 +99,45 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_CurveMax:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.4513818
+          value: 5.791397
+          inSlope: 20.47593
+          outSlope: 20.47593
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.09975763
+          outWeight: 0.10046195
+        - serializedVersion: 3
+          time: 0.76981866
+          value: 46.15907
+          inSlope: 91.28196
+          outSlope: 91.28196
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.26395908
+          outWeight: 0.1117883
+        - serializedVersion: 3
+          time: 1.0005136
+          value: 71.44606
+          inSlope: 147.49048
+          outSlope: 147.49048
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.11252127
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0
+      m_ConstantMax: 13
