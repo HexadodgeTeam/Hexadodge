@@ -64,8 +64,13 @@ public class BSCartesian : BulletSpawning
             {
                 Vector3 center = rect.Value.center;
                 Gizmos.DrawWireCube(center, rect.Value.size);
+
+                if (rect.Value.size == Vector2.zero)
+                {
+                    Gizmos.DrawSphere(center, 0.05f);
+                }
                 
-                if (pairPositionWithRotation && rotations[i].CanGizmo)
+                if ((rotations.Length == 1 || pairPositionWithRotation) && rotations[i].CanGizmo)
                 {
                     Gizmos.color = Color.blue;
                     (float, float) angleRange = rotations[i].GetAngleRange();
