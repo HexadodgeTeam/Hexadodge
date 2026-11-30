@@ -10,6 +10,7 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private Button nextButton;
     [SerializeField] private Button equipButton;
     [SerializeField] private Button closeButton;
+    [SerializeField] private GameObject revealButton;
     [SerializeField] private Image skillIcon;
     [SerializeField] private TMP_Text conditionField;
     [SerializeField] private TMP_Text rarityField;
@@ -55,6 +56,7 @@ public class SkillRewardMenu : MonoBehaviour
     {
         SetSkillVisibility(false);
         LoadReward(PlayerState.Instance.UpcomingSkills[0]);
+        revealButton.SetActive(true);
         
         nextButton.gameObject.SetActive(false);
     }

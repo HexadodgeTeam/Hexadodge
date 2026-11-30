@@ -5,6 +5,8 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerMovement))]
 public class Player : MonoBehaviour
 {
+    private static readonly int Death = Animator.StringToHash("Death");
+    
     public static Vector2 Pos;
     public static Vector2 Delta;
 
@@ -22,7 +24,8 @@ public class Player : MonoBehaviour
     {
         InitPaintAction();
         GetComponent<PlayerMovement>().Init(data.movementData);
-        GetComponentInChildren<PlayerHealth>().Init(data.healthData);
+        health.Init(data.healthData);
+        health.RegisterDeathAction(OnDeath);
     }
 
     public void InitPaintAction()
@@ -64,5 +67,15 @@ public class Player : MonoBehaviour
     public void AnimationTrigger(string trigger)
     {
         animator.SetTrigger(trigger);
+    }
+
+    private void OnDeath(Bullet bullet)
+    {
+        UIManager.Instance.Lose(this, bullet);
+    }
+
+    public void SetDeathLayer()
+    {
+        renderer.sortingLayerName = "DeathPlayer";
     }
 }
