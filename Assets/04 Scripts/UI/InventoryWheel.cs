@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class InventoryWheel : MonoBehaviour
 {
@@ -49,6 +50,20 @@ public class InventoryWheel : MonoBehaviour
     public float vitesseScrollEquip = -10;
     public Vector3 popScaleEquip;
     public float popRangeEquip;
+    [Header("Snap")]
+    public float snapIdleDelay = 0.12f;
+    public float snapSpeedThreshold = 0.02f;
+    public float snapDuration = 0.12f;
+
+    private class SnapState
+    {
+        public float lastValue;
+        public float idleTimer;
+        public Coroutine routine;
+    }
+
+    private readonly SnapState inventorySnap = new SnapState();
+    private readonly SnapState equipSnap = new SnapState();
 
     [Header("Animation de swap")]
     public float moveDuration = 0.15f;   
@@ -92,6 +107,9 @@ public class InventoryWheel : MonoBehaviour
 
         UpdateInventoryWheel();
         UpdateEquipmentWheel();
+        UpdateSnap(scrollbarInventaire, vitesseScroll, RotationInitialSlotInventaire[0], inventorySnap);
+        UpdateSnap(scrollbarEquipement, vitesseScrollEquip, RotationInitialItemEquipement[0], equipSnap);
+    
     }
     
     public void changeDesciptionFocus(bool isInventoryB)
@@ -485,6 +503,68 @@ public class InventoryWheel : MonoBehaviour
         if (sprite == null) sprite = emptySlotSprite;   
 
         if (image.sprite != sprite) image.sprite = sprite;
+    }
+    private static bool IsPointerHeld()
+    {
+       
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+            return true;
+
+        return false;
+    }
+    private const float SnapAngle = 7f;
+
+    private void UpdateSnap(Scrollbar scrollbar, float speed, float baseAngle, SnapState state)
+    {
+        if (state.routine != null)
+        {
+            if (!IsPointerHeld()) return;
+            StopCoroutine(state.routine);
+            state.routine = null;
+        }
+
+        float value = scrollbar.value;
+        float scrollSpeed = Mathf.Abs(value - state.lastValue) / Mathf.Max(Time.deltaTime, 0.0001f);
+        state.lastValue = value;
+
+        if (IsPointerHeld() || scrollSpeed > snapSpeedThreshold)
+        {
+            state.idleTimer = 0f;
+            return;
+        }
+
+        state.idleTimer += Time.deltaTime;
+        if (state.idleTimer < snapIdleDelay) return;
+
+        float angle = ComputeWheelAngle(scrollbar, speed, baseAngle);
+        float tmpBase = baseAngle;
+        NormalizeAngle(ref angle, ref tmpBase);
+        
+        float nearest = Mathf.Round(angle / SnapAngle) * SnapAngle;
+        float delta = nearest - angle;
+
+        if (Mathf.Abs(delta) < 0.2f) return;   
+
+        float target = Mathf.Clamp01(value + delta / (360f * speed));
+        state.routine = StartCoroutine(SnapRoutine(scrollbar, target, state));
+    }
+
+    private IEnumerator SnapRoutine(Scrollbar scrollbar, float target, SnapState state)
+    {
+        float start = scrollbar.value;
+        float elapsed = 0f;
+
+        while (elapsed < snapDuration)
+        {
+            elapsed += Time.deltaTime;
+            scrollbar.value = Mathf.Lerp(start, target, Mathf.SmoothStep(0f, 1f, elapsed / snapDuration));
+            yield return null;
+        }
+
+        scrollbar.value = target;
+        state.lastValue = target;
+        state.idleTimer = 0f;
+        state.routine = null;
     }
 }
 
