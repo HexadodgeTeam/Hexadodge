@@ -6,6 +6,8 @@ public class PlayerState : MonoBehaviour
     public readonly string Level = "MenuLevel";
     
     public static PlayerState Instance;
+    
+    [SerializeField] private PlayerMatColorReplacer matColorReplacer;
 
     public GameData gameData;
 
@@ -140,5 +142,10 @@ public class PlayerState : MonoBehaviour
     public void SetLevel(int lvl)
     {
         PlayerPrefs.SetInt(Level, lvl);
+    }
+
+    public void SetAccentColor(Color color)
+    {
+        matColorReplacer.ChangeColor(color);
     }
 }

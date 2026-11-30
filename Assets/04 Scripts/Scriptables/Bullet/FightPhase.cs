@@ -71,6 +71,7 @@ public class FightPhaseInstance
     public void Start()
     {
         Game.Instance.SetColor(_data.color, _data.gradient);
+        PlayerState.Instance.SetAccentColor(_data.color);
         _phaseStart = Game.ScaledTime;
         _phaseTime = 0f;
     }

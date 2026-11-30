@@ -29,6 +29,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private TextMeshProUGUI ennemyName;
     [SerializeField] private float changeSpeed;
     [SerializeField] private Button playButton;
+    [SerializeField] private Image playButtonImage;
 
     public int currentLevel = 0;
     public int previousLevel = 0;
@@ -163,6 +164,8 @@ public class LevelSelection : MonoBehaviour
         int entry = forward ? SlotRight : SlotLeft;
         SoundManager.Instance.PlaySound("Swipe");
         StartCoroutine(Transition(exit, entry, entry));
+        
+        PlayerState.Instance.SetLevel(currentLevel);
     }
 
     public void ChangeFloorL(int dir)
@@ -182,6 +185,8 @@ public class LevelSelection : MonoBehaviour
         int from = next ? SlotPrevFloor : SlotNextFloor;
         SoundManager.Instance.PlaySound("Swipe");
         StartCoroutine(Transition(exit, exit, from));
+        
+        PlayerState.Instance.SetLevel(currentLevel);
     }
 
     private IEnumerator Transition(int exitSlot, int entryIndex, int entryStartSlot)
@@ -226,6 +231,7 @@ public class LevelSelection : MonoBehaviour
 
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
+        playButtonImage.color = CurrentFight.FirstColor;
     }
     private int[] SlotLevels()
     {
