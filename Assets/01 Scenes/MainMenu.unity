@@ -354,6 +354,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1358792622}
+    - target: {fileID: 2687962669399714777, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: revealButton
+      value: 
+      objectReference: {fileID: 1461240621}
     - target: {fileID: 2711004290387429892, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_Controller
       value: 
@@ -690,6 +694,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: LevelSelection, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 9075478883457896225, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9075478883457896225, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: 6beaae2a090d7ba48aa16c16e23049e5, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -822,6 +834,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 146ff30353b948a4895bac1d97ed9844, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1 &1461240621 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1332240160147126936, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1479300499
 GameObject:
   m_ObjectHideFlags: 0
