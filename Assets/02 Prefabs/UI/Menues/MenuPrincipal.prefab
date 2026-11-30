@@ -5801,6 +5801,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 395741675765255992, guid: e162facc35e98554599be7e702191985, type: 3}
   m_PrefabInstance: {fileID: 4746482660943296437}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5229297703437455221 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 670146131643381952, guid: e162facc35e98554599be7e702191985, type: 3}
+  m_PrefabInstance: {fileID: 4746482660943296437}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &6003298824682794697 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1337257568634902908, guid: e162facc35e98554599be7e702191985, type: 3}
@@ -6064,6 +6075,10 @@ PrefabInstance:
       propertyPath: playButton
       value: 
       objectReference: {fileID: 2328723389541428967}
+    - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
+      propertyPath: playButtonImage
+      value: 
+      objectReference: {fileID: 5229297703437455221}
     - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
       propertyPath: enemy.Array.size
       value: 5

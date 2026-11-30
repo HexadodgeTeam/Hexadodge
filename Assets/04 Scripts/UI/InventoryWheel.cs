@@ -142,15 +142,7 @@ public class InventoryWheel : MonoBehaviour
     {
         if (isSwapping) return;
         StartCoroutine(SwapItemCoroutine());
-        for (int i = 0; i < 5; i++)
-        {
-            if (GetEquippedItem(i) == null)
-            {
-                print(i+1);
-                scrollbarEquipement.value = 0.1f+ 0.2f*(i+1);
-                return;
-            }
-        }
+        
         
     }
 
@@ -203,6 +195,15 @@ public class InventoryWheel : MonoBehaviour
             }
 
             isSwapping = false;
+        }
+        for (int i = 0; i < 5; i++)
+        {
+            if (GetEquippedItem(i) == null)
+            {
+                print(i+1);
+                scrollbarEquipement.value = 0.1f+ 0.2f*(i);
+                yield return null;
+            }
         }
     }
 
