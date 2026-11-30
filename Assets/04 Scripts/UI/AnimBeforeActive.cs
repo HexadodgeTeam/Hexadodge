@@ -17,6 +17,7 @@ public class AnimBeforeActive : MonoBehaviour
     [SerializeField] private Color32 inventoryButtonColorUnlock;
     private static List<SkillData> ObtainedSkills;
     private static List<SkillData> EquippedSkills;
+    public InventoryWheel inventoryWheel;
     public void StartWaitForAnim(bool forOpen)
     {
         StartCoroutine(WaitForAnim(forOpen));
@@ -25,12 +26,10 @@ public class AnimBeforeActive : MonoBehaviour
     public void OnEnable()
     {
         if (uiToActive != uiInventaire) return;
-        PlayerState state = PlayerState.Instance;
 
-        EquippedSkills = new List<SkillData>(state.EquippedSkills);
-        EquippedSkills.RemoveAll(s => s == null);
-        ObtainedSkills = state.ObtainedSkills.FindAll(s => s != null && !EquippedSkills.Contains(s));
-        if (ObtainedSkills.Count == 0)
+       
+
+        if (PlayerState.Instance.ObtainedSkills.Count + PlayerState.Instance.EquippedSkills.Count == 0)
         {
             inventoryButton.gameObject.GetComponent<Image>().color = inventoryButtonColorLock;
             inventoryButton.enabled = false;

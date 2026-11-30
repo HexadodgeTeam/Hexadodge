@@ -8,7 +8,7 @@ public class SkillData : ScriptableObject
   [TextArea] public string Description;
   public Sprite Icon;
   public string lore;
-  public string rarity;
+  public Rarity rarity;
   public Condition condition;
   
   [Tooltip("Palier de la compétence (commence à 1 pour le premier palier).\n" +
@@ -47,4 +47,19 @@ public class SkillData : ScriptableObject
       }
     }
   }
+}
+public enum Condition
+{
+  Pallier_01 = 1,
+  Pallier_02 = 2,
+  Pallier_03 = 3,
+  Die = 4,
+  TakeDammage = 5
+}
+public enum Rarity
+{
+  Neutre = 0,
+  Commun = 1,
+  Rare = 2,
+  Epique = 3
 }
