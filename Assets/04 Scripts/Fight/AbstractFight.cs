@@ -71,7 +71,7 @@ public abstract class AbstractFight : MonoBehaviour
         attackFx.SetTrigger(HitTriggers[skillIndex]);
         attackEvent.Invoke();
         int attackPower = _parameters.attackPowers[skillIndex] + _attackBonus;
-        if (damageText) damageText.text = attackPower.ToString();
+        if (damageText) damageText.text = $"-{attackPower}";
         UIManager.Instance.OnAttack();
         FillGrid.Instance.Active = false;
         StartCoroutine(AttackCoroutine(attackPower));
