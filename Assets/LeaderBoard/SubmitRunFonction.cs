@@ -65,10 +65,12 @@ public class SubmitRunFonction : MonoBehaviour
             break;
       }
 
-      if (timer < PlayerIdentity.Instance.pb[x])
+      if (x >= 0)
       {
-         PlayerIdentity.Instance.pb[x] = timer;
+         PlayerIdentity.Instance.SetPb(x, timer);
+         print("pb checked");
       }
+      LevelLeaderboard.SubmitRun(Lvl, timer, item, pallierSkillTime, restLife);
       LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
       forTimer._timer=-5;
    }

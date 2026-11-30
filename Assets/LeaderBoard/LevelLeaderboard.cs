@@ -49,7 +49,7 @@ public class LevelLeaderboard : MonoBehaviour
             ("attempts", PlayerPrefs.GetInt($"attempts_{levelId}", 0).ToString()),
             ("successes", PlayerPrefs.GetInt($"successes_{levelId}", 0).ToString()),
             ("equipment", EncodeItems(equippedItemIds)),
-            ("avatar", PlayerIdentity.GetAvatarId().ToString()),
+            ("avatar", PlayerIDPicture.GetAvatarId().ToString()),
             ("pseudo", PlayerIdentity.GetPseudo()), ("PallierSkillTime", PallierSkillTime), ("life", life.ToString())
         );
 

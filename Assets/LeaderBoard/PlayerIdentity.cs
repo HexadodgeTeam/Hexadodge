@@ -4,12 +4,14 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 using TaloGameServices;
+using System.Globalization;
+using System.Linq;  
 
 public class PlayerIdentity : MonoBehaviour
 {
     const string GuidKey   = "device_guid";
     const string PseudoKey = "pseudo";
-    const string AvatarKey = "avatar";
+    const string PbKey = "pb";
 
     public static PlayerIdentity Instance { get; private set; }
     static Task initTask;
@@ -22,23 +24,57 @@ public class PlayerIdentity : MonoBehaviour
     [Header("Menu de choix de la pdp")]
     public Button[] choiceButtons;
     public Image preview;
-
-    void Awake()
+    
+    public void SavePb()
     {
-        Instance = this;
+        string data = string.Join(";", pb.Select(v => v.ToString(CultureInfo.InvariantCulture)));
+        PlayerPrefs.SetString(PbKey, data);
+        PlayerPrefs.Save();
+    }
+    public void LoadPb()
+    {
+        pb.Clear();
+
+        string data = PlayerPrefs.GetString(PbKey, "");
+        if (!string.IsNullOrEmpty(data))
+        {
+            foreach (string s in data.Split(';'))
+            {
+                if (float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out float v))
+                    pb.Add(v);
+            }
+        }
+
+        while (pb.Count < 6) pb.Add(999999f); 
+    }
+    public void Awake()
+    {
+        if (Instance)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            DontDestroyOnLoad(gameObject);
+            Instance = this;
+            LoadPb();
+        }
+    }
+    public void SetPb(int levelIndex, float time)
+    {
+        while (pb.Count <= levelIndex) pb.Add(0f);
+
+        if (pb[levelIndex] <= 0f || time < pb[levelIndex])
+        {
+            pb[levelIndex] = time;
+            SavePb();
+        }
     }
 
     async void Start()
     {
         await Init();
         if (this == null) return;
-
-        for (int i = 0; i < choiceButtons.Length; i++)
-        {
-            int id = i;
-            choiceButtons[i].onClick.AddListener(() => Choose(id));
-        }
-        RefreshPreview();
     }
 
     public static Task Init()
@@ -62,35 +98,5 @@ public class PlayerIdentity : MonoBehaviour
     {
         var result = await Talo.CurrentPlayer.SetProp(PseudoKey, pseudo);
         return result.RejectedProps.Length == 0;
-    }
-
-    public static async Task SetAvatarId(int id)
-    {
-        await Talo.CurrentPlayer.SetProp(AvatarKey, id.ToString());
-    }
-
-
-    public static int GetAvatarId()
-    {
-        int.TryParse(Talo.CurrentPlayer.GetProp(AvatarKey, "0"), out int id);
-        return id;
-    }
-
-    public static Sprite GetAvatarSprite(int id)
-    {
-        var sprites = Instance != null ? Instance.avatarSprites : null;
-        return sprites != null && id >= 0 && id < sprites.Length ? sprites[id] : null;
-    }
-
-    async void Choose(int id)
-    {
-        await SetAvatarId(id);
-        RefreshPreview();
-    }
-
-    void RefreshPreview()
-    {
-        if (preview == null) return;
-        preview.sprite = GetAvatarSprite(GetAvatarId());
     }
 }

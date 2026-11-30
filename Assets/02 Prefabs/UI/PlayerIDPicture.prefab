@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2097066425684866676
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1387416364526785849}
+  - component: {fileID: 7227664694927598548}
+  m_Layer: 0
+  m_Name: PlayerIDPicture
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1387416364526785849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097066425684866676}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.05668, y: 2.86423, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7227664694927598548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2097066425684866676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63ee136760575424db0bfff71ee67c0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerIDPicture
+  avatarSprites:
+  - {fileID: 8710790205098349949, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -4839770532842653935, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -9099376002849797981, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 1713061946218084892, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 5065538612734893647, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -7875609199781220563, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 4235765812236822988, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  choiceButtons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  preview: {fileID: 0}

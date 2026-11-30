@@ -48,7 +48,7 @@ public class LeaderboardView : MonoBehaviour
         int fails = Mathf.Max(0, attempts - successes);
 
         
-        var avatar = PlayerIdentity.GetAvatarSprite(row.avatarId);
+        var avatar = PlayerIDPicture.GetAvatarSprite(row.avatarId);
         avatarImages[i].sprite = avatar;
         avatarImages[i].enabled = avatar != null;
 

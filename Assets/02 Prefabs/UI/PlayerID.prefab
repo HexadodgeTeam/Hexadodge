@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4946783823312408302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9038791204786850356}
+  - component: {fileID: 6946110244059541675}
+  m_Layer: 0
+  m_Name: PlayerID
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9038791204786850356
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4946783823312408302}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.54893, y: 20.45524, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6946110244059541675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4946783823312408302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a1e1a6ce177a6341b92c74c653c80dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerIdentity
+  pb:
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  - 999999
+  avatarSprites:
+  - {fileID: 8710790205098349949, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 5065538612734893647, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -7875609199781220563, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -9099376002849797981, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: -4839770532842653935, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 1713061946218084892, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  - {fileID: 4235765812236822988, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
+  choiceButtons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  preview: {fileID: 0}

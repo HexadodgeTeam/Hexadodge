@@ -60,6 +60,8 @@ public class LevelSelection : MonoBehaviour
 
     private static Vector3 BgPosition(int floor) => new Vector3(0f, -floor * FloorHeight, 0f);
 
+    public TextMeshProUGUI pb;
+
     public void SetCanInteract()
     {
         canInteract = true;
@@ -85,11 +87,14 @@ public class LevelSelection : MonoBehaviour
 
     private void Start()
     {
+        PlayerIdentity.Instance.LoadPb();
         UpdateMaterials();
         Refresh();
         SoundManager.Instance.ClearSound();
         SoundManager.Instance.PlaySound("Ambiance");
-
+        if (PlayerIdentity.Instance.pb[currentLevel] < 999999)
+            pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
+        else pb.text = "No PB";
         ChangeSpecificLevel(PlayerState.Instance.GetLevel());
     }
 
@@ -229,6 +234,9 @@ public class LevelSelection : MonoBehaviour
 
         RefreshMatAnim();
 
+        if (PlayerIdentity.Instance.pb[currentLevel] < 999999)
+            pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
+        else pb.text = "No PB";
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
         playButtonImage.color = CurrentFight.FirstColor;
