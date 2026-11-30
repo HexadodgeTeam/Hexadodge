@@ -271,7 +271,7 @@ public class LevelSelection : MonoBehaviour
             
         }
     }
-    private void LateUpdate()
+   /* private void LateUpdate()
     {
         if (displayedLevels == null) return;
 
@@ -280,17 +280,17 @@ public class LevelSelection : MonoBehaviour
             int level = displayedLevels[i];
             if (level < 0 || level >= runtimeMats.Length) continue;
 
-            if (materials[i].material != runtimeMats[level])
-                materials[i].material = runtimeMats[level];
+            if (materials[i].material != materialsToApply[level])
+                materials[i].material = materialsToApply[level];
         }
-    }
+    }*/
 
     private void SetMaterial(Image img, int level)
     {
-        if (level < 0 || level >= runtimeMats.Length)
+        if (level < 0 || level >= materialsToApply.Count)
             return;
 
-        img.material = runtimeMats[level];
+        img.material = materialsToApply[level];
     }
     
     private void SetController(Animator anim, int level)
