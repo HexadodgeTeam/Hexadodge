@@ -36,6 +36,7 @@ public class LevelSelection : MonoBehaviour
     public int actualFloor = 0;
     public bool isOpen = false;
     public Material[] runtimeMats;
+    public bool canInteract = true;
 
     private RectTransform[] rects;
     private Animator[] anims;
@@ -58,6 +59,10 @@ public class LevelSelection : MonoBehaviour
 
     private static Vector3 BgPosition(int floor) => new Vector3(0f, -floor * FloorHeight, 0f);
 
+    public void SetCanInteract()
+    {
+        canInteract = true;
+    }
     private void Awake()
     {
         if (enemy.Count < SlotCount || enemyanimator.Count < SlotCount || materials.Count < SlotCount)
@@ -94,6 +99,7 @@ public class LevelSelection : MonoBehaviour
 
     private void Update()
     {
+        if (!canInteract)return;
         if (isOpen || Touchscreen.current == null)
             return;
 

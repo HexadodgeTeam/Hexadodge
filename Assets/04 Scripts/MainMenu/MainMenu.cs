@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private FightData tutorialFight;
     [SerializeField] private GameObject setPseudo;
     [SerializeField] private SkillRewardMenu skillRewardMenu;
+    [SerializeField] private LevelSelection levelSelection;
     
     private async void Start()
     {
@@ -29,6 +30,7 @@ public class MainMenu : MonoBehaviour
         if (playerName == "Joueur")
         {
             setPseudo.SetActive(true);
+            levelSelection.canInteract = false;
         }
         
         HandleSkillRewards();
