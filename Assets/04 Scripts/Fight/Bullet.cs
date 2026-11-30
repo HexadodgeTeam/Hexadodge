@@ -25,6 +25,7 @@ public class Bullet : MonoBehaviour
     private float _t;
     private Coroutine _releaseRoutine;
     private bool _colliderOn;
+    private bool _activeRenderer = true;
     
     // Bullet pattern variables.
     private (bool x, bool y) _mirror;
@@ -85,7 +86,7 @@ public class Bullet : MonoBehaviour
     {
         _age += Game.DeltaTime;
         _t = _age / _lifetime;
-        
+
         UpdateColliders();
         UpdateAnimation();
     }
@@ -97,6 +98,8 @@ public class Bullet : MonoBehaviour
 
     private void UpdateAnimation()
     {
+        if (!_activeRenderer) return;
+        
         spriteRenderer.color = _animation.GetColor(_t);
         
         if (_data.animation.enableSpriteOverLifetime) spriteRenderer.sprite = _animation.GetSpriteOverLifetime(_t);
@@ -169,10 +172,12 @@ public class Bullet : MonoBehaviour
         
         if (!playerHealth.IsInvincible)
         {
+            bool playerDied = false;
+            
             switch (_data.properties.impactType)
             {
                 case BulletProperties.ImpactType.Damage:
-                    playerHealth.TakeDamage(_properties.ImpactPower.Eval(_t));
+                    playerDied = playerHealth.TakeDamage(_properties.ImpactPower.Eval(_t), this);
                     break;
                 case BulletProperties.ImpactType.Heal:
                     playerHealth.Heal(_properties.ImpactPower.Eval(_t));
@@ -182,7 +187,9 @@ public class Bullet : MonoBehaviour
             if (_data.properties.destroyOnImpact)
             {
                 StopCoroutine(_releaseRoutine);
-                Die();
+                
+                if (!playerDied) // Leave bullet if player death (for death animation).
+                    Die();
             }
         }
     }
@@ -199,5 +206,14 @@ public class Bullet : MonoBehaviour
     {
         Gizmos.color = Color.blue;
         Gizmos.DrawLine(transform.position, transform.position + transform.right * 0.2f);
+    }
+
+    public void SetDeathLayer(float opacity)
+    {
+        _activeRenderer = false;
+        spriteRenderer.sortingLayerName = "DeathBullet";
+        Color bulletColor = spriteRenderer.color;
+        bulletColor.a = opacity;
+        spriteRenderer.color = bulletColor;
     }
 }

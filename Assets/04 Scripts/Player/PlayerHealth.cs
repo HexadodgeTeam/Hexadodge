@@ -18,6 +18,7 @@ public class PlayerHealth : MonoBehaviour
     public int _health;
     private float _invincibilityTimer = 0f;
     private Color _color;
+    private Action<Bullet> _onDeath;
 
     public bool IsInvincible => _invincibilityTimer > 0f;
     private int Health
@@ -27,11 +28,6 @@ public class PlayerHealth : MonoBehaviour
         {
             _health = Mathf.Clamp(value, 0, _data.maxHealth);
             UIManager.Instance.healthUI?.Refresh(_health, _color);
-            
-            if (_health <= 0)
-            {
-                Die();
-            }
         }
     }
 
@@ -60,16 +56,23 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int amount)
+    public bool TakeDamage(int amount, Bullet bullet)
     {
+        if (IsInvincible) return false;
         
-        if (IsInvincible) return;
-        if(SoundManager.Instance!=null)SoundManager.Instance.PlaySound("Hit");
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Hit");
         
         UIManager.Instance.OnHit();
         Health -= amount;
         
         _invincibilityTimer = _data.invincibilityCooldown;
+        
+        if (_health <= 0)
+        {
+            Die(bullet);
+        }
+        
+        return Health <= 0;
     }
 
     public void Heal(int amount)
@@ -77,8 +80,13 @@ public class PlayerHealth : MonoBehaviour
         Health += amount;
     }
 
-    private void Die()
+    public void RegisterDeathAction(Action<Bullet> action)
     {
-        UIManager.Instance.GameOver(false);
+        _onDeath += action;
+    }
+
+    private void Die(Bullet bullet)
+    {
+        _onDeath?.Invoke(bullet);
     }
 }

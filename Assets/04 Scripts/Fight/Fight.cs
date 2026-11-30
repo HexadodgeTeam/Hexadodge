@@ -65,7 +65,7 @@ public class Fight : AbstractFight
         }
         else
         {
-            UIManager.Instance.GameOver(true);
+            UIManager.Instance.Win();
         }
     }
 

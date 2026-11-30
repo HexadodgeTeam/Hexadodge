@@ -152,7 +152,7 @@ public class FightTest : AbstractFight
 
     public override void WinFight()
     {
-        UIManager.Instance.GameOver(true);
+        UIManager.Instance.Win();
     }
 
     public override void SetTransfer()
