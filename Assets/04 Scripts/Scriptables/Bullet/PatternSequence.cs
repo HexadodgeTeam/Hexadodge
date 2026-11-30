@@ -38,7 +38,7 @@ public class PatternSequenceInstance
     private readonly AnimTriggerTimeline[] _animTriggers;
     private readonly int[] _animTriggersHash;
     private readonly Action<int> _animTriggerAction;
-    private bool _clearBulletsOnEnd;
+    private readonly bool _clearBulletsOnEnd;
 
     public PatternSequenceInstance(PatternSequence data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction)
     {

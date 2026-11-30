@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -11,9 +12,19 @@ public class FightPhase : ScriptableObject, IGizmosDrawer
     
     [Tooltip("Les séquences qui se succèdent jusqu'à la prochaine phase.")]
     [SerializeField] internal PatternSequence[] sequences;
+    
+    [Tooltip("Ces séquences ne se jouent qu'une seule fois.")]
+    [SerializeField] internal PatternSequence[] oneTimeSequences;
+    
+    [Tooltip("Est-ce que ces séquences se jouent au début ?")]
+    [SerializeField] internal bool oneTimeSequencesOnStart;
 
     [Tooltip("Si les séquences s'enchaînent de manière aléatoire.")]
     [SerializeField] internal bool randomOrder = true;
+
+    [Tooltip("Si randomOrder est activé, est-ce que les séquences se jouent par cycle (toutes les séquences se jouent" +
+             " avant qu'une répétition puisse avoir lieu.")]
+    [SerializeField] internal bool randomCycle = false;
     
     [Tooltip("Supposant que Random Order = true, si une même séquence peut s'enchaîner plus d'une fois d'affilée.")]
     [SerializeField] internal bool randomSequenceCanRepeat = false;
@@ -39,33 +50,64 @@ public class FightPhase : ScriptableObject, IGizmosDrawer
         {
             sequence?.OnDrawGizmos();
         }
+
+        if (oneTimeSequences == null) return;
+        foreach (PatternSequence sequence in oneTimeSequences)
+        {
+            sequence?.OnDrawGizmos();
+        }
     }
 }
 
 public class FightPhaseInstance
 {
     private readonly FightPhase _data;
-    private readonly PatternSequenceInstance[] _sequenceInstances;
+
+    private readonly PatternSequenceInstance[] _allSequences;
+    private readonly int _normalCount;
+    private readonly bool[] _consumed;
+
+    private readonly Queue<int> _startQueue = new();
+    private readonly List<int> _cycle = new();
+    private readonly List<int> _candidates = new();
+
+    private int _orderCursor;
+    private int _lastSequenceIndex = -1;
+    private int _currentSequenceIndex;
+
     private FloatCurveInstance _periodInstance;
     private FloatCurveInstance _waitBetweenSequenceInstance;
 
     private float _phaseStart = 0f;
     private float _phaseTime;
-    private int _currentSequenceIndex;
     private float _waitTimer = 0f;
     private bool _isWaiting = false;
 
     public FightPhaseInstance(FightPhase data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction)
     {
         _data = data;
-        _sequenceInstances = new PatternSequenceInstance[_data.sequences.Length];
-        for (int i = 0; i < _data.sequences.Length; i++)
+
+        _normalCount = _data.sequences.Length;
+        int oneTimeCount = _data.oneTimeSequences?.Length ?? 0;
+
+        _allSequences = new PatternSequenceInstance[_normalCount + oneTimeCount];
+        _consumed = new bool[_allSequences.Length];
+
+        for (int i = 0; i < _normalCount; i++)
         {
-            _sequenceInstances[i] = _data.sequences[i].Instance(animTriggerAction, spawnAction);
+            _allSequences[i] = _data.sequences[i].Instance(animTriggerAction, spawnAction);
         }
+        for (int i = 0; i < oneTimeCount; i++)
+        {
+            if (_data.oneTimeSequences != null)
+                _allSequences[_normalCount + i] = _data.oneTimeSequences[i].Instance(animTriggerAction, spawnAction);
+        }
+
         _periodInstance = _data.period.Instance();
         _waitBetweenSequenceInstance = _data.waitBetweenSequence.Instance();
-        _currentSequenceIndex = _data.randomOrder ? Random.Range(0, _data.sequences.Length) : 0;
+
+        if (_data.oneTimeSequencesOnStart) BuildStartQueue();
+        _currentSequenceIndex = PickNext();
     }
 
     public void Start()
@@ -84,10 +126,12 @@ public class FightPhaseInstance
         }
         else
         {
+            if (_currentSequenceIndex < 0) return; // Nothing left to play.
+
             _phaseTime = Game.ScaledTime - _phaseStart;
             float time01 = Mathf.Clamp01(_phaseTime / _periodInstance);
         
-            PatternSequenceInstance currentSequence = _sequenceInstances[_currentSequenceIndex];
+            PatternSequenceInstance currentSequence = _allSequences[_currentSequenceIndex];
         
             if (_isWaiting)
             {
@@ -102,7 +146,9 @@ public class FightPhaseInstance
                 _isWaiting = true;
                 _waitTimer = _waitBetweenSequenceInstance.Eval(time01);
                 currentSequence.ReRoll();
-                GetNextSequenceIndex();
+
+                _lastSequenceIndex = _currentSequenceIndex;
+                _currentSequenceIndex = PickNext();
             }
         }
     }
@@ -112,35 +158,129 @@ public class FightPhaseInstance
         if (_data.clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
     }
 
-    private void GetNextSequenceIndex()
-    {
-        if (!_data.randomOrder)
-        {
-            _currentSequenceIndex = (_currentSequenceIndex + 1) % _data.sequences.Length;
-        }
-        else
-        {
-            if (!_data.randomSequenceCanRepeat)
-            {
-                if (_data.sequences.Length <= 1) return;
-                int random = Random.Range(0, _data.sequences.Length - 1);
-                if (random == _currentSequenceIndex) random++;
-                _currentSequenceIndex = random;
-            }
-            else
-            {
-                _currentSequenceIndex = Random.Range(0, _data.sequences.Length);
-            }
-        }
-    }
-
     public void ReRoll()
     {
-        foreach (PatternSequenceInstance sequence in _sequenceInstances)
+        foreach (PatternSequenceInstance sequence in _allSequences)
         {
             sequence.ReRoll();
         }
         _periodInstance.ReRoll();
         _waitBetweenSequenceInstance.ReRoll();
+    }
+    
+    // Returns the index of the next sequence to play (-1 if none).
+    private int PickNext()
+    {
+        // One-time sequences required on start come first.
+        if (_startQueue.Count > 0) return _startQueue.Dequeue();
+
+        if (!_data.randomOrder) return PickOrdered();
+        return _data.randomCycle ? PickFromCycle() : PickRandom();
+    }
+
+    private void BuildStartQueue()
+    {
+        _candidates.Clear();
+        
+        for (int i = _normalCount; i < _allSequences.Length; i++)
+        {
+            _candidates.Add(i);
+        }
+
+        // Shuffle if order is random.
+        if (_data.randomOrder) Shuffle(_candidates);
+
+        foreach (int index in _candidates)
+        {
+            _startQueue.Enqueue(index);
+        }
+    }
+
+    private bool IsAvailable(int index)
+    {
+        if (index < _normalCount) return true;
+        
+        return !_data.oneTimeSequencesOnStart && !_consumed[index];
+    }
+
+    private int Take(int index)
+    {
+        if (index >= _normalCount) _consumed[index] = true;
+        
+        return index;
+    }
+
+    private void CollectAvailable(List<int> into)
+    {
+        into.Clear();
+        for (int i = 0; i < _allSequences.Length; i++)
+        {
+            if (IsAvailable(i)) into.Add(i);
+        }
+    }
+
+    private int PickOrdered()
+    {
+        int total = _allSequences.Length;
+        
+        for (int i = 0; i < total; i++)
+        {
+            int index = _orderCursor;
+            _orderCursor = (_orderCursor + 1) % total;
+            
+            if (IsAvailable(index))
+                return Take(index);
+        }
+        
+        return -1;
+    }
+
+    private int PickRandom()
+    {
+        CollectAvailable(_candidates);
+        
+        if (_candidates.Count == 0) return -1;
+
+        if (!_data.randomSequenceCanRepeat && _candidates.Count > 1)
+        {
+            _candidates.Remove(_lastSequenceIndex);
+        }
+
+        return Take(_candidates[Random.Range(0, _candidates.Count)]);
+    }
+
+    private int PickFromCycle()
+    {
+        if (_cycle.Count == 0) RefillCycle();
+        if (_cycle.Count == 0) return -1;
+
+        int last = _cycle.Count - 1;
+        int index = _cycle[last];
+        
+        _cycle.RemoveAt(last);
+        
+        return Take(index);
+    }
+
+    private void RefillCycle()
+    {
+        CollectAvailable(_cycle);
+        Shuffle(_cycle);
+
+        int next = _cycle.Count - 1;
+        if (!_data.randomSequenceCanRepeat && next > 0 && _cycle[next] == _lastSequenceIndex)
+        {
+            int swap = Random.Range(0, next);
+            (_cycle[next], _cycle[swap]) = (_cycle[swap], _cycle[next]);
+        }
+    }
+
+    private static void Shuffle(List<int> list)
+    {
+        for (int i = list.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            (list[i], list[j]) = (list[j], list[i]);
+        }
     }
 }
