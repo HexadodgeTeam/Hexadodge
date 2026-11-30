@@ -47,6 +47,7 @@ public class MainMenu : MonoBehaviour
 
     public void SwitchToGame()
     {
+        PlayerState.Instance.SetAccentColor(FightDataTransfer.Instance.fightData.FirstColor);
         StartCoroutine(LaunchGame());
     }
 

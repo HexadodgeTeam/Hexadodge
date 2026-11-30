@@ -234,6 +234,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1160961690 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5229297703437455221, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!4 &1180531564 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6957539799602483105, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
@@ -346,6 +357,10 @@ PrefabInstance:
       propertyPath: sensitivityText
       value: 
       objectReference: {fileID: 1198907819}
+    - target: {fileID: 2010000011509117610, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: playerMatColorReplacer
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2241036390025319145, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[3].m_Target
       value: 
@@ -458,6 +473,10 @@ PrefabInstance:
       propertyPath: BG
       value: 
       objectReference: {fileID: 907757976}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: playButtonImage
+      value: 
+      objectReference: {fileID: 1160961690}
     - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: 'enemyAnim.Array.data[6]'
       value: 
@@ -650,6 +669,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 509569022}
+    - target: {fileID: 6336205686751517187, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: image
+      value: 
+      objectReference: {fileID: 2038766282}
+    - target: {fileID: 6336205686751517187, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: shadowHueShift
+      value: 0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336205686751517187, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: shadowValueShift
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336205686751517187, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: shadowSaturationShift
+      value: -0.28
+      objectReference: {fileID: 0}
     - target: {fileID: 6902286074415472380, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -1076,6 +1111,17 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &2038766282 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9075478883457896225, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -1585,6 +1631,10 @@ PrefabInstance:
     - target: {fileID: 6957539799602483105, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8289371962783734182, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8409607947112985203, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
       propertyPath: m_Name

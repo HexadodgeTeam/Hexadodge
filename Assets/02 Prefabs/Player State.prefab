@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5891474315768993245}
   - component: {fileID: 2340225565946473145}
+  - component: {fileID: 185550490961329089}
   m_Layer: 0
   m_Name: Player State
   m_TagString: Untagged
@@ -44,4 +45,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f20a95edc0e4777b244e09078766597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerState
+  matColorReplacer: {fileID: 185550490961329089}
   gameData: {fileID: 11400000, guid: 1bd1def1a34975e4eaa96943bef46376, type: 2}
+--- !u!114 &185550490961329089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4270297133148357666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ce5733fc428a194dab45485dfb754e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  mat: {fileID: 2100000, guid: 6beaae2a090d7ba48aa16c16e23049e5, type: 2}
+  shadowHueShift: 0.08
+  shadowSaturationShift: -0.28
+  shadowValueShift: -0.5
+  coloredLineHueShift: 0.1
+  coloredLineSaturationShift: 0.19
+  coloredLineValueShift: -0.33

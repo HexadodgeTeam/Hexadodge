@@ -58,6 +58,7 @@ public class FightData : ScriptableObject, IGizmosDrawer
     
     public FightDataInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction) => new(this, animTriggerAction, spawnAction);
 
+    public Color FirstColor => levels[0].phase.color;
     
     public void OnDrawGizmos()
     {

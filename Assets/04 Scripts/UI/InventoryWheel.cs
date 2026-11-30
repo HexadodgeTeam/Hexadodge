@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,6 +8,7 @@ using UnityEngine.InputSystem;
 
 public class InventoryWheel : MonoBehaviour
 {
+    private bool isReady = false;
     private const float StepAngle = 42f;
     private const float HalfStepAngle = StepAngle / 2f;
     private const int InventoryImageOffset = 5;
@@ -16,6 +18,7 @@ public class InventoryWheel : MonoBehaviour
     public List<Image> itemEmplacement = new List<Image>();
     public List<Image> ConditionEmplacement = new List<Image>();
     public Sprite emptySlotSprite;
+    public Sprite emptySlotSprite2;
 
     [Header("Focus et description")]
     public bool IsInventory;
@@ -28,6 +31,7 @@ public class InventoryWheel : MonoBehaviour
     public Vector3 Deplacementpop;
     public Vector3 DeplacementInitial;
     public List<Sprite> conditionSprite = new List<Sprite>();
+    public List<Sprite> rarity = new List<Sprite>();
 
     [Header("Roue inventaire")]
     public Scrollbar scrollbarInventaire;
@@ -90,6 +94,8 @@ public class InventoryWheel : MonoBehaviour
 
     private static List<SkillData> ObtainedSkills;
     private static List<SkillData> EquippedSkills;
+    
+    
 
     private void Start()
     {
@@ -112,11 +118,12 @@ public class InventoryWheel : MonoBehaviour
         CacheSlotBaseRotations();
         InitInventoryIndexes();
         OnItemsChanged();
+        isReady = true;
     }
 
     private void Update()
     {
-        if (isSwapping) return;
+        if (isSwapping ) return;
 
         UpdateInventoryWheel();
         UpdateEquipmentWheel();
@@ -127,6 +134,7 @@ public class InventoryWheel : MonoBehaviour
     public void changeDesciptionFocus(bool isInventoryB)
     {
         IsInventory = isInventoryB;
+        if (!isReady) return; 
         RefreshDescription();
     }
 
@@ -502,7 +510,7 @@ public class InventoryWheel : MonoBehaviour
         return index >= 0 && index < ObtainedSkills.Count ? ObtainedSkills[index] : null;
     }
 
-    private SkillData GetEquippedItem(int slot)
+    public SkillData GetEquippedItem(int slot)
     {
         return IsValidEquipSlot(slot) ? EquippedSkills[slot] : null;
     }
@@ -562,6 +570,7 @@ public class InventoryWheel : MonoBehaviour
         {
             SetIcon(n, GetEquippedItem(n));
             SetConditionIcon(n, GetEquippedItem(n));
+            SetRarity(n, GetEquippedItem(n));
         }
     }
 
@@ -570,6 +579,7 @@ public class InventoryWheel : MonoBehaviour
         SkillData skill = GetInventoryItem(WheelIndexOf(slot)); 
         SetIcon(InventoryImageOffset + slot, skill);
         SetConditionIcon(InventoryImageOffset + slot, skill);
+        SetRarity(InventoryImageOffset + slot, skill);
     }
 
     private void SetIcon(int imageIndex, SkillData skill)
@@ -585,11 +595,25 @@ public class InventoryWheel : MonoBehaviour
 
     private void SetConditionIcon(int imageIndex, SkillData skill)
     {
+        
         Image image = ConditionEmplacement[imageIndex];
         if (image == null) return;
 
         Sprite sprite = skill != null ? conditionSprite[(int)skill.condition] : null;
         if (sprite == null) sprite = emptySlotSprite;
+
+        if (image.sprite != sprite) image.sprite = sprite;
+    }
+    public List<Image> allSlotImages = new List<Image>();
+    private void SetRarity(int imageIndex, SkillData skill)
+    {
+        
+        Image image = allSlotImages[imageIndex];
+        
+        if (image == null) return;
+
+        Sprite sprite = skill != null ? rarity[(int)skill.rarity] : null;
+        if (sprite == null) sprite = emptySlotSprite2;
 
         if (image.sprite != sprite) image.sprite = sprite;
     }
@@ -663,15 +687,10 @@ public class InventoryWheel : MonoBehaviour
         state.routine = null;
 
         if (!Mathf.Approximately(nearest, 7)) outlineObject[1].SetActive(!IsInventory);
-        outlineObject[0].SetActive(IsInventory);
+        print("ObtainedSkills : " + ObtainedSkills.Count);
+        print("EquippedSkills : " + EquippedSkills.Count);
+        if( PlayerState.Instance.ObtainedSkills.Count -PlayerState.Instance.EquippedSkills.Count!=0)outlineObject[0].SetActive(IsInventory);
+      
     }
 }
 
-public enum Condition
-{
-    Pallier_01 = 1,
-    Pallier_02 = 2,
-    Pallier_03 = 3,
-    Die = 4,
-    TakeDammage = 5
-}
