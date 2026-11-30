@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbab8d94972011544bcb0fd61bf3b71a, type: 3}
-  m_Name: BulletPattern_CirclePattern_Top_Tangible_Explode
+  m_Name: BulletPattern_CirclePattern_Bottom
   m_EditorClassIdentifier: Assembly-CSharp::BulletPattern
   period:
     curve:
@@ -29,11 +29,11 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 15
+      m_ConstantMax: 1
   bulletThrows:
   - bullet: {fileID: 11400000, guid: be0a151ea0b8bd546952ad46c7542fc2, type: 2}
-    throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: 01875b34ba2df6c4ea272477c1862b84, type: 2}
+    throwTransform: {fileID: 11400000, guid: 726e2c11861a9c84cb5baaaacf2c15b2, type: 2}
+    spawn: {fileID: 11400000, guid: 69ff45672c1fc184b817389606249dd0, type: 2}
     spawnCount:
       curve:
         m_Mode: 0
@@ -109,4 +109,4 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 12
+      m_ConstantMax: 1
