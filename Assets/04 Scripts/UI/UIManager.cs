@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -84,6 +85,15 @@ public class UIManager : MonoBehaviour
 
     public void SwitchToMainMenu()
     {
+        StartCoroutine(SwitchAfterDelay(1f));
+    }
+
+    IEnumerator SwitchAfterDelay(float delay)
+    {
+        
+        yield return new WaitForSecondsRealtime(delay);
+        
+
         Game.Instance.ResetTime();
         SceneManager.LoadScene(mainMenuScene);
     }
