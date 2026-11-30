@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ASE_ClearBullets", menuName = "Scriptable Objects/Skills/Active Effects/Clear Bullets")]
+[CreateAssetMenu(fileName = "ASE_CB_Name", menuName = "Scriptable Objects/Skills/Active Effects/Clear Bullets")]
 public class ASEClearBullets : ActiveSkillEffect
 {
     public override void OnAttack()

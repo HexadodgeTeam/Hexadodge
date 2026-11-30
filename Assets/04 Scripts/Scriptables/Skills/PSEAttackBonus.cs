@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PSE_AttackBonus", menuName = "Scriptable Objects/Skills/Passive Effects/Attack Bonus")]
+[CreateAssetMenu(fileName = "PSE_AB_Name", menuName = "Scriptable Objects/Skills/Passive Effects/Attack Bonus")]
 public class PSEAttackBonus : PassiveSkillEffect
 {
     [Tooltip("Bonus d'attaque du joueur. Addition.")]

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Sequence", menuName = "Scriptable Objects/Bullets/Sequence")]
+[CreateAssetMenu(fileName = "PS_Name", menuName = "Scriptable Objects/Bullets/Sequence")]
 public class PatternSequence : ScriptableObject, IGizmosDrawer
 {
     [Tooltip("La durée de la séquence.\n" +

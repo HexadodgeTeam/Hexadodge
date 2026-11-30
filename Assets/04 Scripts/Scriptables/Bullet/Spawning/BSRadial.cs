@@ -1,7 +1,7 @@
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "Radial", menuName = "Scriptable Objects/Bullets/Spawning/Radial")]
+[CreateAssetMenu(fileName = "BSR_Name", menuName = "Scriptable Objects/Bullets/Spawning/Radial")]
 public class BSRadial : BulletSpawning
 {
     [Header("Position")]
