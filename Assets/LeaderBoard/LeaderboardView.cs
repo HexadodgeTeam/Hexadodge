@@ -18,12 +18,14 @@ public class LeaderboardView : MonoBehaviour
     [Header("Lignes")]
     public Image[] avatarImages;
     public TMP_Text[] pseudoTexts;
+    public TMP_Text[] Rank;
     public TMP_Text[] scoreTexts;
-    public TMP_Text[] resultTexts;
     public ItemRow[] itemRows;
 
     [Header("Sprites des items (index = id de l'item)")]
     public Sprite[] itemSprites;
+
+    public int pages=0;
 
     void OnEnable() => Refresh();
 
@@ -32,13 +34,35 @@ public class LeaderboardView : MonoBehaviour
         if (leaderboard == null) return;
 
         await PlayerIdentity.Init();
-        var rows = await leaderboard.FetchTop(levelId, pseudoTexts.Length);
+        int perPage = pseudoTexts.Length;
+        var rows = await leaderboard.FetchTop(levelId, pages + perPage);
         if (this == null) return;
 
-        for (int i = 0; i < pseudoTexts.Length; i++)
+        for (int i = 0; i < perPage; i++)
         {
-            if (i < rows.Count) Fill(i, rows[i]);
+            if (i + pages < rows.Count) Fill(i, rows[i + pages]);
             else Clear(i);
+        }
+    }
+
+    public void ChangeLeaderBoard(string level)
+    {
+        levelId =  level;
+        Refresh();
+    }
+
+    public void NextPages(bool i)
+    {
+        if (i)
+        {
+            pages += 15;
+            Refresh();
+        }
+        else
+        {
+            if (pages - 15 < 0) return;
+            pages -= 15;
+            Refresh();
         }
     }
     void Fill(int i, LeaderboardRow row)
@@ -52,10 +76,10 @@ public class LeaderboardView : MonoBehaviour
         avatarImages[i].sprite = avatar;
         avatarImages[i].enabled = avatar != null;
 
-        
+        Rank[i].text = (i + pages + 1).ToString();
         pseudoTexts[i].text = row.pseudo;
         scoreTexts[i].text  = row.TimeText;
-        resultTexts[i].text = $"{fails}/{successes}";
+        
 
         
         var slots = itemRows[i].slots;
@@ -79,7 +103,6 @@ public class LeaderboardView : MonoBehaviour
         avatarImages[i].enabled = false;
         pseudoTexts[i].text = "";
         scoreTexts[i].text = "";
-        resultTexts[i].text = "";
         foreach (var img in itemRows[i].slots) img.enabled = false;
     }
 }
