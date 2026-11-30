@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30018692a96e49ac987c1e622bab5a7e, type: 3}
-  m_Name: Phase_SpawnAiguilles_2-3
+  m_Name: P_SpawnAiguilles_2-3
   m_EditorClassIdentifier: Assembly-CSharp::FightPhase
   period:
     curve:
@@ -32,7 +32,10 @@ MonoBehaviour:
       m_ConstantMax: 20
   sequences:
   - {fileID: 11400000, guid: 34bbda0ee69f6b04ebf2b78f7b20a186, type: 2}
+  oneTimeSequences: []
+  oneTimeSequencesOnStart: 0
   randomOrder: 0
+  randomCycle: 0
   randomSequenceCanRepeat: 0
   waitBetweenSequence:
     curve:

@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -7,21 +6,21 @@ public class ChangePseudo : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _pseudo;
     [SerializeField] private TextMeshProUGUI _pseudoToChange;
     public GameObject butonPDP;
+    
     private void OnEnable()
     {
-        refreshpsuedoPlayer();
+        RefreshPlayerPseudo();
     }
 
     public void changePseudo()
     {
-        PlayerIdentity.SetPseudo(_pseudo.text);
-        refreshpsuedoPlayer();
+        _ = PlayerIdentity.SetPseudo(_pseudo.text);
+        RefreshPlayerPseudo();
     }
 
-    public void refreshpsuedoPlayer()
+    private void RefreshPlayerPseudo()
     {
-        string pseudo ;
-        pseudo = PlayerIdentity.GetPseudo();
+        string pseudo = PlayerIdentity.GetPseudo();
         Debug.Log(pseudo);
         _pseudoToChange.text = pseudo;
     }

@@ -70,8 +70,8 @@ public class SubmitRunFonction : MonoBehaviour
          PlayerIdentity.Instance.SetPb(x, timer);
          print("pb checked");
       }
-      LevelLeaderboard.SubmitRun(Lvl, timer, item, pallierSkillTime, restLife);
-      LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
+      _ = LevelLeaderboard.SubmitRun(Lvl, timer, item, pallierSkillTime, restLife);
+      _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
       forTimer._timer=-5;
    }
    private string BuildPallierString()
