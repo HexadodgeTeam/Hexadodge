@@ -12,10 +12,10 @@ public class InventoryWheel : MonoBehaviour
     private const int InventoryImageOffset = 5;
 
     [Header("Données")]
-    public List<GameObject> outlineObject= new List<GameObject>();
+    public List<GameObject> outlineObject = new List<GameObject>();
     public List<Image> itemEmplacement = new List<Image>();
     public List<Image> ConditionEmplacement = new List<Image>();
-    public Sprite emptySlotSprite; 
+    public Sprite emptySlotSprite;
 
     [Header("Focus et description")]
     public bool IsInventory;
@@ -23,11 +23,11 @@ public class InventoryWheel : MonoBehaviour
     public TextMeshProUGUI descriptionItem;
     public TextMeshProUGUI condition;
     public TextMeshProUGUI lore;
-    public int itemToShowInventaire;    
-    public int itemToShowEquipement;   
+    public int itemToShowInventaire;
+    public int itemToShowEquipement;
     public Vector3 Deplacementpop;
     public Vector3 DeplacementInitial;
-    public List<Sprite> conditionSprite = new List<Sprite>(); 
+    public List<Sprite> conditionSprite = new List<Sprite>();
 
     [Header("Roue inventaire")]
     public Scrollbar scrollbarInventaire;
@@ -42,6 +42,16 @@ public class InventoryWheel : MonoBehaviour
     public GameObject parentPop;
     public float popRange;
 
+    [Header("Roue inventaire - défilement élastique")]
+    [Tooltip("Écart en degrés entre deux slots (StepAngle / nombre de pivots).")]
+    public float inventorySlotAngle = 7f;
+    [Tooltip("Nombre max de slots vides visibles aux extrémités quand on tire.")]
+    public float overscrollItems = 2f;
+    [Tooltip("Limite dure du tirage, en slots, au-delà des extrémités.")]
+    public float maxRawOverscroll = 3f;
+    [Tooltip("Durée du retour élastique.")]
+    public float elasticDuration = 0.35f;
+
     [Header("Roue équipement")]
     public Scrollbar scrollbarEquipement;
     public List<RectTransform> PivotSlotEquipement = new List<RectTransform>();
@@ -51,9 +61,10 @@ public class InventoryWheel : MonoBehaviour
     public float vitesseScrollEquip = -10;
     public Vector3 popScaleEquip;
     public float popRangeEquip;
+
     [Header("Snap")]
     public float snapIdleDelay = 0.12f;
-    public float snapSpeedThreshold = 0.02f;
+    public float snapSpeedThreshold = 1f;
     public float snapDuration = 0.12f;
 
     private class SnapState
@@ -67,27 +78,25 @@ public class InventoryWheel : MonoBehaviour
     private readonly SnapState equipSnap = new SnapState();
 
     [Header("Animation de swap")]
-    public float moveDuration = 0.15f;   
+    public float moveDuration = 0.15f;
 
     private int EquipSlotCount => Mathf.Min(PivotSlotEquipement.Count, InventoryImageOffset);
-
-    private int InventoryIndexStep => PivotSlotInventaire.Count;
 
     private readonly List<Quaternion> slotBaseLocalRotation = new List<Quaternion>();
 
     private bool isSwapping;
+    private float inventoryOriginAngle;
+    private float inventoryPos;
 
     private static List<SkillData> ObtainedSkills;
     private static List<SkillData> EquippedSkills;
-    
+
     private void Start()
     {
         PlayerState state = PlayerState.Instance;
 
         EquippedSkills = new List<SkillData>(state.EquippedSkills);
         EquippedSkills.RemoveAll(s => s == null);
-
-        // Skills obtenus dans ce script = skills du joueur - ceux équipés.
         ObtainedSkills = state.ObtainedSkills.FindAll(s => s != null && !EquippedSkills.Contains(s));
 
         if (!ValidateSetup())
@@ -95,6 +104,9 @@ public class InventoryWheel : MonoBehaviour
             enabled = false;
             return;
         }
+
+        inventoryOriginAngle = RotationInitialSlotInventaire[0];
+        scrollbarInventaire.value = RawPosToValue(0f); // item 0 au centre au départ
 
         PadEquipList();
         CacheSlotBaseRotations();
@@ -104,22 +116,18 @@ public class InventoryWheel : MonoBehaviour
 
     private void Update()
     {
-        if (isSwapping) return;   
+        if (isSwapping) return;
 
         UpdateInventoryWheel();
         UpdateEquipmentWheel();
-        UpdateSnap(scrollbarInventaire, vitesseScroll, RotationInitialSlotInventaire[0], inventorySnap);
+        UpdateInventorySnap();
         UpdateSnap(scrollbarEquipement, vitesseScrollEquip, RotationInitialItemEquipement[0], equipSnap);
-    
     }
 
     public void changeDesciptionFocus(bool isInventoryB)
     {
         IsInventory = isInventoryB;
-        //outlineObject[0].SetActive(isInventoryB);
-        //outlineObject[1].SetActive(!isInventoryB);
-
-    RefreshDescription();
+        RefreshDescription();
     }
 
     public void SwapItem()
@@ -127,6 +135,7 @@ public class InventoryWheel : MonoBehaviour
         if (isSwapping) return;
         StartCoroutine(SwapItemCoroutine());
     }
+
     private IEnumerator SwapItemCoroutine()
     {
         int inventorySlot = isSlotInventaireShow.IndexOf(true);
@@ -190,7 +199,7 @@ public class InventoryWheel : MonoBehaviour
         EquippedSkills[equipSlot] = fromInventory;
 
         if (fromEquipment != null)
-            ObtainedSkills.Insert(inventoryIndex, fromEquipment);  
+            ObtainedSkills.Insert(inventoryIndex, fromEquipment);
 
         OnItemsChanged();
     }
@@ -228,6 +237,7 @@ public class InventoryWheel : MonoBehaviour
         int insertAt = Mathf.Clamp(skill.ID, 0, ObtainedSkills.Count);
         ObtainedSkills.Insert(insertAt, skill);
     }
+
 
     private bool ValidateSetup()
     {
@@ -278,32 +288,54 @@ public class InventoryWheel : MonoBehaviour
             indexItemInventaire.Add(i);
     }
 
-    private void UpdateInventoryWheel()
-    {
-        for (int i = 0; i < PivotSlotInventaire.Count; i++)
-        {
-            float baseAngle = RotationInitialSlotInventaire[i];
-            float angle = ComputeWheelAngle(scrollbarInventaire, vitesseScroll, baseAngle);
-            int steps = NormalizeAngle(ref angle, ref baseAngle);
-            RotationInitialSlotInventaire[i] = baseAngle;
-            indexItemInventaire[i] += steps * InventoryIndexStep;
 
-            SetPivotAngle(PivotSlotInventaire[i], angle);
-            RefreshInventorySlotIcon(i);
-            UpdateInventorySlotFocus(i, angle);
-        }
+    private float MaxPos => Mathf.Max(0, ObtainedSkills.Count - 1);
+
+    private float ValueToRawPos(float value)
+    {
+        return ((value - 0.5f) * 360f * vitesseScroll + inventoryOriginAngle) / inventorySlotAngle;
     }
+
+    private float RawPosToValue(float pos)
+    {
+        return 0.5f + (pos * inventorySlotAngle - inventoryOriginAngle) / (360f * vitesseScroll);
+    }
+    private static float RubberBand(float over, float limit)
+    {
+        if (limit <= 0f) return 0f;
+        return (1f - 1f / (over * 0.55f / limit + 1f)) * limit;
+    }
+
+    private float ApplyElastic(float raw)
+    {
+        float max = MaxPos;
+        if (raw < 0f) return -RubberBand(-raw, overscrollItems);
+        if (raw > max) return max + RubberBand(raw - max, overscrollItems);
+        return raw;
+    }
+
+   
 
     private int actualInventorySlot = 10;
     private void UpdateInventorySlotFocus(int slot, float angle)
     {
         RectTransform slotRect = SlotInventaire[slot];
-        bool inCenter = Mathf.Abs(angle) < popRange;
-        if (itemToShowInventaire!= actualInventorySlot)
+        bool atCenter = Mathf.Abs(angle) < popRange;
+        bool hasItem = WheelIndexOf(slot) >= 0;
+        bool inCenter = atCenter && hasItem;
+
+        if (atCenter && !hasItem && itemToShowInventaire != -1)
         {
-            actualInventorySlot= itemToShowInventaire  ;
+            itemToShowInventaire = -1;
+            RefreshDescription();
+        }
+
+        if (itemToShowInventaire != actualInventorySlot)
+        {
+            actualInventorySlot = itemToShowInventaire;
             SoundManager.Instance.PlaySound("Click");
         }
+
         if (inCenter)
         {
             slotRect.localScale = popScaleSlotInventaire;
@@ -327,15 +359,73 @@ public class InventoryWheel : MonoBehaviour
             slotRect.localRotation = slotBaseLocalRotation[slot];
         }
     }
-
     private int WheelIndexOf(int slot)
     {
-        int count = ObtainedSkills.Count;
-        return count == 0 ? -1 : ModuloPositif(indexItemInventaire[slot], count);
+        int idx = indexItemInventaire[slot];
+        return idx >= 0 && idx < ObtainedSkills.Count ? idx : -1;
     }
+    private void UpdateInventorySnap()
+    {
+        SnapState state = inventorySnap;
 
+        if (state.routine != null)
+        {
+            if (!IsPointerHeld()) return;
+            StopCoroutine(state.routine);
+            state.routine = null;
+        }
+
+        float value = scrollbarInventaire.value;
+        float scrollSpeed = Mathf.Abs(value - state.lastValue) / Mathf.Max(Time.deltaTime, 0.0001f);
+        state.lastValue = value;
+
+        if (IsPointerHeld() || scrollSpeed > snapSpeedThreshold)
+        {
+            state.idleTimer = 0f;
+            return;
+        }
+
+        float raw = ValueToRawPos(value);
+        bool outOfRange = raw < 0f || raw > MaxPos;
+        float target = Mathf.Clamp(Mathf.Round(raw), 0f, MaxPos);
+
+        state.idleTimer += Time.deltaTime;
+        if (!outOfRange && state.idleTimer < snapIdleDelay) return; // retour élastique immédiat
+        if (Mathf.Abs(target - raw) < 0.03f) return;
+
+        state.routine = StartCoroutine(SnapRoutine(
+            scrollbarInventaire, RawPosToValue(target), state, 0f,
+            outOfRange ? elasticDuration : snapDuration));
+    }
+    private void UpdateInventoryWheel()
+    {
+        float max = MaxPos;
+        float raw = ValueToRawPos(scrollbarInventaire.value);
+
+        float clamped = Mathf.Clamp(raw, -maxRawOverscroll, max + maxRawOverscroll);
+        if (!Mathf.Approximately(clamped, raw))
+        {
+            scrollbarInventaire.value = RawPosToValue(clamped);
+            raw = clamped;
+        }
+
+        inventoryPos = ApplyElastic(raw);
+
+        int count = PivotSlotInventaire.Count;
+        for (int i = 0; i < count; i++)
+        {
+            int idx = i + count * Mathf.RoundToInt((inventoryPos - i) / count);
+            indexItemInventaire[i] = idx;
+
+            float angle = inventorySlotAngle * (inventoryPos - idx);
+            SetPivotAngle(PivotSlotInventaire[i], angle);
+            RefreshInventorySlotIcon(i);
+            UpdateInventorySlotFocus(i, angle);
+        }
+    }
     private void UpdateEquipmentWheel()
     {
+        
         for (int i = 0; i < PivotSlotEquipement.Count; i++)
         {
             float baseAngle = RotationInitialItemEquipement[i];
@@ -356,7 +446,7 @@ public class InventoryWheel : MonoBehaviour
 
         SlotEquipement[slot].localScale = inCenter ? popScaleEquip : Vector3.one;
         SlotEquipement[slot].localPosition = inCenter ? Deplacementpop : DeplacementInitial;
-        
+
         if (itemToShowEquipement != actualEquipSlot)
         {
             actualEquipSlot = itemToShowEquipement;
@@ -364,7 +454,6 @@ public class InventoryWheel : MonoBehaviour
         }
         if (!inCenter)
         {
-            
             isSlotEquipShow[slot] = false;
             return;
         }
@@ -375,6 +464,7 @@ public class InventoryWheel : MonoBehaviour
         itemToShowEquipement = slot;
         RefreshDescription();
     }
+
 
     private static float ComputeWheelAngle(Scrollbar scrollbar, float speed, float baseAngle)
     {
@@ -405,11 +495,6 @@ public class InventoryWheel : MonoBehaviour
     private static void SetPivotAngle(RectTransform pivot, float angle)
     {
         pivot.localEulerAngles = new Vector3(0f, 0f, angle);
-    }
-
-    private static int ModuloPositif(int valeur, int modulo)
-    {
-        return ((valeur % modulo) + modulo) % modulo;
     }
 
     private SkillData GetInventoryItem(int index)
@@ -477,15 +562,14 @@ public class InventoryWheel : MonoBehaviour
         {
             SetIcon(n, GetEquippedItem(n));
             SetConditionIcon(n, GetEquippedItem(n));
-            
         }
-            
     }
 
     private void RefreshInventorySlotIcon(int slot)
     {
-        SetIcon(InventoryImageOffset + slot, GetInventoryItem(WheelIndexOf(slot)));
-        SetConditionIcon (InventoryImageOffset + slot, GetInventoryItem(WheelIndexOf(slot)));
+        SkillData skill = GetInventoryItem(WheelIndexOf(slot)); 
+        SetIcon(InventoryImageOffset + slot, skill);
+        SetConditionIcon(InventoryImageOffset + slot, skill);
     }
 
     private void SetIcon(int imageIndex, SkillData skill)
@@ -494,32 +578,37 @@ public class InventoryWheel : MonoBehaviour
         if (image == null) return;
 
         Sprite sprite = skill != null ? skill.Icon : null;
-        if (sprite == null) sprite = emptySlotSprite;   
+        if (sprite == null) sprite = emptySlotSprite;
 
         if (image.sprite != sprite) image.sprite = sprite;
     }
+
     private void SetConditionIcon(int imageIndex, SkillData skill)
     {
         Image image = ConditionEmplacement[imageIndex];
         if (image == null) return;
 
         Sprite sprite = skill != null ? conditionSprite[(int)skill.condition] : null;
-        if (sprite == null) sprite = emptySlotSprite;   
+        if (sprite == null) sprite = emptySlotSprite;
 
         if (image.sprite != sprite) image.sprite = sprite;
     }
+
     private static bool IsPointerHeld()
     {
-       
         if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
             return true;
 
+        
+
         return false;
     }
+
     private const float SnapAngle = 7f;
 
     private void UpdateSnap(Scrollbar scrollbar, float speed, float baseAngle, SnapState state)
     {
+        
         if (state.routine != null)
         {
             if (!IsPointerHeld()) return;
@@ -530,6 +619,8 @@ public class InventoryWheel : MonoBehaviour
         float value = scrollbar.value;
         float scrollSpeed = Mathf.Abs(value - state.lastValue) / Mathf.Max(Time.deltaTime, 0.0001f);
         state.lastValue = value;
+        if (scrollbarEquipement.value<0.1f) scrollbarEquipement.value = Mathf.Lerp(scrollbarEquipement.value, 0.15f, Time.deltaTime); 
+        if (scrollbarEquipement.value>0.9f) scrollbarEquipement.value = Mathf.Lerp(scrollbarEquipement.value, 0.85f, Time.deltaTime); 
 
         if (IsPointerHeld() || scrollSpeed > snapSpeedThreshold)
         {
@@ -543,29 +634,26 @@ public class InventoryWheel : MonoBehaviour
         float angle = ComputeWheelAngle(scrollbar, speed, baseAngle);
         float tmpBase = baseAngle;
         NormalizeAngle(ref angle, ref tmpBase);
-        
+
         float nearest = Mathf.Round(angle / SnapAngle) * SnapAngle;
         float delta = nearest - angle;
-
-        if (Mathf.Abs(delta) < 0.2f) return;   
-        float target = Mathf.Clamp01(value + delta / (360f * speed));
-        print(nearest);
-        state.routine = StartCoroutine(SnapRoutine(scrollbar, target, state,nearest));
         
+        if (Mathf.Abs(delta) < 0.2f) return;
+        float target = Mathf.Clamp01(value + delta / (360f * speed));
+        state.routine = StartCoroutine(SnapRoutine(scrollbar, target, state, nearest, snapDuration));
     }
 
-    private IEnumerator SnapRoutine(Scrollbar scrollbar, float target, SnapState state,float nearest)
+    private IEnumerator SnapRoutine(Scrollbar scrollbar, float target, SnapState state, float nearest, float duration)
     {
-        
         outlineObject[1].SetActive(false);
         outlineObject[0].SetActive(false);
         float start = scrollbar.value;
         float elapsed = 0f;
 
-        while (elapsed < snapDuration)
+        while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            scrollbar.value = Mathf.Lerp(start, target, Mathf.SmoothStep(0f, 1f, elapsed / snapDuration));
+            scrollbar.value = Mathf.Lerp(start, target, Mathf.SmoothStep(0f, 1f, elapsed / duration));
             yield return null;
         }
 
@@ -573,17 +661,17 @@ public class InventoryWheel : MonoBehaviour
         state.lastValue = target;
         state.idleTimer = 0f;
         state.routine = null;
-        
-        if(!Mathf.Approximately(nearest, 7) )outlineObject[1].SetActive(!IsInventory);
+
+        if (!Mathf.Approximately(nearest, 7)) outlineObject[1].SetActive(!IsInventory);
         outlineObject[0].SetActive(IsInventory);
     }
 }
 
 public enum Condition
 {
-    Pallier_01=1,
-    Pallier_02=2,
-    Pallier_03=3,
-    Die=4,
-    TakeDammage=5
+    Pallier_01 = 1,
+    Pallier_02 = 2,
+    Pallier_03 = 3,
+    Die = 4,
+    TakeDammage = 5
 }
