@@ -74,17 +74,17 @@ public abstract class AbstractFight : MonoBehaviour
         if (damageText) damageText.text = attackPower.ToString();
         UIManager.Instance.OnAttack();
         FillGrid.Instance.Active = false;
-        StartCoroutine(AttackCoroutine(skillIndex));
+        StartCoroutine(AttackCoroutine(attackPower));
         StartCoroutine(AttackSlowdownCoroutine());
 
         return true;
     }
 
-    private IEnumerator AttackCoroutine(int skillIndex)
+    private IEnumerator AttackCoroutine(int damage)
     {
         yield return new WaitForSeconds(attackDelay);
         
-        enemy.TakeDamage(_parameters.attackPowers[skillIndex] + _attackBonus);
+        enemy.TakeDamage(damage);
         yield return null;
         if (Game.Instance.IsInFight) FillGrid.Instance.Active = true;
     }

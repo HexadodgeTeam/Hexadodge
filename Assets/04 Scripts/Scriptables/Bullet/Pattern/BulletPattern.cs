@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "Pattern", menuName = "Scriptable Objects/Bullets/Pattern")]
+[CreateAssetMenu(fileName = "BP_Name", menuName = "Scriptable Objects/Bullets/Pattern")]
 public class BulletPattern : PeriodData, IGizmosDrawer
 {
     [Tooltip("Tous les bullets instanciés en un seul jet.")]

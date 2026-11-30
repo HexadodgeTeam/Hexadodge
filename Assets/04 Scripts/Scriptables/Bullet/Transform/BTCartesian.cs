@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Cartesian", menuName = "Scriptable Objects/Bullets/Transform/Cartesian")]
+[CreateAssetMenu(fileName = "BTC_Name", menuName = "Scriptable Objects/Bullets/Transform/Cartesian")]
 public class BTCartesian : BulletTransform
 {
     [Header("Position")]

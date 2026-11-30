@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(fileName = "Radial", menuName = "Scriptable Objects/Bullets/Transform/Radial")]
+[CreateAssetMenu(fileName = "BTR_Name", menuName = "Scriptable Objects/Bullets/Transform/Radial")]
 public class BTRadial : BulletTransform
 {
     internal enum PoleReference

@@ -51,13 +51,64 @@ AnimationClip:
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
         weightedMode: 0
-        inWeight: {x: 0, y: 0.33333334, z: 0.33333334}
-        outWeight: {x: 0, y: 0.33333334, z: 0.33333334}
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+      - serializedVersion: 3
+        time: 2.375
+        value: {x: 1.3467034, y: 1.3467034, z: 1.3467034}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
+        outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     path: Sprite
-  m_FloatCurves: []
+  m_FloatCurves:
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_Enabled
+    path: Sprite
+    classID: 212
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_IsActive
+    path: Sprite/Death_Anim
+    classID: 1
+    script: {fileID: 0}
+    flags: 0
   m_PPtrCurves:
   - serializedVersion: 2
     curve:
@@ -100,6 +151,47 @@ AnimationClip:
     classID: 212
     script: {fileID: 0}
     flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: -2504080176701862349, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.16666667
+      value: {fileID: -5606923089292401948, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.33333334
+      value: {fileID: 1532679503289573597, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.5
+      value: {fileID: 2784281221981322570, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.6666667
+      value: {fileID: -4663877356807717908, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.8333333
+      value: {fileID: -7606741527054189240, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 0.9166667
+      value: {fileID: -7468605483174860769, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.0416666
+      value: {fileID: 2883290353747695633, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.2083334
+      value: {fileID: 6341525540735228082, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.375
+      value: {fileID: -2749297557959558781, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.4583334
+      value: {fileID: 1109466334366520290, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.5416666
+      value: {fileID: 8181456979723509458, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.7083334
+      value: {fileID: -7580348811183879599, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 1.875
+      value: {fileID: 4823243845768013926, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 2.0416667
+      value: {fileID: -9137625135897158987, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 2.2083333
+      value: {fileID: -334966886135749269, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - time: 2.375
+      value: {fileID: -334966886135749269, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    attribute: m_Sprite
+    path: Sprite/Death_Anim
+    classID: 212
+    script: {fileID: 0}
+    flags: 2
   m_SampleRate: 24
   m_WrapMode: 0
   m_Bounds:
@@ -118,6 +210,33 @@ AnimationClip:
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 850496168
+      attribute: 3
+      script: {fileID: 0}
+      typeID: 4
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 850496168
+      attribute: 3305885265
+      script: {fileID: 0}
+      typeID: 212
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 1635221150
+      attribute: 2086281974
+      script: {fileID: 0}
+      typeID: 1
+      customType: 0
+      isPPtrCurve: 0
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 850496168
       attribute: 0
       script: {fileID: 0}
       typeID: 212
@@ -126,15 +245,32 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 850496168
-      attribute: 3
+      path: 1635221150
+      attribute: 0
       script: {fileID: 0}
-      typeID: 4
-      customType: 0
-      isPPtrCurve: 0
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
+    - {fileID: -2504080176701862349, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -5606923089292401948, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 1532679503289573597, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 2784281221981322570, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -4663877356807717908, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -7606741527054189240, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -7468605483174860769, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 2883290353747695633, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 6341525540735228082, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -2749297557959558781, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 1109466334366520290, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 8181456979723509458, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -7580348811183879599, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: 4823243845768013926, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -9137625135897158987, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -334966886135749269, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
+    - {fileID: -334966886135749269, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
     - {fileID: -2504080176701862349, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
     - {fileID: -5606923089292401948, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
     - {fileID: 1532679503289573597, guid: 990cf32d9b63cd043b8526889d9e2b45, type: 3}
@@ -274,8 +410,17 @@ AnimationClip:
         outSlope: 0
         tangentMode: 136
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 2.375
+        value: 1.3467034
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -295,8 +440,17 @@ AnimationClip:
         outSlope: 0
         tangentMode: 136
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 2.375
+        value: 1.3467034
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -316,14 +470,65 @@ AnimationClip:
         outSlope: 0
         tangentMode: 136
         weightedMode: 0
-        inWeight: 0
-        outWeight: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 2.375
+        value: 1.3467034
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 136
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: m_LocalScale.z
     path: Sprite
     classID: 4
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_Enabled
+    path: Sprite
+    classID: 212
+    script: {fileID: 0}
+    flags: 0
+  - serializedVersion: 2
+    curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 103
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: m_IsActive
+    path: Sprite/Death_Anim
+    classID: 1
     script: {fileID: 0}
     flags: 0
   m_EulerEditorCurves: []

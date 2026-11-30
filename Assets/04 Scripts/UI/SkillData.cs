@@ -1,5 +1,5 @@
 using UnityEngine;
-[CreateAssetMenu(fileName = "S_Skill", menuName = "Scriptable Objects/Skills/Skill")]
+[CreateAssetMenu(fileName = "S_Name", menuName = "Scriptable Objects/Skills/Skill")]
 public class SkillData : ScriptableObject
 {
   [Tooltip("Id de la compétence. Doit être unique, et correspondre à son emplacement dans la GameData.")]

@@ -56,12 +56,14 @@ public class UIManager : MonoBehaviour
         timerDisplay.text = $"{minutes:00}:{seconds:00}";
     }
 
-    public void GameOver(bool win)
+    public void Win()
     {
-        if (win)
-            winGamePanel.Display(true);
-        else
-            loseGamePanel.Display(false);
+        winGamePanel.Display(true);
+    }
+    
+    public void Lose(Player player, Bullet bullet)
+    {
+        StartCoroutine(loseGamePanel.DieRoutine(player, bullet));
     }
 
     public void SetControlType(int value)

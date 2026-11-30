@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "TurnToPlayer", menuName = "Scriptable Objects/Bullets/Transform/TurnToPlayer")]
+[CreateAssetMenu(fileName = "BTP_Name", menuName = "Scriptable Objects/Bullets/Transform/TurnToPlayer")]
 public class BTTurnToTarget : BulletTransform
 {
     internal enum TargetType

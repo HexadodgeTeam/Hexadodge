@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-[CreateAssetMenu(fileName = "Fight", menuName = "Scriptable Objects/Fight/Data")]
+[CreateAssetMenu(fileName = "F_Name", menuName = "Scriptable Objects/Fight/Data")]
 public class FightData : ScriptableObject, IGizmosDrawer
 {
     [Tooltip("Id du combat. Doit être unique, et correspondre à sa place dans la GameData.")]

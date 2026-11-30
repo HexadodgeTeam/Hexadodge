@@ -24,9 +24,9 @@ public class Game : MonoBehaviour
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
         if (FightDataTransfer.Instance) SetFight(FightDataTransfer.Instance.fightData);
+        else StartFight();
         fight.Init(PlayerState.Instance.gameData.fight);
         fill.Init(PlayerState.Instance.EquippedSkills);
-        StartFight();
     }
 
     private void FixedUpdate()
@@ -74,6 +74,7 @@ public class Game : MonoBehaviour
         if (fightData.gridPrefab) FillGrid.Instance.SetGrid(fightData.gridPrefab);
         player.InitPaintAction();
         fight.SetFight(fightData);
+        PlayerState.Instance.SetLevel(fightData.id);
         
         // TP player to spawn position.
         player.Teleport(fightData.playerSpawnPoint);
