@@ -12,6 +12,7 @@ public class InventoryWheel : MonoBehaviour
     private const int InventoryImageOffset = 5;
 
     [Header("Données")]
+    public List<GameObject> outlineObject= new List<GameObject>();
     public List<Image> itemEmplacement = new List<Image>();
     public List<Image> ConditionEmplacement = new List<Image>();
     public Sprite emptySlotSprite; 
@@ -111,11 +112,14 @@ public class InventoryWheel : MonoBehaviour
         UpdateSnap(scrollbarEquipement, vitesseScrollEquip, RotationInitialItemEquipement[0], equipSnap);
     
     }
-    
+
     public void changeDesciptionFocus(bool isInventoryB)
     {
         IsInventory = isInventoryB;
-        RefreshDescription();
+        //outlineObject[0].SetActive(isInventoryB);
+        //outlineObject[1].SetActive(!isInventoryB);
+
+    RefreshDescription();
     }
 
     public void SwapItem()
@@ -544,13 +548,17 @@ public class InventoryWheel : MonoBehaviour
         float delta = nearest - angle;
 
         if (Mathf.Abs(delta) < 0.2f) return;   
-
         float target = Mathf.Clamp01(value + delta / (360f * speed));
-        state.routine = StartCoroutine(SnapRoutine(scrollbar, target, state));
+        print(nearest);
+        state.routine = StartCoroutine(SnapRoutine(scrollbar, target, state,nearest));
+        
     }
 
-    private IEnumerator SnapRoutine(Scrollbar scrollbar, float target, SnapState state)
+    private IEnumerator SnapRoutine(Scrollbar scrollbar, float target, SnapState state,float nearest)
     {
+        
+        outlineObject[1].SetActive(false);
+        outlineObject[0].SetActive(false);
         float start = scrollbar.value;
         float elapsed = 0f;
 
@@ -565,6 +573,9 @@ public class InventoryWheel : MonoBehaviour
         state.lastValue = target;
         state.idleTimer = 0f;
         state.routine = null;
+        
+        if(!Mathf.Approximately(nearest, 7) )outlineObject[1].SetActive(!IsInventory);
+        outlineObject[0].SetActive(IsInventory);
     }
 }
 
