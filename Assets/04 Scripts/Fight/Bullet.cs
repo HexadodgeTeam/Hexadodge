@@ -49,7 +49,7 @@ public class Bullet : MonoBehaviour
         {
             // If no data or different, init bullet.
             _data = data;
-            _properties = _data.properties.Instance();
+            _properties = _data.properties.Instance(EmitProjectiles);
             _transform = _data.transform?.Instance(transform.position);
             _animation = _data.animation.Instance();
             _pool = pool;
@@ -93,6 +93,11 @@ public class Bullet : MonoBehaviour
 
         UpdateColliders();
         UpdateAnimation();
+        
+        foreach (BulletEmitterInstance emitter in _properties.Emitters)
+        {
+            emitter.Tick(_t);
+        }
     }
 
     private void FixedUpdate()
@@ -130,24 +135,25 @@ public class Bullet : MonoBehaviour
 
     private void Die()
     {
-        SpawnExplosionProjectiles();
+        EmitProjectiles(_properties.Explosion);
         _pool.Release(this);
     }
 
-    private void SpawnExplosionProjectiles()
+    private void EmitProjectiles(BulletProperties.ExplosionInstance explosionInstance)
     {
-        if (_iteration >= _properties.ExplosionMaxIteration) return; // Don't explode if max iteration.
+        // Don't emit if max iteration.
+        if (_properties.MaxIteration.Eval(_t) > 0.5 && _iteration >= _properties.MaxIteration.Eval(_t)) return;
         
-        int bulletCount = _properties.ExplosionBulletCount.Eval(_t);
-        float arc = _properties.ExplosionArc.Eval(_t);
-        float angleOffset = _properties.RotationOffset.Eval(_t) + _data.properties.explosion.direction switch
+        int bulletCount = explosionInstance.BulletCount.Eval(_t);
+        float arc = explosionInstance.Arc.Eval(_t);
+        float angleOffset = explosionInstance.RotationOffset.Eval(_t) + explosionInstance.Data.direction switch
         {
             BulletProperties.ExplosionDirection.BulletDirection => transform.eulerAngles.z,
             BulletProperties.ExplosionDirection.Player => Vector2.SignedAngle(Vector2.right,
-                Player.Pos + _properties.TargetOffset.Eval(_t) - (Vector2)transform.position),
+                Player.Pos + explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
             BulletProperties.ExplosionDirection.Random => Random.Range(0f, 360f),
             BulletProperties.ExplosionDirection.World => Vector2.SignedAngle(Vector2.right,
-                _properties.TargetOffset.Eval(_t) - (Vector2)transform.position),
+                explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
             _ => throw new ArgumentOutOfRangeException()
         };
         for (int i = 0; i < bulletCount; i++)
@@ -155,8 +161,8 @@ public class Bullet : MonoBehaviour
             float angle = bulletCount == 1 ? 0 : i * arc / (bulletCount - 1);
             float rotation = angle - arc / 2f + angleOffset;
             Bullet bullet = _pool.Spawn(transform.position, rotation);
-            if (bullet) bullet.Init(_pool, _data.properties.explosion.bullets.Length > 0
-                ? _data.properties.explosion.bullets.RandomElement()
+            if (bullet) bullet.Init(_pool, explosionInstance.Data.bullets.Length > 0
+                ? explosionInstance.Data.bullets.RandomElement()
                 : _data, (_mirror.x, _mirror.y),
                 _iteration + 1);
         }

@@ -46,8 +46,15 @@ public class BulletProperties
              "Quel que soit le type d'impact, doit être positif pour fonctionner correctement.")]
     [SerializeField]
     internal IntCurve impactPower = 1;
+    
+    [Tooltip("Nombre d'itérations max d'explosion. -1 : Pas de limite.")]
+    public IntCurve maxIteration = -1;
 
+    [Tooltip("Émission de bullet à la mort du projectile.")]
     public Explosion explosion;
+
+    [Tooltip("Émission de bullets durant la lifetime de la bullet.")]
+    public BulletEmitter[] emitters;
 
     [Serializable]
     public class Explosion
@@ -77,9 +84,34 @@ public class BulletProperties
                  "Player : vers le joueur.\n" +
                  "Random : aléatoire.")]
         public ExplosionDirection direction = ExplosionDirection.Player;
+        
+        public ExplosionInstance Instance() => new (this);
+    }
 
-        [Tooltip("Nombre d'itérations max d'explosion.")]
-        public IntCurve maxIteration = 200;
+    public class ExplosionInstance
+    {
+        public Explosion Data;
+        public IntCurveInstance BulletCount;
+        public FloatCurveInstance Arc;
+        public FloatCurveInstance RotationOffset;
+        public Vector2CurveInstance TargetOffset;
+        
+        public ExplosionInstance(Explosion data)
+        {
+            Data = data;
+            BulletCount = data.bulletCount.Instance();
+            Arc = data.arc.Instance();
+            RotationOffset = data.rotationOffset.Instance();
+            TargetOffset = data.targetOffset.Instance();
+        }
+
+        public void ReRoll()
+        {
+            BulletCount.ReRoll();
+            Arc.ReRoll();
+            RotationOffset.ReRoll();
+            TargetOffset.ReRoll();
+        }
     }
 
     public Collider collider;
@@ -106,38 +138,41 @@ public class BulletProperties
         public bool isWall;
     }
 
-    public BulletPropertiesInstance Instance() => new(this);
+    public BulletPropertiesInstance Instance(Action<ExplosionInstance> spawnAction) => new(this, spawnAction);
 }
 
 public class BulletPropertiesInstance
 {
     public FloatCurveInstance Lifetime;
     public IntCurveInstance ImpactPower;
-    public IntCurveInstance ExplosionBulletCount;
-    public FloatCurveInstance ExplosionArc;
-    public FloatCurveInstance RotationOffset;
-    public Vector2CurveInstance TargetOffset;
-    public IntCurveInstance ExplosionMaxIteration;
+    public IntCurveInstance MaxIteration;
+    public readonly BulletProperties.ExplosionInstance Explosion;
+    public readonly BulletEmitterInstance[] Emitters;
 
-    public BulletPropertiesInstance(BulletProperties data)
+    public BulletPropertiesInstance(BulletProperties data, Action<BulletProperties.ExplosionInstance> spawnAction)
     {
         Lifetime = data.lifetime.Instance();
         ImpactPower = data.impactPower.Instance();
-        ExplosionBulletCount = data.explosion.bulletCount.Instance();
-        ExplosionArc = data.explosion.arc.Instance();
-        RotationOffset = data.explosion.rotationOffset.Instance();
-        TargetOffset = data.explosion.targetOffset.Instance();
-        ExplosionMaxIteration = data.explosion.maxIteration.Instance();
+        MaxIteration = data.maxIteration.Instance();
+        Explosion = data.explosion.Instance();
+        
+        Emitters = new BulletEmitterInstance[data.emitters.Length];
+        for (var i = 0; i < data.emitters.Length; i++)
+        {
+            Emitters[i] = data.emitters[i].Instance(spawnAction);
+        }
     }
 
     public void ReRoll()
     {
         Lifetime.ReRoll();
         ImpactPower.ReRoll();
-        ExplosionBulletCount.ReRoll();
-        ExplosionArc.ReRoll();
-        RotationOffset.ReRoll();
-        TargetOffset.ReRoll();
-        ExplosionMaxIteration.ReRoll();
+        MaxIteration.ReRoll();
+        Explosion.ReRoll();
+        
+        foreach (BulletEmitterInstance emitter in Emitters)
+        {
+            emitter.ReRoll();
+        }
     }
 }
