@@ -72,7 +72,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 4
+          m_ConstantMax: 2
       bullets:
       - {fileID: 11400000, guid: c6dff7343bffd864c99ee9fc327f23a1, type: 2}
       arc:
@@ -92,7 +92,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 360
+          m_ConstantMax: -180
       targetOffset:
         x:
           curve:
@@ -147,8 +147,26 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 55
+          m_ConstantMax: 180
       direction: 2
+      maxIteration:
+        curve:
+          m_Mode: 0
+          m_CurveMultiplier: 10
+          m_CurveMin:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_CurveMax:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_ConstantMin: 0
+          m_ConstantMax: 10
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
