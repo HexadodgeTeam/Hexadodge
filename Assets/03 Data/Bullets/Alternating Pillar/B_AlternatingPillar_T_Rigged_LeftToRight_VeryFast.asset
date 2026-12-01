@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
-  m_Name: B_AlternatingPillar_I_LeftToRight 2
+  m_Name: B_AlternatingPillar_T_Rigged_LeftToRight_VeryFast
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   transform: {fileID: 11400000, guid: 7b7c62eca8693414c96b3ee8f72189df, type: 2}
   properties:
@@ -34,7 +34,7 @@ MonoBehaviour:
         m_ConstantMax: 1.8
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 0
+    impactType: 1
     destroyOnImpact: 0
     impactPower:
       curve:
@@ -239,4 +239,4 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
-      m_ColorMax: {r: 1, g: 1, b: 1, a: 0.3137255}
+      m_ColorMax: {r: 1, g: 1, b: 1, a: 1}

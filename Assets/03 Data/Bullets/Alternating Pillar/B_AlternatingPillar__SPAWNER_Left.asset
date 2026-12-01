@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
-  m_Name: B_AlternatingPillar_T_LeftToRight 1
+  m_Name: B_AlternatingPillar__SPAWNER_Left
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   transform: {fileID: 11400000, guid: 332ecd51dafeea9439bc65d964522f13, type: 2}
   properties:
@@ -31,7 +31,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 4
+        m_ConstantMax: 0
     intangibleStart: 0.1
     intangibleEnd: 0.1
     impactType: 1
@@ -74,8 +74,8 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 1
       bullets:
-      - {fileID: 11400000, guid: 27238816ba7f8e9489b7ed8a61cf778c, type: 2}
-      - {fileID: 11400000, guid: a54399d9c2005ce47915dc2910d78fa8, type: 2}
+      - {fileID: 11400000, guid: 0c206dcb0c7cea64e98061450be73d10, type: 2}
+      - {fileID: 11400000, guid: 825b845a3dde662448eb8b193e78d1ad, type: 2}
       arc:
         curve:
           m_Mode: 0
