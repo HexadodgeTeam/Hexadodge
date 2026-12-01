@@ -65,12 +65,15 @@ public class LeaderboardView : MonoBehaviour
             Refresh();
         }
     }
-    void Fill(int i, LeaderboardRow row)
+    
+    private void Fill(int i, LeaderboardRow row)
     {
+        Debug.Log(i);
+        if (i >= Rank.Length) return;
+        
         int.TryParse(row.attempts, out int attempts);
         int.TryParse(row.successes, out int successes);
         int fails = Mathf.Max(0, attempts - successes);
-
         
         var avatar = PlayerIDPicture.GetAvatarSprite(row.avatarId);
         avatarImages[i].sprite = avatar;
@@ -79,8 +82,6 @@ public class LeaderboardView : MonoBehaviour
         Rank[i].text = (i + pages + 1).ToString();
         pseudoTexts[i].text = row.pseudo;
         scoreTexts[i].text  = row.TimeText;
-        
-
         
         var slots = itemRows[i].slots;
         for (int s = 0; s < slots.Length; s++)

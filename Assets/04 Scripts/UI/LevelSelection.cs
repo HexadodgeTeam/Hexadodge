@@ -234,9 +234,13 @@ public class LevelSelection : MonoBehaviour
 
         RefreshMatAnim();
 
-        if (PlayerIdentity.Instance.pb[currentLevel] < 999999)
-            pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
-        else pb.text = "No PB";
+        if (currentLevel < PlayerIdentity.Instance.pb.Count)
+        {
+            pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999
+                ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff")
+                : "No PB";
+        }
+        
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
         playButtonImage.color = CurrentFight.FirstColor;
