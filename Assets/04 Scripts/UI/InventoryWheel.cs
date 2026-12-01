@@ -19,6 +19,7 @@ public class InventoryWheel : MonoBehaviour
     public List<Image> ConditionEmplacement = new List<Image>();
     public Sprite emptySlotSprite;
     public Sprite emptySlotSprite2;
+    public Sprite emptySlotSprite3;
 
     [Header("Focus et description")]
     public bool IsInventory;
@@ -608,8 +609,9 @@ public class InventoryWheel : MonoBehaviour
         if (image == null) return;
 
         Sprite sprite = skill != null ? skill.Icon : null;
-        if (sprite == null) sprite = emptySlotSprite;
-
+        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
+        else if (sprite == null) sprite = emptySlotSprite3;
+        
         if (image.sprite != sprite) image.sprite = sprite;
     }
 
@@ -620,7 +622,8 @@ public class InventoryWheel : MonoBehaviour
         if (image == null) return;
 
         Sprite sprite = skill != null ? conditionSprite[(int)skill.condition] : null;
-        if (sprite == null) sprite = emptySlotSprite;
+        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
+        else if (sprite == null) sprite = emptySlotSprite3;
 
         if (image.sprite != sprite) image.sprite = sprite;
     }
@@ -633,7 +636,8 @@ public class InventoryWheel : MonoBehaviour
         if (image == null) return;
 
         Sprite sprite = skill != null ? rarity[(int)skill.rarity] : null;
-        if (sprite == null) sprite = emptySlotSprite2;
+        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite2;
+        else if (sprite == null) sprite = emptySlotSprite3;
 
         if (image.sprite != sprite) image.sprite = sprite;
     }
