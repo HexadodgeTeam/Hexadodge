@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
     private static readonly int Hit = Animator.StringToHash("Hit");
 
     [SerializeField] private Animator enemyAnimator;
+    [SerializeField] private EnemyMatManager matManager;
     
     private int _health;
     private float _healthRatio;
@@ -41,6 +42,7 @@ public class Enemy : MonoBehaviour
         _data = data;
         Health = data.maxHealth;
         enemyAnimator.runtimeAnimatorController = data.animator;
+        matManager.Init(data.material, false);
     }
 
     public void TakeDamage(int amount)
@@ -52,5 +54,10 @@ public class Enemy : MonoBehaviour
     public void TriggerAnim(int hash)
     {
         enemyAnimator.SetTrigger(hash);
+    }
+
+    public void Paint(int colorIndex)
+    {
+        matManager.Paint(colorIndex);
     }
 }

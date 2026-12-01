@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6458505824735696100}
   - component: {fileID: 8802657376753565302}
+  - component: {fileID: 2809121799630672950}
   m_Layer: 5
   m_Name: LevelSelection
   m_TagString: Untagged
@@ -69,16 +70,31 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  fights:
-  - {fileID: 11400000, guid: 1e1fcf67c04cf9e48b8520e3838097fd, type: 2}
-  - {fileID: 11400000, guid: 52fefae77d48a4a48814c2df1e5673a6, type: 2}
-  - {fileID: 11400000, guid: 201613e97aded594e9f396b3cbec525e, type: 2}
-  - {fileID: 11400000, guid: a59708ddf6f772c48b55ccc92f933fc8, type: 2}
-  changeSpeed: 0.2
-  enemytransform:
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
-  - {x: 0, y: 0}
+  materials: []
+  materialsToApply: []
+  LeaderBoard: []
+  BG: {fileID: 0}
   ennemyName: {fileID: 0}
+  changeSpeed: 0.2
+  playButton: {fileID: 0}
+  playButtonImage: {fileID: 0}
+  matManager: {fileID: 2809121799630672950}
   currentLevel: 0
   previousLevel: 0
+  actualFloor: 0
+  isOpen: 0
+  runtimeMats: []
+  canInteract: 1
+  pb: {fileID: 0}
+--- !u!114 &2809121799630672950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132619306447135695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ea14c99d8ae6014999cd56cb25592f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMatManager

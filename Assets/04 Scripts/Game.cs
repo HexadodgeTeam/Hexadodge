@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Game : MonoBehaviour
 {
+    private const int MaxFrameRate = 60;
+    
     public static Game Instance { get; private set; }
     
     public static float TimeScale { private get; set; }
@@ -21,8 +23,10 @@ public class Game : MonoBehaviour
         TimeScale = 1f;
         ScaledTime = 0f;
         Instance = this;
-        QualitySettings.vSyncCount = 0;
-        Application.targetFrameRate = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+        
+        QualitySettings.vSyncCount = -1;
+        Application.targetFrameRate = MaxFrameRate;
+        
         if (FightDataTransfer.Instance) SetFight(FightDataTransfer.Instance.fightData);
         else StartFight();
         fight.Init(PlayerState.Instance.gameData.fight);

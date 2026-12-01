@@ -30,6 +30,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private float changeSpeed;
     [SerializeField] private Button playButton;
     [SerializeField] private Image playButtonImage;
+    [SerializeField] private EnemyMatManager matManager;
 
     public int currentLevel = 0;
     public int previousLevel = 0;
@@ -283,10 +284,11 @@ public class LevelSelection : MonoBehaviour
             {
                 materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
                 materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
+                matManager.Init(Fights[i].enemy.material, data.beaten);
+                
                 int[] levels = SlotLevels();
                 displayedLevels = levels;
             }
-            
         }
     }
    /* private void LateUpdate()

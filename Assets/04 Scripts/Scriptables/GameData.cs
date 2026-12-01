@@ -1,5 +1,4 @@
 using System;
-using JetBrains.Annotations;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Game", menuName = "Scriptable Objects/Game")]

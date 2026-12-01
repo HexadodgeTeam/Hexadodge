@@ -68,7 +68,6 @@ public class LeaderboardView : MonoBehaviour
     
     private void Fill(int i, LeaderboardRow row)
     {
-        Debug.Log(i);
         if (i >= Rank.Length) return;
         
         int.TryParse(row.attempts, out int attempts);

@@ -56,7 +56,8 @@ public class FightData : ScriptableObject, IGizmosDrawer
     [SerializeField]
     internal FightData[] fightUnlocks;
     
-    public FightDataInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction) => new(this, animTriggerAction, spawnAction);
+    public FightDataInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
+        => new(this, animTriggerAction, spawnAction, paintEnemyAction);
 
     public Color FirstColor => levels[0].phase.color;
     
@@ -76,15 +77,15 @@ public class FightDataInstance
     private float _waitTimer = 0f;
     private bool _clearBulletsOnEnd;
     
-    public FightDataInstance(FightData data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction)
+    public FightDataInstance(FightData data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
     {
         _levels = new FightLevelInstance[data.levels.Length];
         for (int i = 0; i < _levels.Length; i++)
         {
-            _levels[i] = data.levels[i].Instance(animTriggerAction, spawnAction);
+            _levels[i] = data.levels[i].Instance(animTriggerAction, spawnAction, paintEnemyAction);
         }
         _currentLevelIndex = GetLevelIndex(1);
-        _levels[_currentLevelIndex].phase.Start();
+        _levels[_currentLevelIndex].Phase.Start();
         _waitTimer = data.waitBetweenPhases.Instance();
         _clearBulletsOnEnd = data.clearBulletsOnEnd;
     }
@@ -101,12 +102,12 @@ public class FightDataInstance
 
         if (_currentLevelIndex != nextLevelIndex)
         {
-            _levels[_currentLevelIndex].phase.End();
+            _levels[_currentLevelIndex].Phase.End();
             _currentLevelIndex = nextLevelIndex;
-            _levels[_currentLevelIndex].phase.Start();
+            _levels[_currentLevelIndex].Phase.Start();
         }
         
-        _levels[nextLevelIndex].phase.Tick();
+        _levels[nextLevelIndex].Phase.Tick();
     }
 
     private int GetLevelIndex(float enemyHealthRatio)
@@ -116,10 +117,10 @@ public class FightDataInstance
         
         for (var i = 0; i < _levels.Length; i++)
         {
-            if (enemyHealthRatio <= _levels[i].enemyHealthFraction && lowestValidRatio > _levels[i].enemyHealthFraction)
+            if (enemyHealthRatio <= _levels[i].EnemyHealthFraction && lowestValidRatio > _levels[i].EnemyHealthFraction)
             {
                 levelIndex = i;
-                lowestValidRatio = _levels[i].enemyHealthFraction;
+                lowestValidRatio = _levels[i].EnemyHealthFraction;
             }
         }
         
@@ -135,7 +136,7 @@ public class FightDataInstance
     {
         foreach (FightLevelInstance level in _levels)
         {
-            level.phase.ReRoll();
+            level.Phase.ReRoll();
         }
     }
 }
@@ -149,17 +150,18 @@ public struct FightLevel
     [Tooltip("Fraction de la vie de l'ennemi auquel la phase se déclenche.")]
     [Range(0, 1)] public float enemyHealthFraction;
 
-    public FightLevelInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction) => new(this, animTriggerAction,spawnAction);
+    public FightLevelInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
+        => new(this, animTriggerAction, spawnAction, paintEnemyAction);
 }
 
 public struct FightLevelInstance
 {
-    public readonly FightPhaseInstance phase;
-    public readonly float enemyHealthFraction;
+    public readonly FightPhaseInstance Phase;
+    public readonly float EnemyHealthFraction;
 
-    public FightLevelInstance(FightLevel data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction)
+    public FightLevelInstance(FightLevel data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
     {
-        phase = data.phase.Instance(animTriggerAction, spawnAction);
-        enemyHealthFraction = data.enemyHealthFraction;
+        Phase = data.phase.Instance(animTriggerAction, spawnAction, paintEnemyAction);
+        EnemyHealthFraction = data.enemyHealthFraction;
     }
 }
