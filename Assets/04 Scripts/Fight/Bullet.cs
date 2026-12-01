@@ -62,6 +62,8 @@ public class Bullet : MonoBehaviour
             circleCollider.includeLayers = data.properties.collider.isWall ? wallLayerMask : triggerLayerMask;
             boxCollider.excludeLayers = data.properties.collider.isWall ? triggerLayerMask : wallLayerMask;
             circleCollider.excludeLayers = data.properties.collider.isWall ? triggerLayerMask : wallLayerMask;
+            circleCollider.enabled = false;
+            boxCollider.enabled = false;
             UpdateColliders();
         }
 
