@@ -149,6 +149,24 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 0
+      maxIteration:
+        curve:
+          m_Mode: 0
+          m_CurveMultiplier: 200
+          m_CurveMin:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_CurveMax:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_ConstantMin: 0
+          m_ConstantMax: 200
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
@@ -239,4 +257,4 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
-      m_ColorMax: {r: 1, g: 1, b: 1, a: 0.3137255}
+      m_ColorMax: {r: 1, g: 1, b: 1, a: 0.08627451}
