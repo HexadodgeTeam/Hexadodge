@@ -79,7 +79,7 @@ public class BulletProperties
         public ExplosionDirection direction = ExplosionDirection.Player;
 
         [Tooltip("Nombre d'itérations max d'explosion.")]
-        public IntCurve maxIteration = 10;
+        public IntCurve maxIteration = 200;
     }
 
     public Collider collider;

@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private Animator enemyAnimator;
     [SerializeField] private EnemyMatManager matManager;
+    [SerializeField] private SpriteRenderer sr;
     
     private int _health;
     private float _healthRatio;
@@ -43,6 +44,7 @@ public class Enemy : MonoBehaviour
         Health = data.maxHealth;
         enemyAnimator.runtimeAnimatorController = data.animator;
         matManager.Init(data.material, false);
+        sr.material = data.material;
     }
 
     public void TakeDamage(int amount)
