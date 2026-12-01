@@ -27,7 +27,7 @@ public abstract class BulletEmitterInstance : PeriodDataInstance
         _spawnAction.Invoke(_properties);
     }
 
-    public abstract void Tick(float time01);
+    public abstract void Tick(float time01, float lifetime);
     
     public override void ReRoll()
     {

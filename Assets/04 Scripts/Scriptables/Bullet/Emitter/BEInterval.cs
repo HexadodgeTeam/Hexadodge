@@ -8,21 +8,36 @@ public class BEInterval : BulletEmitter
     [Tooltip("Intervalle d'émission.")]
     public FloatCurve interval;
 
+    [Tooltip("Temps (réel) où l'émission commence.")]
+    public float startFromLifeTimeStart;
+
+    [Tooltip("Temps (réel) avant la fin où l'émission finit.")]
+    public float endFromLifetimeEnd;
+
     public override BulletEmitterInstance Instance(Action<Properties> spawnAction) => new BEIntervalInstance(this, spawnAction);
 }
 
 public class BEIntervalInstance : BulletEmitterInstance
 {
+    private BEInterval _data;
     private FloatCurveInstance _interval;
     private float _throwTimer = 0f;
+    private float _start;
 
     public BEIntervalInstance(BEInterval data, Action<Properties> spawnAction) : base(data, spawnAction)
     {
+        _data = data;
         _interval = data.interval.Instance();
+        _start = Game.ScaledTime;
     }
 
-    public override void Tick(float time01)
+    public override void Tick(float time01, float lifetime)
     {
+        float realTime = Game.ScaledTime - _start;
+
+        if (realTime < _data.startFromLifeTimeStart) return;
+        if (realTime > lifetime - _data.endFromLifetimeEnd) return;
+        
         if (_throwTimer > 0f)
         {
             _throwTimer -= Game.DeltaTime;
@@ -43,5 +58,6 @@ public class BEIntervalInstance : BulletEmitterInstance
         
         _interval.ReRoll();
         _throwTimer = 0f;
+        _start = Game.ScaledTime;
     }
 }

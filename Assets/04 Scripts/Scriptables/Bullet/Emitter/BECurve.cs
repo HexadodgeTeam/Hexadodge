@@ -21,7 +21,7 @@ public class BECurveInstance : BulletEmitterInstance
         _curve = data.curve.Instance();
     }
 
-    public override void Tick(float time01)
+    public override void Tick(float time01, float lifetime)
     {
         float period01 = GetPeriod01(time01);
 
