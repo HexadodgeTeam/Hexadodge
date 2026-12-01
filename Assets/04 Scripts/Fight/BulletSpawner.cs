@@ -29,7 +29,7 @@ public class BulletSpawner : MonoBehaviour
     public void SpawnBullet(BulletSpawn data)
     {
         Bullet bullet = _pool.Spawn(data.Position, data.Rotation);
-        if (bullet) bullet.Init(_pool, data.Bullet, data.Mirror);
+        if (bullet) bullet.Init(_pool, data.Bullet, data.Mirror, 0);
     }
 
     public void ClearBullets()

@@ -26,6 +26,7 @@ public class Bullet : MonoBehaviour
     private Coroutine _releaseRoutine;
     private bool _colliderOn;
     private bool _activeRenderer = true;
+    private int _iteration; // De combien d'itérations d'explosion est issue cette bullet.
     
     // Bullet pattern variables.
     private (bool x, bool y) _mirror;
@@ -35,7 +36,7 @@ public class Bullet : MonoBehaviour
             ? boxCollider
             : circleCollider;
 
-    public void Init(Pool<Bullet> pool, BulletData data, (bool x, bool y) mirror)
+    public void Init(Pool<Bullet> pool, BulletData data, (bool x, bool y) mirror, int iteration)
     {
         if (!FightTest.ModifyOnPlay && _data == data)
         {
@@ -64,6 +65,7 @@ public class Bullet : MonoBehaviour
             UpdateColliders();
         }
 
+        _iteration = iteration;
         _mirror = mirror;
         spriteRenderer.flipX = mirror.x;
         spriteRenderer.flipY = mirror.y;
@@ -132,6 +134,8 @@ public class Bullet : MonoBehaviour
 
     private void SpawnExplosionProjectiles()
     {
+        if (_iteration >= _properties.ExplosionMaxIteration) return; // Don't explode if max iteration.
+        
         int bulletCount = _properties.ExplosionBulletCount.Eval(_t);
         float arc = _properties.ExplosionArc.Eval(_t);
         float angleOffset = _properties.RotationOffset.Eval(_t) + _data.properties.explosion.direction switch
@@ -151,7 +155,8 @@ public class Bullet : MonoBehaviour
             Bullet bullet = _pool.Spawn(transform.position, rotation);
             if (bullet) bullet.Init(_pool, _data.properties.explosion.bullets.Length > 0
                 ? _data.properties.explosion.bullets.RandomElement()
-                : _data, (_mirror.x, _mirror.y));
+                : _data, (_mirror.x, _mirror.y),
+                _iteration + 1);
         }
     }
 
@@ -190,7 +195,7 @@ public class Bullet : MonoBehaviour
             {
                 StopCoroutine(_releaseRoutine);
                 
-                if (!playerDied) // Leave bullet if player death (for death animation).
+                if (!playerDied) // Keep bullet alive if player death (for lose animation).
                     Die();
             }
         }

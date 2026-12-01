@@ -77,6 +77,9 @@ public class BulletProperties
                  "Player : vers le joueur.\n" +
                  "Random : aléatoire.")]
         public ExplosionDirection direction = ExplosionDirection.Player;
+
+        [Tooltip("Nombre d'itérations max d'explosion.")]
+        public IntCurve maxIteration = 10;
     }
 
     public Collider collider;
@@ -114,6 +117,7 @@ public class BulletPropertiesInstance
     public FloatCurveInstance ExplosionArc;
     public FloatCurveInstance RotationOffset;
     public Vector2CurveInstance TargetOffset;
+    public IntCurveInstance ExplosionMaxIteration;
 
     public BulletPropertiesInstance(BulletProperties data)
     {
@@ -123,6 +127,7 @@ public class BulletPropertiesInstance
         ExplosionArc = data.explosion.arc.Instance();
         RotationOffset = data.explosion.rotationOffset.Instance();
         TargetOffset = data.explosion.targetOffset.Instance();
+        ExplosionMaxIteration = data.explosion.maxIteration.Instance();
     }
 
     public void ReRoll()
@@ -133,5 +138,6 @@ public class BulletPropertiesInstance
         ExplosionArc.ReRoll();
         RotationOffset.ReRoll();
         TargetOffset.ReRoll();
+        ExplosionMaxIteration.ReRoll();
     }
 }
