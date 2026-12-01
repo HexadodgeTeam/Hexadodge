@@ -300,6 +300,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &432971723 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6763930796714996072, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+  m_PrefabInstance: {fileID: 1321342857412453879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ca987f32a07d14ca6dc17b8504be9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardView
 --- !u!114 &509569022 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7285484278359410547, guid: 12798c997135de74494a7878d4aa8bdb, type: 3}
@@ -342,6 +353,7 @@ Transform:
   m_Children:
   - {fileID: 1180531564}
   - {fileID: 1214643374}
+  - {fileID: 6957539799711713662}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1006444940 stripped
@@ -527,6 +539,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 907757976}
     - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: LeaderBoard.Array.size
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: 'LeaderBoard.Array.data[0]'
       value: 
       objectReference: {fileID: 2125986051}
@@ -550,6 +566,18 @@ PrefabInstance:
       propertyPath: 'LeaderBoard.Array.data[5]'
       value: 
       objectReference: {fileID: 1667819584}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'LeaderBoard.Array.data[6]'
+      value: 
+      objectReference: {fileID: 432971723}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'LeaderBoard.Array.data[7]'
+      value: 
+      objectReference: {fileID: 147997031601679871}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'LeaderBoard.Array.data[8]'
+      value: 
+      objectReference: {fileID: 3020037245983609851}
     - target: {fileID: 3729192357616323156, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_Name
       value: MenuPrincipal
@@ -1189,6 +1217,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &147997031601679871 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8074065815044792350, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+  m_PrefabInstance: {fileID: 1321342857412453879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ca987f32a07d14ca6dc17b8504be9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardView
 --- !u!1001 &664372762095129041
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1246,6 +1285,86 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bfcda01289ea7b545b195e5e1e62dae3, type: 3}
+--- !u!1001 &1321342857412453879
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 907757977}
+    m_Modifications:
+    - target: {fileID: 1298888448956429906, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_Name
+      value: BG_Lobby_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 21.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6763930796714996072, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: leaderboard
+      value: 
+      objectReference: {fileID: 2109204276}
+    - target: {fileID: 8074065815044792350, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: leaderboard
+      value: 
+      objectReference: {fileID: 2109204276}
+    - target: {fileID: 8561884790519193762, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+      propertyPath: leaderboard
+      value: 
+      objectReference: {fileID: 2109204276}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+--- !u!114 &3020037245983609851 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8561884790519193762, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+  m_PrefabInstance: {fileID: 1321342857412453879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03ca987f32a07d14ca6dc17b8504be9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeaderboardView
 --- !u!1001 &3997665793553959591
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1301,6 +1420,10 @@ PrefabInstance:
     - target: {fileID: 6261282977252235410, guid: 834ee47df1f113947a543476082dd78b, type: 3}
       propertyPath: m_Name
       value: BG_Lobby_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6886884413304517187, guid: 834ee47df1f113947a543476082dd78b, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8409087694250131901, guid: 834ee47df1f113947a543476082dd78b, type: 3}
       propertyPath: leaderboard
@@ -1445,6 +1568,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
+--- !u!4 &6957539799711713662 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4198379184382940989, guid: 04afc7abf374eb548b32389bb454f1be, type: 3}
+  m_PrefabInstance: {fileID: 1321342857412453879}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7113151674066333459
 PrefabInstance:
   m_ObjectHideFlags: 0

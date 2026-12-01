@@ -60,11 +60,11 @@ public class FightTest : AbstractFight
                 _patternSequenceInstance.Start();
                 break;
             case FightPhase fightPhase:
-                _fightPhaseInstance = fightPhase.Instance(TriggerEnemyAnim, SpawnBullet);
+                _fightPhaseInstance = fightPhase.Instance(TriggerEnemyAnim, SpawnBullet, enemy.Paint);
                 _fightPhaseInstance.Start();
                 break;
             case FightData fightData:
-                _fightInstance = fightData.Instance(TriggerEnemyAnim, SpawnBullet);
+                _fightInstance = fightData.Instance(TriggerEnemyAnim, SpawnBullet, enemy.Paint);
                 break;
         }
     }

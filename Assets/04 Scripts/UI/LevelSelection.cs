@@ -30,6 +30,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private float changeSpeed;
     [SerializeField] private Button playButton;
     [SerializeField] private Image playButtonImage;
+    [SerializeField] private EnemyMatManager matManager;
 
     public int currentLevel = 0;
     public int previousLevel = 0;
@@ -234,9 +235,13 @@ public class LevelSelection : MonoBehaviour
 
         RefreshMatAnim();
 
-        if (PlayerIdentity.Instance.pb[currentLevel] < 999999)
-            pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
-        else pb.text = "No PB";
+        if (currentLevel < PlayerIdentity.Instance.pb.Count)
+        {
+            pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999
+                ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff")
+                : "No PB";
+        }
+        
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
         playButtonImage.color = CurrentFight.FirstColor;
@@ -279,10 +284,11 @@ public class LevelSelection : MonoBehaviour
             {
                 materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
                 materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
+                matManager.Init(Fights[i].enemy.material, data.beaten);
+                
                 int[] levels = SlotLevels();
                 displayedLevels = levels;
             }
-            
         }
     }
    /* private void LateUpdate()

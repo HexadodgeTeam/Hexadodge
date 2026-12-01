@@ -28,21 +28,26 @@ public class FightPhase : ScriptableObject, IGizmosDrawer
     
     [Tooltip("Supposant que Random Order = true, si une même séquence peut s'enchaîner plus d'une fois d'affilée.")]
     [SerializeField] internal bool randomSequenceCanRepeat = false;
+    
+    [Tooltip("Faire disparaître les bullets à la fin de la phase.")]
+    [SerializeField] internal bool clearBulletsOnEnd;
 
     [Tooltip("Durée d'attente entre 2 séquences.\n" +
              "Utiliser une courbe ici n'a aucun effet.")]
     [SerializeField] internal FloatCurve waitBetweenSequence = 0.5f;
 
+    [Header("Visual")]
     [Tooltip("Couleur du joueur lors de la phase.")]
     [SerializeField] internal Color color = Color.white;
     
     [Tooltip("Dégradé de la peinture lors de la phase.")]
     [SerializeField] internal Gradient gradient;
     
-    [Tooltip("Faire disparaître les bullets à la fin de la phase.")]
-    [SerializeField] internal bool clearBulletsOnEnd;
+    [Tooltip("Indices des couleurs à activer sur l'ennemi à la fin de la phase.")]
+    [SerializeField] internal List<int> enemyColorIndices;
 
-    public FightPhaseInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction) => new(this, animTriggerAction, spawnAction);
+    public FightPhaseInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
+        => new(this, animTriggerAction, spawnAction, paintEnemyAction);
 
     public void OnDrawGizmos()
     {
@@ -66,6 +71,7 @@ public class FightPhaseInstance
     private readonly PatternSequenceInstance[] _allSequences;
     private readonly int _normalCount;
     private readonly bool[] _consumed;
+    private readonly Action<int> _paintEnemyAction;
 
     private readonly Queue<int> _startQueue = new();
     private readonly List<int> _cycle = new();
@@ -75,17 +81,21 @@ public class FightPhaseInstance
     private int _lastSequenceIndex = -1;
     private int _currentSequenceIndex;
 
+    // Curves.
     private FloatCurveInstance _periodInstance;
     private FloatCurveInstance _waitBetweenSequenceInstance;
 
+    // Phase timing.
     private float _phaseStart = 0f;
     private float _phaseTime;
     private float _waitTimer = 0f;
     private bool _isWaiting = false;
 
-    public FightPhaseInstance(FightPhase data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction)
+    public FightPhaseInstance(FightPhase data,
+        Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
     {
         _data = data;
+        _paintEnemyAction = paintEnemyAction;
 
         _normalCount = _data.sequences.Length;
         int oneTimeCount = _data.oneTimeSequences?.Length ?? 0;
@@ -156,6 +166,12 @@ public class FightPhaseInstance
     public void End()
     {
         if (_data.clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
+
+        // Enable matching materials on enemy.
+        foreach (int i in _data.enemyColorIndices)
+        {
+            _paintEnemyAction.Invoke(i);
+        }
     }
 
     public void ReRoll()
