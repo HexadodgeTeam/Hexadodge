@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2545f9fcc63c4417a6b31c994301ff72, type: 3}
-  m_Name: BTC_Aiguille_Rotation_AntiHoraire
+  m_Name: BTC_Aiguille_Rotation_Horaire
   m_EditorClassIdentifier: Assembly-CSharp::BTCartesian
   period:
     curve:
@@ -155,10 +155,10 @@ MonoBehaviour:
         serializedVersion: 2
         m_Curve:
         - serializedVersion: 3
-          time: 0
+          time: -0.0005576756
           value: -1
-          inSlope: 2
-          outSlope: 2
+          inSlope: 1.9977719
+          outSlope: 1.9977719
           tangentMode: 34
           weightedMode: 0
           inWeight: 0
@@ -166,8 +166,8 @@ MonoBehaviour:
         - serializedVersion: 3
           time: 0.5
           value: 0
-          inSlope: 2
-          outSlope: 2
+          inSlope: 1.9977719
+          outSlope: 1.9977719
           tangentMode: 34
           weightedMode: 0
           inWeight: 0.33333334
