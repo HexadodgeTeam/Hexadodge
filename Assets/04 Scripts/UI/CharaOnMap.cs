@@ -9,12 +9,16 @@ public class CharaOnMap : MonoBehaviour
     [SerializeField]private List<RectTransform> mapPoint = new List<RectTransform>();
     [SerializeField]private LevelSelection levelSelection;
     [SerializeField]private List<RectTransform> transitionList = new List<RectTransform>();
+    [SerializeField] private AnimBeforeActive close;
+    private bool openTransition;
     
     public float moveDuration = 1f;
 
     private void OnEnable()
     {
+        openTransition = true;
         UpdateCharPosition();
+        
     }
 
     public void UpdateCharPosition()
@@ -43,13 +47,30 @@ private IEnumerator MovePlayer(
     if (!transition1.HasValue || !transition2.HasValue)
     {
         yield return StartCoroutine(LerpPosition(startPosition, targetPosition, moveDuration));
+        if (openTransition)
+        {
+            openTransition = false;
+            yield break;
+        }
+        yield return new WaitForSeconds(0.2f);
+        close.StartWaitForAnim(false);
         yield break;
     }
 
     yield return StartCoroutine(LerpPosition(startPosition, transition1.Value, moveDuration / 3f));
     yield return StartCoroutine(LerpPosition(transition1.Value, transition2.Value, moveDuration / 3f));
     yield return StartCoroutine(LerpPosition(transition2.Value, targetPosition, moveDuration / 3f));
+    if (openTransition)
+    {
+        openTransition = false;
+        yield break;
+    }
+    yield return new WaitForSeconds(0.2f);
+    close.StartWaitForAnim(false);
+    yield return null;
 }
+
+
 
 private IEnumerator LerpPosition(Vector2 startPosition,Vector2 targetPosition,float duration)
     {
@@ -67,5 +88,6 @@ private IEnumerator LerpPosition(Vector2 startPosition,Vector2 targetPosition,fl
     }
 
     player.anchoredPosition = targetPosition;
+    
     }
 }
