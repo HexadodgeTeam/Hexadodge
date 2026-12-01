@@ -48,7 +48,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 2
+        m_ConstantMax: 1
     bullets:
     - {fileID: 11400000, guid: 1163626f354f30644be697a1b2927027, type: 2}
     arc:
@@ -86,7 +86,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 180
+        m_ConstantMax: 0
     targetOffset:
       x:
         curve:
@@ -160,6 +160,6 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0.1
-  startFromLifeTimeStart: 1
-  endFromLifetimeEnd: 1
+      m_ConstantMax: 0.2
+  startFromLifeTimeStart: 0
+  endFromLifetimeEnd: 0
