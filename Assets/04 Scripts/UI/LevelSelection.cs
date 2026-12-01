@@ -283,8 +283,8 @@ public class LevelSelection : MonoBehaviour
             if (PlayerState.Instance.Fights.TryGetValue(Fights[i], out var data))
             {
                 materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
+                matManager.Init(Fights[i].enemy.material, data.beaten, false);
                 materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
-                matManager.Init(Fights[i].enemy.material, data.beaten);
                 
                 int[] levels = SlotLevels();
                 displayedLevels = levels;

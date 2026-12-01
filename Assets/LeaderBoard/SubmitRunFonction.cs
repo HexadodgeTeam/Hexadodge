@@ -67,8 +67,11 @@ public class SubmitRunFonction : MonoBehaviour
 
       if (x >= 0)
       {
-         PlayerIdentity.Instance.SetPb(x, timer);
-         print("pb checked");
+         if (PlayerIdentity.Instance)
+         {
+            PlayerIdentity.Instance.SetPb(x, timer);
+            print("pb checked");
+         }
       }
       _ = LevelLeaderboard.SubmitRun(Lvl, timer, item, pallierSkillTime, restLife);
       _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);

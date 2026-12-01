@@ -129,6 +129,9 @@ public class FightDataInstance
 
     public void End()
     {
+        // End last phase.
+        _levels[^1].Phase.End();
+        
         if (_clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
     }
 

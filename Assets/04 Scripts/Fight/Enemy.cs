@@ -43,7 +43,7 @@ public class Enemy : MonoBehaviour
         _data = data;
         Health = data.maxHealth;
         enemyAnimator.runtimeAnimatorController = data.animator;
-        matManager.Init(data.material, false);
+        matManager.Init(data.material, false, true);
         sr.material = data.material;
     }
 
@@ -58,7 +58,7 @@ public class Enemy : MonoBehaviour
         enemyAnimator.SetTrigger(hash);
     }
 
-    public void Paint(int colorIndex)
+    public void MatPaint(int colorIndex)
     {
         matManager.Paint(colorIndex);
     }

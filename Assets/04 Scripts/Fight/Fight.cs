@@ -19,7 +19,7 @@ public class Fight : AbstractFight
 
     private void Init()
     {
-        _fightInstance = data.Instance(enemy.TriggerAnim, bulletSpawner.SpawnBullet, enemy.Paint);
+        _fightInstance = data.Instance(enemy.TriggerAnim, bulletSpawner.SpawnBullet, enemy.MatPaint);
         enemy.Init(data.enemy);
         UIManager.Instance.SetLevelTitle(data.title);
         if (data.arenaPrefab)
