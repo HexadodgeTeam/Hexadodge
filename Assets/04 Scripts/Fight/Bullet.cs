@@ -96,7 +96,7 @@ public class Bullet : MonoBehaviour
         
         foreach (BulletEmitterInstance emitter in _properties.Emitters)
         {
-            emitter.Tick(_t);
+            emitter.Tick(_t, _lifetime);
         }
     }
 
