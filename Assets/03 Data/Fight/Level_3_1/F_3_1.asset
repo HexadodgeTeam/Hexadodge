@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91da48a2d56e49c41877df8d7d574be2, type: 3}
+  m_Name: F_3_1
+  m_EditorClassIdentifier: Assembly-CSharp::FightData
+  id: 6
+  title: 3 - 1
+  waitBetweenPhases:
+    curve:
+      m_Mode: 0
+      m_CurveMultiplier: 0.5
+      m_CurveMin:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_CurveMax:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_ConstantMin: 0
+      m_ConstantMax: 0.5
+  levels:
+  - phase: {fileID: 11400000, guid: ca481a67441540e48927a1e52226804c, type: 2}
+    enemyHealthFraction: 1
+  - phase: {fileID: 11400000, guid: 332736ea2fdd2d641aa240d47d9b69b5, type: 2}
+    enemyHealthFraction: 0.6
+  enemy: {fileID: 11400000, guid: 51e238c9337727a4aa420782f02203fd, type: 2}
+  nextFight: {fileID: 11400000, guid: 9aa25536fe1287941a50652e82a04435, type: 2}
+  arenaPrefab: {fileID: 380617452342323654, guid: c37ff07be71e980478a5d2bcf64dda5d, type: 3}
+  gridPrefab: {fileID: 6382766917628874271, guid: beec8fd751d1798448ae5c65792cebea, type: 3}
+  playerSpawnPoint: {x: 0, y: 0}
+  backgroundPrefab: {fileID: 0}
+  borderPrefab: {fileID: 0}
+  clearBulletsOnEnd: 1
+  skillRewards: []
+  fightUnlocks: []
