@@ -15,7 +15,8 @@ public class BulletProperties
     {
         BulletDirection,
         Player,
-        Random
+        Random,
+        World
     }
 
     [Tooltip("Durée de vie du bullet. Il est toujours détruit après ce laps de temps.\n" +
@@ -63,6 +64,11 @@ public class BulletProperties
         [SerializeField]
         internal FloatCurve arc = 360;
 
+        [Tooltip("Décalage de la cible des bullets qui apparaissent à l'explosion." +
+                 " Utile pour les directions Player et World.")]
+        [SerializeField]
+        internal Vector2Curve targetOffset;
+
         [Tooltip("Décalage de la rotation de l'explosion.")] [SerializeField]
         internal FloatCurve rotationOffset = 0;
 
@@ -107,6 +113,7 @@ public class BulletPropertiesInstance
     public IntCurveInstance ExplosionBulletCount;
     public FloatCurveInstance ExplosionArc;
     public FloatCurveInstance RotationOffset;
+    public Vector2CurveInstance TargetOffset;
 
     public BulletPropertiesInstance(BulletProperties data)
     {
@@ -115,6 +122,7 @@ public class BulletPropertiesInstance
         ExplosionBulletCount = data.explosion.bulletCount.Instance();
         ExplosionArc = data.explosion.arc.Instance();
         RotationOffset = data.explosion.rotationOffset.Instance();
+        TargetOffset = data.explosion.targetOffset.Instance();
     }
 
     public void ReRoll()
@@ -124,5 +132,6 @@ public class BulletPropertiesInstance
         ExplosionBulletCount.ReRoll();
         ExplosionArc.ReRoll();
         RotationOffset.ReRoll();
+        TargetOffset.ReRoll();
     }
 }

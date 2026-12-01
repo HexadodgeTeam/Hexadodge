@@ -138,8 +138,10 @@ public class Bullet : MonoBehaviour
         {
             BulletProperties.ExplosionDirection.BulletDirection => transform.eulerAngles.z,
             BulletProperties.ExplosionDirection.Player => Vector2.SignedAngle(Vector2.right,
-                Player.Pos - (Vector2)transform.position),
+                Player.Pos + _properties.TargetOffset.Eval(_t) - (Vector2)transform.position),
             BulletProperties.ExplosionDirection.Random => Random.Range(0f, 360f),
+            BulletProperties.ExplosionDirection.World => Vector2.SignedAngle(Vector2.right,
+                _properties.TargetOffset.Eval(_t) - (Vector2)transform.position),
             _ => throw new ArgumentOutOfRangeException()
         };
         for (int i = 0; i < bulletCount; i++)
