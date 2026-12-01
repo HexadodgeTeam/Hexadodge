@@ -6948,14 +6948,14 @@ MonoBehaviour:
   - {fileID: 6295599596678084325}
   - {fileID: 304345876879258700}
   - {fileID: 3595184535580290283}
+  Rank:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   scoreTexts:
   - {fileID: 7506099297133324774}
   - {fileID: 9157423863791236208}
   - {fileID: 1336123307555380342}
-  resultTexts:
-  - {fileID: 4619242219517263434}
-  - {fileID: 4557384040729917936}
-  - {fileID: 6385411282713563721}
   itemRows:
   - slots:
     - {fileID: 2038404017538207333}
@@ -6988,6 +6988,7 @@ MonoBehaviour:
   - {fileID: -7973351307694376670, guid: 92c34a6e366eb7d4d8735642ea33b4d0, type: 3}
   - {fileID: 5388731694364953681, guid: ea482585a49c44942b360fa215c2e370, type: 3}
   - {fileID: 2135681095202253407, guid: 18378d479d098ff439cf361dbe065d85, type: 3}
+  pages: 0
 --- !u!1 &2616328606461204027
 GameObject:
   m_ObjectHideFlags: 0
@@ -9575,14 +9576,14 @@ MonoBehaviour:
   - {fileID: 8978388944436704466}
   - {fileID: 5009843682209926647}
   - {fileID: 1209004788394800053}
+  Rank:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   scoreTexts:
   - {fileID: 1336326840244230363}
   - {fileID: 3346343696179442707}
   - {fileID: 2599682365524384273}
-  resultTexts:
-  - {fileID: 4911255163722168664}
-  - {fileID: 6208802174364019190}
-  - {fileID: 8729909475604081978}
   itemRows:
   - slots:
     - {fileID: 291909290881275275}
@@ -9615,6 +9616,7 @@ MonoBehaviour:
   - {fileID: -7973351307694376670, guid: 92c34a6e366eb7d4d8735642ea33b4d0, type: 3}
   - {fileID: 5388731694364953681, guid: ea482585a49c44942b360fa215c2e370, type: 3}
   - {fileID: 2135681095202253407, guid: 18378d479d098ff439cf361dbe065d85, type: 3}
+  pages: 0
 --- !u!1 &4056750281212230984
 GameObject:
   m_ObjectHideFlags: 0
@@ -14715,6 +14717,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6103344966419418730, guid: c1ebd3cee85df1843acd70019c974f4f, type: 3}
+      propertyPath: Rank.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6103344966419418730, guid: c1ebd3cee85df1843acd70019c974f4f, type: 3}
       propertyPath: itemRows.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -14877,6 +14883,10 @@ PrefabInstance:
     - target: {fileID: 6544938556473250084, guid: c1ebd3cee85df1843acd70019c974f4f, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: LeaderboardTester, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8436482067139283244, guid: c1ebd3cee85df1843acd70019c974f4f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

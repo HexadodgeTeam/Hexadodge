@@ -78,7 +78,7 @@ public class LeaderboardView : MonoBehaviour
         avatarImages[i].sprite = avatar;
         avatarImages[i].enabled = avatar != null;
 
-        Rank[i].text = (i + pages + 1).ToString();
+        if (Rank[i]!=null)Rank[i].text = (i + pages + 1).ToString();
         pseudoTexts[i].text = row.pseudo;
         scoreTexts[i].text  = row.TimeText;
         
