@@ -31,6 +31,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private Button playButton;
     [SerializeField] private Image playButtonImage;
     [SerializeField] private EnemyMatManager matManager;
+    [SerializeField] private List<GameObject> flecheLvl = new();
 
     public int currentLevel = 0;
     public int previousLevel = 0;
@@ -38,6 +39,8 @@ public class LevelSelection : MonoBehaviour
     public bool isOpen = false;
     public Material[] runtimeMats;
     public bool canInteract = true;
+    public Color32 Boutonflechecolo;
+    public Color32 Boutonflechecolobase;
 
     private RectTransform[] rects;
     private Animator[] anims;
@@ -97,6 +100,48 @@ public class LevelSelection : MonoBehaviour
             pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
         else pb.text = "No PB";
         ChangeSpecificLevel(PlayerState.Instance.GetLevel());
+        UpdateFleche();
+       
+    }
+
+    void UpdateFleche()
+    {
+        if (currentLevel  % 3 == 0 ) flecheLvl[0].SetActive(false);
+        else
+        {
+            flecheLvl[0].SetActive(true);
+            if (IsUnlocked(currentLevel - 1)) flecheLvl[0].GetComponent<Image>().color = Boutonflechecolo;
+            else flecheLvl[0].GetComponent<Image>().color = Boutonflechecolobase;
+        }
+        if (currentLevel  % 3 == 2 ) flecheLvl[1].SetActive(false);
+        else
+        {
+            flecheLvl[1].SetActive(true);
+            if (IsUnlocked(currentLevel + 1)) flecheLvl[1].GetComponent<Image>().color = Boutonflechecolo;
+            else flecheLvl[1].GetComponent<Image>().color = Boutonflechecolobase;
+            
+        }
+        if(currentLevel/3==0)flecheLvl[2].SetActive(false);
+        else
+        {
+            flecheLvl[2].SetActive(true);
+            if (currentLevel / 3 - 1 >= 0)
+                
+            {
+            if (IsUnlocked((((currentLevel/3)-1)*3))) flecheLvl[2].GetComponent<Image>().color = Boutonflechecolo;
+            else flecheLvl[2].GetComponent<Image>().color = Boutonflechecolobase;
+            }
+        }
+        if(currentLevel/3==2)flecheLvl[3].SetActive(false);
+        else
+        {
+            flecheLvl[3].SetActive(true);
+            
+            if (IsUnlocked(((currentLevel/3)+1)*3)) flecheLvl[3].GetComponent<Image>().color = Boutonflechecolo;
+            else flecheLvl[3].GetComponent<Image>().color = Boutonflechecolobase;
+           
+            
+        }
     }
 
     private void OnDestroy()
@@ -156,6 +201,9 @@ public class LevelSelection : MonoBehaviour
 
         bool forward = dir > 0;
         int first = actualFloor * LevelsPerFloor;
+        
+        if (currentLevel  % size == 0 && dir == -1) return;
+        if (currentLevel  % size == 2 && dir == 1) return;
 
         previousLevel = currentLevel;
         currentLevel = first + (currentLevel - first + (forward ? 1 : size - 1)) % size;
@@ -170,7 +218,7 @@ public class LevelSelection : MonoBehaviour
         int entry = forward ? SlotRight : SlotLeft;
         SoundManager.Instance.PlaySound("Swipe");
         StartCoroutine(Transition(exit, entry, entry));
-        
+        UpdateFleche();
         PlayerState.Instance.SetLevel(currentLevel);
     }
 
@@ -191,7 +239,7 @@ public class LevelSelection : MonoBehaviour
         int from = next ? SlotPrevFloor : SlotNextFloor;
         SoundManager.Instance.PlaySound("Swipe");
         StartCoroutine(Transition(exit, exit, from));
-        
+       UpdateFleche();
         PlayerState.Instance.SetLevel(currentLevel);
     }
 

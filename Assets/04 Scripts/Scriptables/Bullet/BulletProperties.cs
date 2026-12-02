@@ -156,11 +156,19 @@ public class BulletPropertiesInstance
         MaxIteration = data.maxIteration.Instance();
         Explosion = data.explosion.Instance();
         
-        Emitters = new BulletEmitterInstance[data.emitters.Length];
-        for (var i = 0; i < data.emitters.Length; i++)
-        {
-            Emitters[i] = data.emitters[i].Instance(spawnAction);
-        }
+		if (data.emitters != null)
+		{
+			Emitters = new BulletEmitterInstance[data.emitters.Length];
+			
+			for (var i = 0; i < data.emitters.Length; i++)
+			{
+				Emitters[i] = data.emitters[i].Instance(spawnAction);
+			}
+		}
+		else
+		{
+			Emitters = Array.Empty<BulletEmitterInstance>();
+		}
     }
 
     public void ReRoll()
