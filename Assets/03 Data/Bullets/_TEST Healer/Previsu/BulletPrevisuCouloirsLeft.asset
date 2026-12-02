@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
   m_Name: BulletPrevisuCouloirsLeft
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 11400000, guid: f36b0450a74f96841b677607cf188f6c, type: 2}
+  transform: {fileID: 11400000, guid: c2b4a1972d35e9542bc8a3d17ca7ae77, type: 2}
   properties:
     lifetime:
       curve:
@@ -74,7 +74,7 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 1
       bullets:
-      - {fileID: 11400000, guid: 83b8dd7b09600c34eb743fcb01f6b114, type: 2}
+      - {fileID: 11400000, guid: 4215e18549904fd42ad77e6ab54a2d96, type: 2}
       arc:
         curve:
           m_Mode: 0
@@ -149,6 +149,24 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 1
+      maxIteration:
+        curve:
+          m_Mode: 0
+          m_CurveMultiplier: 200
+          m_CurveMin:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_CurveMax:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_ConstantMin: 0
+          m_ConstantMax: 200
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}

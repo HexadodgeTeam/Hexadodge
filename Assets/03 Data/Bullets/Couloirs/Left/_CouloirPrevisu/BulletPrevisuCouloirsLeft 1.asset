@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
-  m_Name: BulletCouloirsLeft
+  m_Name: BulletPrevisuCouloirsLeft 1
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 11400000, guid: 76786514336928d43acef3a6febb0469, type: 2}
+  transform: {fileID: 11400000, guid: 8d2afed91b4be9548b41f3d013bbc1db, type: 2}
   properties:
     lifetime:
       curve:
@@ -31,11 +31,11 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 2
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 2
-    destroyOnImpact: 1
+    impactType: 0
+    destroyOnImpact: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -72,8 +72,9 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 0
-      bullets: []
+          m_ConstantMax: 1
+      bullets:
+      - {fileID: 11400000, guid: 83b8dd7b09600c34eb743fcb01f6b114, type: 2}
       arc:
         curve:
           m_Mode: 0
@@ -148,13 +149,31 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 1
+      maxIteration:
+        curve:
+          m_Mode: 0
+          m_CurveMultiplier: 200
+          m_CurveMin:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_CurveMax:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          m_ConstantMin: 0
+          m_ConstantMax: 200
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
       circleRadius: 0.5
       isWall: 0
   animation:
-    sprite: {fileID: -3791335136706530532, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
+    sprite: {fileID: 7761446687801348396, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:
@@ -213,17 +232,17 @@ MonoBehaviour:
         key1: {r: 1, g: 1, b: 1, a: 1}
         key2: {r: 1, g: 0, b: 0, a: 0}
         key3: {r: 1, g: 1, b: 1, a: 0}
-        key4: {r: 1, g: 1, b: 1, a: 0}
-        key5: {r: 1, g: 0.67838156, b: 0.058825016, a: 0}
-        key6: {r: 1, g: 0.65827984, b: 0, a: 0}
+        key4: {r: 1, g: 0.65827984, b: 0, a: 0}
+        key5: {r: 1, g: 0, b: 0, a: 0}
+        key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 16962
-        ctime2: 21395
+        ctime1: 16384
+        ctime2: 20971
         ctime3: 26214
-        ctime4: 33924
-        ctime5: 56861
-        ctime6: 65535
+        ctime4: 49151
+        ctime5: 65342
+        ctime6: 0
         ctime7: 0
         atime0: 0
         atime1: 16384
@@ -235,7 +254,7 @@ MonoBehaviour:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: -1
-        m_NumColorKeys: 7
+        m_NumColorKeys: 6
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}

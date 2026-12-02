@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fbab8d94972011544bcb0fd61bf3b71a, type: 3}
-  m_Name: PatternCouloirsLeft
+  m_Name: BP_Couloirs_MursOpresseurs_TopToBottom
   m_EditorClassIdentifier: Assembly-CSharp::BulletPattern
   period:
     curve:
@@ -29,11 +29,11 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 5
+      m_ConstantMax: 0
   bulletThrows:
-  - bullet: {fileID: 11400000, guid: 2aca7f686adc0ce48a0e7f80e2901b48, type: 2}
+  - bullet: {fileID: 11400000, guid: 44028f3d075ea5d4781ed2d16a64265e, type: 2}
     throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: 8e610521bbe9999458377b68c831c05b, type: 2}
+    spawn: {fileID: 11400000, guid: 1f49616b27f70b54e94c6e2b837f7bff, type: 2}
     spawnCount:
       curve:
         m_Mode: 0
@@ -51,7 +51,7 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     spawnPeriodOverride:
       curve:
         m_Mode: 0
@@ -91,4 +91,4 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 4
+      m_ConstantMax: 10

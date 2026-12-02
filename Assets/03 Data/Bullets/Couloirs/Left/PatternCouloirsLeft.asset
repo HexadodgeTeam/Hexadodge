@@ -29,11 +29,11 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 5
+      m_ConstantMax: 0
   bulletThrows:
   - bullet: {fileID: 11400000, guid: 2aca7f686adc0ce48a0e7f80e2901b48, type: 2}
     throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: 8e610521bbe9999458377b68c831c05b, type: 2}
+    spawn: {fileID: 11400000, guid: 203982957b6487a47945d0ca5bd7c2fa, type: 2}
     spawnCount:
       curve:
         m_Mode: 0
@@ -51,7 +51,7 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 10
     spawnPeriodOverride:
       curve:
         m_Mode: 0
