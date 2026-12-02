@@ -660,5 +660,17 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 11
-  animTriggers: []
+  animTriggers:
+  - animationTrigger: Pause
+    triggerTime: 3
+  - animationTrigger: Rewind
+    triggerTime: 3.5
+  - animationTrigger: Pause
+    triggerTime: 5.5
+  - animationTrigger: Pause
+    triggerTime: 8
+  - animationTrigger: Pause
+    triggerTime: 9.75
+  - animationTrigger: Fast_Forward
+    triggerTime: 10.25
   clearBulletsOnEnd: 0
