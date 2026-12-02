@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
-  m_Name: B_TurnToPlayer
+  m_Name: B_ChasePlayer
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 11400000, guid: 47ac410b2b88ac246ac022e32168b986, type: 2}
+  transform: {fileID: 11400000, guid: 89ee225e28865f246a03bec5e354ab6c, type: 2}
   properties:
     lifetime:
       curve:
@@ -166,8 +166,7 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 1
-    emitters:
-    - {fileID: 11400000, guid: aa67e587b17983f48a7149a940c7962d, type: 2}
+    emitters: []
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
