@@ -1215,5 +1215,11 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 15
-  animTriggers: []
+  animTriggers:
+  - animationTrigger: Enter_Loop
+    triggerTime: 0
+  - animationTrigger: Exit_Loop
+    triggerTime: 14
+  - animationTrigger: Prep_A
+    triggerTime: 15
   clearBulletsOnEnd: 0

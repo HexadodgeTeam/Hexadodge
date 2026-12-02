@@ -327,5 +327,17 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 7
-  animTriggers: []
-  clearBulletsOnEnd: 0
+  animTriggers:
+  - animationTrigger: Fast_Forward
+    triggerTime: 2
+  - animationTrigger: Fast_Forward
+    triggerTime: 3
+  - animationTrigger: Fast_Forward
+    triggerTime: 4
+  - animationTrigger: Fast_Forward
+    triggerTime: 5
+  - animationTrigger: Prep_A
+    triggerTime: 8.7
+  - animationTrigger: Prep_A
+    triggerTime: 6.7
+  clearBulletsOnEnd: 1
