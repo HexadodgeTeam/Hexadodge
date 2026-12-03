@@ -17,6 +17,7 @@ public class ChangePseudo : MonoBehaviour
 
     public void changePseudo()
     {
+        if (_pseudo.text.Length <= 3) return;
         _ = PlayerIdentity.SetPseudo(_pseudo.text);
         RefreshPlayerPseudo();
     }
