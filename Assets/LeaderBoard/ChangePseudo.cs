@@ -1,11 +1,14 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ChangePseudo : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _pseudo;
     [SerializeField] private TextMeshProUGUI _pseudoToChange;
     public GameObject butonPDP;
+    public Slider sensitivitySlider;
+    public GameSettingsPanel gameSettingsPanel;
     
     private void OnEnable()
     {
@@ -28,5 +31,10 @@ public class ChangePseudo : MonoBehaviour
     public void activePDPChoice()
     {
         butonPDP.SetActive(!butonPDP.activeSelf);
+    }
+
+    public void UpdateSensitivity()
+    {
+        gameSettingsPanel.UpdateSensitivity(sensitivitySlider.value);
     }
 }
