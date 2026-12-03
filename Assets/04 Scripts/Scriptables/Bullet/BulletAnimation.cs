@@ -9,6 +9,7 @@ public class BulletAnimation
     public Sprite[] spriteOverLifetime;
     public IntCurve spriteOverLifetimeCurve;
     public ParticleSystem.MinMaxGradient color = Color.white;
+    public IntCurve orderInLayer;
 
     public BulletAnimationInstance Instance() => new(this);
 }
@@ -18,12 +19,14 @@ public class BulletAnimationInstance
     private BulletAnimation _data;
     private GradientInstance _gradientInstance;
     private IntCurveInstance _spriteOverLifetimeInstance;
+    private IntCurveInstance _orderInLayerInstance;
 
     public BulletAnimationInstance(BulletAnimation data)
     {
         _data = data;
         _gradientInstance = new GradientInstance(data.color);
         if (data.enableSpriteOverLifetime) _spriteOverLifetimeInstance = data.spriteOverLifetimeCurve.Instance();
+        _orderInLayerInstance = data.orderInLayer.Instance();
     }
 
     public Sprite GetSpriteOverLifetime(float lifetime01)
@@ -34,6 +37,11 @@ public class BulletAnimationInstance
             return _data.spriteOverLifetime[_spriteOverLifetimeInstance.Eval(lifetime01)];
         
         return null;
+    }
+
+    public int GetOrderInLayerOverLifetime(float lifetime01)
+    {
+        return _orderInLayerInstance.Eval(lifetime01);
     }
     
     public Color GetColor(float lifetime01)

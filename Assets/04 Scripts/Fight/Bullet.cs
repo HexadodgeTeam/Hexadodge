@@ -110,8 +110,8 @@ public class Bullet : MonoBehaviour
         if (!_activeRenderer) return;
         
         spriteRenderer.color = _animation.GetColor(_t);
-        
         if (_data.animation.enableSpriteOverLifetime) spriteRenderer.sprite = _animation.GetSpriteOverLifetime(_t);
+        spriteRenderer.sortingOrder = _animation.GetOrderInLayerOverLifetime(_t);
     }
 
     private void UpdateTransform()
