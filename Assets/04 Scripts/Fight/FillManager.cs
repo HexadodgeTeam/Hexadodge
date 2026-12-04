@@ -14,7 +14,7 @@ public class FillManager : MonoBehaviour
     [SerializeField] private FillGrid grid;
     
     private int _currentSkillIndex = NoSkill;
-    private readonly List<SkillData> _skills = new();
+    private List<SkillDataInstance> _skills;
 
     public bool HasSkill => _currentSkillIndex != NoSkill;
     private int CurrentSkillIndex
@@ -28,23 +28,20 @@ public class FillManager : MonoBehaviour
         }
     }
     
+    public void Init(List<SkillDataInstance> skills)
+    {
+        _skills = skills;
+    }
+    
     private void Start()
     {
         UIManager.Instance.SetThresholdIndicators(skillFractions);
         grid.OnFillUpdated = SetFillFraction;
         
-        foreach (SkillData skill in _skills)
+        foreach (SkillDataInstance skill in _skills)
         {
             skill.OnStart();
             skill.OnLevelReached(CurrentSkillIndex);
-        }
-    }
-
-    public void Init(List<SkillData> baseSkills)
-    {
-        foreach (SkillData skill in baseSkills)
-        {
-            _skills.Add(skill);
         }
     }
     
@@ -53,7 +50,7 @@ public class FillManager : MonoBehaviour
         while (CurrentSkillIndex + 1 < skillFractions.Length && fraction >= skillFractions[CurrentSkillIndex + 1])
         {
             CurrentSkillIndex++;
-            foreach (SkillData skill in _skills)
+            foreach (SkillDataInstance skill in _skills)
             {
                 skill.OnLevelReached(CurrentSkillIndex);
             }

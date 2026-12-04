@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Game : MonoBehaviour
@@ -16,7 +17,9 @@ public class Game : MonoBehaviour
     [SerializeField] private FillManager fill;
     [SerializeField] private AbstractFight fight;
     [SerializeField] private GameObject background;
-    public SubmitRunFonction subRun;
+    [SerializeField] private SubmitRunFonction subRun;
+    
+    private readonly List<SkillDataInstance> _skillInstances = new();
     
     private void Awake()
     {
@@ -29,8 +32,14 @@ public class Game : MonoBehaviour
         
         if (FightDataTransfer.Instance) SetFight(FightDataTransfer.Instance.fightData);
         else StartFight();
+        
+        foreach (SkillData skill in PlayerState.Instance.EquippedSkills)
+        {
+            _skillInstances.Add(skill.Instance());
+        }
+        
         fight.Init(PlayerState.Instance.gameData.fight);
-        fill.Init(PlayerState.Instance.EquippedSkills);
+        fill.Init(_skillInstances);
     }
 
     private void FixedUpdate()
@@ -55,7 +64,7 @@ public class Game : MonoBehaviour
         
         if (!attacked) return false;
         
-        foreach (SkillData skill in PlayerState.Instance.EquippedSkills)
+        foreach (SkillDataInstance skill in _skillInstances)
         {
             skill.OnAttack(skillIndex);
         }

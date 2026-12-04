@@ -17,11 +17,35 @@ public class SkillData : ScriptableObject
              "Si 0, est actif en continu.")]
     public int level;
 
-    [Tooltip("Effets de la compétence.")] public SkillEffect[] effects;
+    [Tooltip("Effets de la compétence.")]
+    public SkillEffect[] effects;
 
+    public SkillDataInstance Instance() => new(this);
+}
+
+public class SkillDataInstance
+{
+    private readonly SkillData _data;
+    private readonly SkillEffectInstance[] _effects;
+    
+    public SkillDataInstance(SkillData data)
+    {
+        _data = data;
+        
+        if (data.effects != null)
+        {
+            _effects = new SkillEffectInstance[data.effects.Length];
+
+            for (int i = 0; i < data.effects.Length; i++)
+            {
+                _effects[i] = data.effects[i].Instance();
+            }
+        }
+    }
+    
     public void OnStart()
     {
-        foreach (SkillEffect effect in effects)
+        foreach (SkillEffectInstance effect in _effects)
         {
             effect.OnStart();
         }
@@ -29,9 +53,9 @@ public class SkillData : ScriptableObject
 
     public void OnLevelReached(int levelFrom0)
     {
-        if (levelFrom0 + 1 == level)
+        if (levelFrom0 + 1 == _data.level)
         {
-            foreach (SkillEffect effect in effects)
+            foreach (SkillEffectInstance effect in _effects)
             {
                 effect.OnLevelReached();
             }
@@ -40,9 +64,9 @@ public class SkillData : ScriptableObject
 
     public void OnAttack(int levelFrom0)
     {
-        if (levelFrom0 + 1 >= level)
+        if (levelFrom0 + 1 >= _data.level)
         {
-            foreach (SkillEffect effect in effects)
+            foreach (SkillEffectInstance effect in _effects)
             {
                 effect.OnAttack();
             }

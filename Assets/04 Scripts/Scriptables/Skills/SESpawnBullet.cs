@@ -3,30 +3,35 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SE_SB_Name", menuName = "Scriptable Objects/Skills/Effects/Spawn Bullet")]
 public class SESpawnBullet : SkillEffect
 {
-    [SerializeField] private BulletThrow[] bulletThrows;
-    [SerializeField] private bool spawnOnLevelReached = false;
-    [SerializeField] private bool spawnOnAttack = true;
+    public BulletThrow[] bulletThrows;
+    public bool spawnOnLevelReached = false;
+    public bool spawnOnAttack = true;
+
+    public override SkillEffectInstance Instance() => new SESpawnBulletInstance(this);
+}
+
+public class SESpawnBulletInstance : SkillEffectInstance<SESpawnBullet>
+{
+    private readonly BulletThrowInstance[] _bulletThrows;
     
-    private BulletThrowInstance[] _bulletThrows;
-
-    public override void OnStart()
+    public SESpawnBulletInstance(SESpawnBullet data) : base(data)
     {
-        _bulletThrows = new BulletThrowInstance[bulletThrows.Length];
-
-        for (int i = 0; i < bulletThrows.Length; i++)
+        _bulletThrows = new BulletThrowInstance[data.bulletThrows.Length];
+        
+        for (int i = 0; i < data.bulletThrows.Length; i++)
         {
-            _bulletThrows[i] = bulletThrows[i].Instance(SkillManager.Instance.SpawnBullet);
+            _bulletThrows[i] = data.bulletThrows[i].Instance(SkillManager.Instance.SpawnBullet);
         }
     }
 
     public override void OnLevelReached()
     {
-        if (spawnOnLevelReached) SpawnBullet();
+        if (_data.spawnOnLevelReached) SpawnBullet();
     }
 
     public override void OnAttack()
     {
-        if (spawnOnAttack) SpawnBullet();
+        if (_data.spawnOnAttack) SpawnBullet();
     }
 
     private void SpawnBullet()

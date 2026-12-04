@@ -3,37 +3,46 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SE_SP_Name", menuName = "Scriptable Objects/Skills/Effects/Spawn Prefab")]
 public class SESpawnPrefab : SkillEffect
 {
-    [SerializeField] private GameObject prefab;
-    [SerializeField] private bool spawnOnLevelReached = false;
-    [SerializeField] private bool spawnOnAttack = true;
-    [SerializeField] private bool destroyOnAttack = false;
-    [SerializeField] private bool spawnOnPlayer = false;
-    [SerializeField] private bool attachToPlayer = false;
-    [SerializeField] private float destroyAfter = -1;
+    public GameObject prefab;
+    public bool spawnOnLevelReached = false;
+    public bool spawnOnAttack = true;
+    public bool destroyOnAttack = false;
+    public bool spawnOnPlayer = false;
+    public bool attachToPlayer = false;
+    public float destroyAfter = -1;
 
+    public override SkillEffectInstance Instance() => new SESpawnPrefabInstance(this);
+}
+
+public class SESpawnPrefabInstance : SkillEffectInstance<SESpawnPrefab>
+{
     private GameObject _prefabInstance;
-    
+
+    public SESpawnPrefabInstance(SESpawnPrefab data) : base(data) { }
+
     public override void OnLevelReached()
     {
-        if (spawnOnLevelReached) SpawnPrefab();
+        if (_data.spawnOnLevelReached) SpawnPrefab();
     }
 
     public override void OnAttack()
     {
-        if (destroyOnAttack && _prefabInstance) Destroy(_prefabInstance); 
-        if (spawnOnAttack) SpawnPrefab();
+        if (_data.destroyOnAttack && _prefabInstance) Object.Destroy(_prefabInstance); 
+        if (_data.spawnOnAttack) SpawnPrefab();
     }
 
     private void SpawnPrefab()
     {
-        _prefabInstance = Instantiate(prefab, spawnOnPlayer ? Player.Pos : Vector3.zero, Quaternion.identity);
+        _prefabInstance = Object.Instantiate(_data.prefab, 
+            _data.spawnOnPlayer ? Player.Pos : Vector3.zero,
+            Quaternion.identity);
 
-        if (attachToPlayer)
+        if (_data.attachToPlayer)
             _prefabInstance.transform.parent = SkillManager.Instance.GetPlayerTransform();
 
-        if (destroyAfter > 0)
+        if (_data.destroyAfter > 0)
         {
-            Destroy(_prefabInstance, destroyAfter);
+            Object.Destroy(_prefabInstance, _data.destroyAfter);
         }
     }
 }

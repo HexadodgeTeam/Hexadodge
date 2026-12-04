@@ -4,15 +4,22 @@ using UnityEngine;
 public class SEAttackBonus : SkillEffect
 {
     [Tooltip("Bonus d'attaque du joueur. Addition.")]
-    [SerializeField] private int attackBonus = 1;
+    public int attackBonus = 1;
+
+    public override SkillEffectInstance Instance() => new SEAttackBonusInstance(this);
+}
+
+public class SEAttackBonusInstance : SkillEffectInstance<SEAttackBonus>
+{
+    public SEAttackBonusInstance(SEAttackBonus data) : base(data) { }
     
     public override void OnLevelReached()
     {
-        SkillManager.Instance.AddAttackBonus(attackBonus);
+        SkillManager.Instance.AddAttackBonus(_data.attackBonus);
     }
 
     public override void OnAttack()
     {
-        SkillManager.Instance.AddAttackBonus(-attackBonus);
+        SkillManager.Instance.AddAttackBonus(-_data.attackBonus);
     }
 }

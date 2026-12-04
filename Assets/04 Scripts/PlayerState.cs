@@ -7,9 +7,11 @@ public class PlayerState : MonoBehaviour
     
     public static PlayerState Instance;
     
-    [SerializeField] private PlayerMatColorReplacer matColorReplacer;
-
+    [Header("Data")]
     public GameData gameData;
+    
+    [Header("References")]
+    [SerializeField] private PlayerMatColorReplacer matColorReplacer;
 
     public List<SkillData> ObtainedSkills { get; } = new();
     public List<SkillData> EquippedSkills { get; } = new();
@@ -30,7 +32,7 @@ public class PlayerState : MonoBehaviour
         }
     }
     
-    private void LoadData()
+    public void LoadData()
     {
         SaveData saveData = SaveSystem.Load();
         
