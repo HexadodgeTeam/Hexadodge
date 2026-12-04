@@ -25,6 +25,11 @@ public class SkillManager : MonoBehaviour
         fight.AddAttackBonus(value);
     }
 
+    public void SpawnBullet(BulletSpawn spawn)
+    {
+        bulletSpawner.SpawnBullet(spawn);
+    }
+    
     public void ClearBullets()
     {
         bulletSpawner.ClearBullets();

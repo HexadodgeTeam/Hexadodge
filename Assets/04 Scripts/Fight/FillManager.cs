@@ -32,8 +32,10 @@ public class FillManager : MonoBehaviour
     {
         UIManager.Instance.SetThresholdIndicators(skillFractions);
         grid.OnFillUpdated = SetFillFraction;
+        
         foreach (SkillData skill in _skills)
         {
+            skill.OnStart();
             skill.OnLevelReached(CurrentSkillIndex);
         }
     }

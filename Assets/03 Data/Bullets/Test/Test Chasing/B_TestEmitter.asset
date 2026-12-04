@@ -34,7 +34,7 @@ MonoBehaviour:
         m_ConstantMax: 3
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 1
+    impactType: 0
     destroyOnImpact: 1
     impactPower:
       curve:
@@ -307,3 +307,21 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
+    orderInLayer:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0

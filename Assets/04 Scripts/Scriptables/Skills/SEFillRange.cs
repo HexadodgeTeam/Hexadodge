@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "PSE_FR_Name", menuName = "Scriptable Objects/Skills/Passive Effects/Fill Range")]
-public class PSEFillRange : PassiveSkillEffect
+[CreateAssetMenu(fileName = "SE_FR_Name", menuName = "Scriptable Objects/Skills/Effects/Fill Range")]
+public class SEFillRange : SkillEffect
 {
     [Tooltip("Multiplicateur du rayon de peinture du joueur.")]
     [SerializeField] private float fillRangeMultiplier = 1f;
