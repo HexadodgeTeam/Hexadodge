@@ -46,4 +46,9 @@ public class SkillManager : MonoBehaviour
         
         player.PaintCircle(radius);
     }
+
+    public Transform GetPlayerTransform()
+    {
+        return player.transform;
+    }
 }
