@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32b9d51769f0de1479899beb47cce2e1, type: 3}
+  m_Name: S_Sablier Explosif (2-1)
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  ID: 5
+  Name: Sablier Explosif (2-1)
+  Description: "Aux attaques de palier 3 d\xE9clence une explosion de peinture autour
+    du joueur "
+  Icon: {fileID: 21300000, guid: 8347269b54c4ad9498772107a25c8566, type: 3}
+  lore: "Sablier autrefois poss\xE9der par le spectre d'un poulpe pi\xE9ger dans
+    un clocher suite a une innondation , il est dit qu'il as faisais sonner le clocher
+    meme apr\xE8s la disparition de la population"
+  rarity: 1
+  condition: 3
+  level: 3
+  effects:
+  - {fileID: 11400000, guid: 1af0e4b13cda682429cfd233be828602, type: 2}
