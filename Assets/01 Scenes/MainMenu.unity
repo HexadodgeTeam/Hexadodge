@@ -736,6 +736,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 509569022}
+    - target: {fileID: 642780169800691924, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 654460713108129941, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
@@ -864,6 +868,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2687962669399714777, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: skillIcon
+      value: 
+      objectReference: {fileID: 1276674558}
     - target: {fileID: 2789915202074920745, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1314,6 +1322,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03ca987f32a07d14ca6dc17b8504be9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeaderboardView
+--- !u!114 &1276674558 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8149351582899550204, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1358792621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1409,6 +1428,8 @@ MonoBehaviour:
   - 0
   - 0
   - 0
+  rank: 
+  Precedentrank: 
   avatarSprites:
   - {fileID: 8710790205098349949, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
   - {fileID: 5065538612734893647, guid: f33c87657a4e9eb4ba9db3677e7529f4, type: 3}
