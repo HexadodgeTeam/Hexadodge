@@ -76,6 +76,7 @@ public class FightDataInstance
     private readonly FightLevelInstance[] _levels;
     private float _waitTimer = 0f;
     private bool _clearBulletsOnEnd;
+    private FloatCurveInstance _waitBetweenPhases;
     
     public FightDataInstance(FightData data, Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
     {
@@ -86,7 +87,8 @@ public class FightDataInstance
         }
         _currentLevelIndex = GetLevelIndex(1);
         _levels[_currentLevelIndex].Phase.Start();
-        _waitTimer = data.waitBetweenPhases.Instance();
+        _waitBetweenPhases = data.waitBetweenPhases.Instance();
+        _waitTimer = _waitBetweenPhases.Eval(0f);
         _clearBulletsOnEnd = data.clearBulletsOnEnd;
     }
 
@@ -105,9 +107,10 @@ public class FightDataInstance
             _levels[_currentLevelIndex].Phase.End();
             _currentLevelIndex = nextLevelIndex;
             _levels[_currentLevelIndex].Phase.Start();
+            _waitTimer = _waitBetweenPhases.Eval(1 - enemyHealthFraction);
         }
         
-        _levels[nextLevelIndex].Phase.Tick();
+        _levels[_currentLevelIndex].Phase.Tick();
     }
 
     private int GetLevelIndex(float enemyHealthRatio)
@@ -130,7 +133,7 @@ public class FightDataInstance
     public void End()
     {
         // End last phase.
-        _levels[^1].Phase.End();
+        _levels[_currentLevelIndex].Phase.End();
         
         if (_clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
     }

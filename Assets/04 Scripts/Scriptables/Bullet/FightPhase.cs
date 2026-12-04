@@ -89,7 +89,7 @@ public class FightPhaseInstance
     private float _phaseStart = 0f;
     private float _phaseTime;
     private float _waitTimer = 0f;
-    private bool _isWaiting = false;
+    private bool _isWaiting = true;
 
     public FightPhaseInstance(FightPhase data,
         Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
@@ -107,10 +107,12 @@ public class FightPhaseInstance
         {
             _allSequences[i] = _data.sequences[i].Instance(animTriggerAction, spawnAction);
         }
-        for (int i = 0; i < oneTimeCount; i++)
+        if (_data.oneTimeSequences != null)
         {
-            if (_data.oneTimeSequences != null)
+            for (int i = 0; i < oneTimeCount; i++)
+            {
                 _allSequences[_normalCount + i] = _data.oneTimeSequences[i].Instance(animTriggerAction, spawnAction);
+            }
         }
 
         _periodInstance = _data.period.Instance();
@@ -165,6 +167,9 @@ public class FightPhaseInstance
 
     public void End()
     {
+        PatternSequenceInstance currentSequence = _allSequences[_currentSequenceIndex];
+        currentSequence.End();
+        
         if (_data.clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
 
         // Enable matching materials on enemy.
