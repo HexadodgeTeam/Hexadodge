@@ -29,7 +29,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 10
+      m_ConstantMax: 16
   timelines:
   - pattern: {fileID: 11400000, guid: 42b0e49a34253d14c86cba8d06c6ce40, type: 2}
     start:
@@ -49,7 +49,7 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 0
+        m_ConstantMax: 1
     end:
       curve:
         m_Mode: 0
@@ -67,6 +67,16 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 1
-  animTriggers: []
+        m_ConstantMax: 2
+  animTriggers:
+  - animationTrigger: Loop_Start
+    triggerTime: 0.2
+  - animationTrigger: Loop_Exit
+    triggerTime: 12.5
+  - animationTrigger: IdleBreak
+    triggerTime: 14
+  - animationTrigger: Loop_Attack
+    triggerTime: 9.6
+  - animationTrigger: Loop_Attack
+    triggerTime: 11
   clearBulletsOnEnd: 0
