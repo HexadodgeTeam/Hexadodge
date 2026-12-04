@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,6 +12,9 @@ public class LeaderboardView : MonoBehaviour
     {
         public Image[] slots;
     }
+
+    public List<RectTransform> ScorePlayer = new();
+    public bool isAnimatedLeaderBoard;
 
     [Header("Données")]
     public string levelId = "1-1";
@@ -34,6 +39,7 @@ public class LeaderboardView : MonoBehaviour
         if (leaderboard == null) return;
 
         await PlayerIdentity.Init();
+        if (isAnimatedLeaderBoard) pages = PlayerIdentity.Instance.Precedentrank[0]-10;
         int perPage = pseudoTexts.Length;
         var rows = await leaderboard.FetchTop(levelId, pages + perPage);
         if (this == null) return;
@@ -43,6 +49,44 @@ public class LeaderboardView : MonoBehaviour
             if (i + pages < rows.Count) Fill(i, rows[i + pages]);
             else Clear(i);
         }
+
+        if (isAnimatedLeaderBoard) StartCoroutine(AnimationLB());
+    }
+
+    private IEnumerator AnimationLB()
+    {
+        int precedentRank = PlayerIdentity.Instance.Precedentrank[0];
+        int actualRank = PlayerIdentity.Instance.rank[0];
+        int rankDiff = precedentRank-actualRank;
+        print ("PrecedentRank: " + precedentRank + ", ActualRank: " + actualRank+"RankDiff: "+rankDiff);
+        if (rankDiff > ScorePlayer.Count) yield return null;
+        float timer = 0f;
+
+        while (timer < 1f)
+        {
+            timer += Time.deltaTime;
+
+            float t = timer / 1f;
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            ScorePlayer[1].anchoredPosition =Vector2.Lerp(ScorePlayer[1].anchoredPosition, ScorePlayer[rankDiff+1].anchoredPosition, t);
+        }
+
+        for (int i = 2; i < rankDiff+1; i++)
+        {
+            while (timer < 1f)
+            {
+                timer += Time.deltaTime;
+
+                float t = timer / 1f;
+                t = Mathf.SmoothStep(0f, 1f, t);
+
+                ScorePlayer[i].anchoredPosition =Vector2.Lerp(ScorePlayer[i].anchoredPosition, new Vector2(ScorePlayer[i].anchoredPosition.x,ScorePlayer[i].anchoredPosition.y-80f), t);
+               
+            }
+        }
+        
+        yield return null;
     }
 
     public void ChangeLeaderBoard(string level)
@@ -75,27 +119,35 @@ public class LeaderboardView : MonoBehaviour
         int fails = Mathf.Max(0, attempts - successes);
         
         var avatar = PlayerIDPicture.GetAvatarSprite(row.avatarId);
-        avatarImages[i].sprite = avatar;
-        avatarImages[i].enabled = avatar != null;
+        if (avatarImages.Length>0 )
+        {
+            avatarImages[i].sprite = avatar;
+            avatarImages[i].enabled = avatar != null;
+        }
+       
 
         if (Rank[i]!=null)Rank[i].text = (i + pages + 1).ToString();
         pseudoTexts[i].text = row.pseudo;
         scoreTexts[i].text  = row.TimeText;
         
-        var slots = itemRows[i].slots;
-        for (int s = 0; s < slots.Length; s++)
+        if(itemRows.Length>0)
         {
-            Sprite sprite = null;
-            if (s < row.items.Length
-                && int.TryParse(row.items[s], out int itemId)
-                && itemId >= 0 && itemId < itemSprites.Length)
+            var slots = itemRows[i].slots;
+            for (int s = 0; s < slots.Length; s++)
             {
-                sprite = itemSprites[itemId];
-            }
+                Sprite sprite = null;
+                if (s < row.items.Length
+                    && int.TryParse(row.items[s], out int itemId)
+                    && itemId >= 0 && itemId < itemSprites.Length)
+                {
+                    sprite = itemSprites[itemId];
+                }
 
-            slots[s].sprite = sprite;
-            slots[s].enabled = sprite != null;
+                slots[s].sprite = sprite;
+                slots[s].enabled = sprite != null;
+            }
         }
+        
     }
 
     void Clear(int i)

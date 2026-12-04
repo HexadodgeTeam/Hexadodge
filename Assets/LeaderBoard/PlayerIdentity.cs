@@ -17,7 +17,8 @@ public class PlayerIdentity : MonoBehaviour
     static Task initTask;
     
     public List<float> pb = new List<float>();
-
+    public  List<int> rank = new List<int>();
+    public  List<int> Precedentrank = new List<int>();
     [Header("Avatars (index = id de l'avatar)")]
     public Sprite[] avatarSprites;
 
@@ -70,13 +71,78 @@ public class PlayerIdentity : MonoBehaviour
             SavePb();
         }
     }
-
     async void Start()
     {
         await Init();
         if (this == null) return;
+
+        await GetBestPosition("1-1");
+        await GetBestPosition("1-2");
+        await GetBestPosition("1-3");
+        await GetBestPosition("2-1");
+        await GetBestPosition("2-2");
+        await GetBestPosition("2-3");
+        await GetBestPosition("3-1");
+        await GetBestPosition("3-2");
+        await GetBestPosition("3-3");
     }
 
+    public async Task<int?> GetBestPosition(string leaderboard)
+    {
+        await Init();
+
+       
+        var res = await Talo.Leaderboards.GetEntries(leaderboard, new GetEntriesOptions
+        {
+            aliasId = Talo.CurrentAlias.id
+        });
+
+        var mine = res.entries
+            .Where(e => e.playerAlias.id == Talo.CurrentAlias.id)
+            .OrderBy(e => e.position)
+            .FirstOrDefault();
+        int x = 0;
+        switch (leaderboard)
+        {
+            case "1-1" :
+                x = 0;
+                break;
+            case "1-2" :
+                x = 1;
+                break;
+            case "1-3" :
+                x = 2;
+                break;
+            case "2-1" :
+                x = 3;
+                break;
+            case "2-2" :
+                x = 4;
+                break;
+            case "2-3" :
+                x = 5;
+                break;
+            case "3-1" :
+                x = 6;
+                break;
+            case "3-2" :
+                x = 7;
+                break;
+            case "3-3" :
+                x = 8;
+                break;
+        }
+
+
+        if(mine!=null)SetRank(x, mine.position);
+        return mine != null ? mine.position : (int?)null;
+    }
+
+    void SetRank(int x, int mine)
+    {
+        if(rank[x]!=0)Precedentrank[x] = rank[x];
+        rank[x] = mine;
+    }
     public static Task Init()
     {
         if (initTask == null || initTask.IsFaulted) initTask = DoInit();

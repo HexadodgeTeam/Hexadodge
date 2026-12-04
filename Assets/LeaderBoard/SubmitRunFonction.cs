@@ -63,6 +63,15 @@ public class SubmitRunFonction : MonoBehaviour
          case "2-3" :
             x = 5;
             break;
+         case "3-1" :
+            x = 6;
+            break;
+         case "3-2" :
+            x = 7;
+            break;
+         case "3-3" :
+            x = 8;
+            break;
       }
 
       if (x >= 0)
@@ -70,6 +79,7 @@ public class SubmitRunFonction : MonoBehaviour
          if (PlayerIdentity.Instance)
          {
             PlayerIdentity.Instance.SetPb(x, timer);
+            PlayerIdentity.Instance.GetBestPosition(Lvl);
             print("pb checked");
          }
       }
