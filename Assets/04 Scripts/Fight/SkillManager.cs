@@ -15,6 +15,11 @@ public class SkillManager : MonoBehaviour
         Instance = this;
     }
 
+    public void ResetFillRangeMultiplier()
+    {
+        player.FillRangeMultiplier = 1f;
+    }
+    
     public void MultiplyFillRange(float multiplier)
     {
         player.FillRangeMultiplier *= multiplier;
@@ -23,6 +28,11 @@ public class SkillManager : MonoBehaviour
     public void AddAttackBonus(int value)
     {
         fight.AddAttackBonus(value);
+    }
+
+    public void ResetAttackBonus()
+    {
+        fight.ResetAttackBonus();
     }
 
     public void SpawnBullet(BulletSpawn spawn)

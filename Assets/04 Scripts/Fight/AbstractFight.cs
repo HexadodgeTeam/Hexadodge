@@ -49,6 +49,11 @@ public abstract class AbstractFight : MonoBehaviour
         _attackBonus += value;
     }
 
+    public void ResetAttackBonus()
+    {
+        _attackBonus = 0;
+    }
+
     private IEnumerator SetAttackColorCoroutine(Color color)
     {
         // Wait for attack vfx animation to end.

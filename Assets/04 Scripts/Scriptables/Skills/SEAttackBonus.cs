@@ -22,4 +22,9 @@ public class SEAttackBonusInstance : SkillEffectInstance<SEAttackBonus>
     {
         SkillManager.Instance.AddAttackBonus(-_data.attackBonus);
     }
+
+    public override void Clear()
+    {
+        SkillManager.Instance.ResetAttackBonus();
+    }
 }

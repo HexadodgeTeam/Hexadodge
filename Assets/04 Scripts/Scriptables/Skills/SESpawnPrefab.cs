@@ -31,6 +31,11 @@ public class SESpawnPrefabInstance : SkillEffectInstance<SESpawnPrefab>
         if (_data.spawnOnAttack) SpawnPrefab();
     }
 
+    public override void Clear()
+    {
+        if (_prefabInstance) Object.Destroy(_prefabInstance);
+    }
+
     private void SpawnPrefab()
     {
         _prefabInstance = Object.Instantiate(_data.prefab, 

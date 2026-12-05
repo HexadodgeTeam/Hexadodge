@@ -72,6 +72,14 @@ public class SkillDataInstance
             }
         }
     }
+
+    public void Clear()
+    {
+        foreach (SkillEffectInstance skill in _effects)
+        {
+            skill.Clear();
+        }
+    }
 }
 
 public enum Condition

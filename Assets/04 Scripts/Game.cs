@@ -33,18 +33,31 @@ public class Game : MonoBehaviour
         if (FightDataTransfer.Instance) SetFight(FightDataTransfer.Instance.fightData);
         else StartFight();
         
-        foreach (SkillData skill in PlayerState.Instance.EquippedSkills)
-        {
-            _skillInstances.Add(skill.Instance());
-        }
+        RefreshSkills();
         
         fight.Init(PlayerState.Instance.gameData.fight);
-        fill.Init(_skillInstances);
     }
 
     private void FixedUpdate()
     {
         ScaledTime += DeltaTime;
+    }
+
+    public void RefreshSkills()
+    {
+        foreach (SkillDataInstance skill in _skillInstances)
+        {
+            skill.Clear();
+        }
+        
+        _skillInstances.Clear();
+
+        foreach (SkillData skill in PlayerState.Instance.EquippedSkills)
+        {
+            _skillInstances.Add(skill.Instance());
+        }
+
+        fill.Init(_skillInstances);
     }
 
     public void SetColor(Color color, Gradient gradient)

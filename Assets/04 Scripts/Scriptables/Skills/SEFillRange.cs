@@ -22,4 +22,9 @@ public class SEFillRangeInstance : SkillEffectInstance<SEFillRange>
     {
         SkillManager.Instance.MultiplyFillRange(1f / _data.fillRangeMultiplier);
     }
+
+    public override void Clear()
+    {
+        SkillManager.Instance.ResetFillRangeMultiplier();
+    }
 }
