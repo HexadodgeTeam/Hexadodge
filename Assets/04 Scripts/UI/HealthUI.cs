@@ -12,8 +12,6 @@ public class HealthUI : MonoBehaviour
 
     private void Init(int maxHealth)
     {
-        Debug.Log("Health UI Init");
-        Debug.Log(maxHealth);
         for (int i = 0; i < maxHealth; i++)
         {
             hearts.Add(Instantiate(heartPrefab, transform));
