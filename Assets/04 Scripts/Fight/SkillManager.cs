@@ -77,4 +77,9 @@ public class SkillManager : MonoBehaviour
     {
         playerHealth.MaxHealthBonus = 0;
     }
+
+    public void EnableShield(float time)
+    {
+        playerHealth.EnableShield(time);
+    }
 }

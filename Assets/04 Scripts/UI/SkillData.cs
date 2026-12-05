@@ -43,14 +43,6 @@ public class SkillDataInstance
             }
         }
     }
-    
-    public void OnStart()
-    {
-        foreach (SkillEffectInstance effect in _effects)
-        {
-            effect.OnStart();
-        }
-    }
 
     public void OnLevelReached(int levelFrom0)
     {

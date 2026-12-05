@@ -40,7 +40,6 @@ public class FillManager : MonoBehaviour
         
         foreach (SkillDataInstance skill in _skills)
         {
-            skill.OnStart();
             skill.OnLevelReached(CurrentSkillIndex);
         }
     }

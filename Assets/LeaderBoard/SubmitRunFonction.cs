@@ -79,7 +79,7 @@ public class SubmitRunFonction : MonoBehaviour
          if (PlayerIdentity.Instance)
          {
             PlayerIdentity.Instance.SetPb(x, timer);
-            PlayerIdentity.Instance.GetBestPosition(Lvl);
+            _ = PlayerIdentity.Instance.GetBestPosition(Lvl);
             print("pb checked");
          }
       }

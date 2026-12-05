@@ -134,13 +134,15 @@ public class PlayerIdentity : MonoBehaviour
         }
 
 
-        if(mine!=null)SetRank(x, mine.position);
-        return mine != null ? mine.position : (int?)null;
+        if (mine != null) SetRank(x, mine.position);
+        return mine?.position;
     }
 
     void SetRank(int x, int mine)
     {
-        if(rank[x]!=0)Precedentrank[x] = rank[x];
+        if (x >= Precedentrank.Count || x >= rank.Count) return; // Ajouté parce que ça provoquait une erreur.
+        
+        if (rank[x] != 0) Precedentrank[x] = rank[x];
         rank[x] = mine;
     }
     public static Task Init()

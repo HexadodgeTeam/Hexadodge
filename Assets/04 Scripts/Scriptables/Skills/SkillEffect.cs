@@ -11,8 +11,6 @@ public abstract class SkillEffectInstance
     
     protected SkillEffectInstance(SkillEffect data) => _data = data;
     
-    public virtual void OnStart() {}
-    
     public virtual void OnLevelReached() {}
 
     public virtual void OnAttack() {}
