@@ -70,7 +70,6 @@ public class SkillManager : MonoBehaviour
 
     public void IncreaseMaxHealth(int amount)
     {
-        Debug.Log("asddsa");
         playerHealth.MaxHealthBonus += amount;
     }
 

@@ -35,7 +35,6 @@ public class PlayerHealth : MonoBehaviour
 
     public void Init(Data data)
     {
-        Debug.Log("POPPPPPPP");
         _data = data;
         Health = MaxHealth;
     }
