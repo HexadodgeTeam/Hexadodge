@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "S_Name", menuName = "Scriptable Objects/Skills/Skill")]
 public class SkillData : ScriptableObject
@@ -11,7 +12,7 @@ public class SkillData : ScriptableObject
     public Sprite Icon;
     public string lore;
     public Rarity rarity;
-    public Condition condition;
+    public ConditionOnlyVisual conditionOnlyVisual;
 
     [Tooltip("Palier de la compétence (commence à 1 pour le premier palier).\n" +
              "Si 0, est actif en continu.")]
@@ -98,7 +99,7 @@ public class SkillDataInstance
     }
 }
 
-public enum Condition
+public enum ConditionOnlyVisual
 {
     Pallier_01 = 1,
     Pallier_02 = 2,

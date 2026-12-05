@@ -578,7 +578,7 @@ public class InventoryWheel : MonoBehaviour
 
         nameItem.text = skill != null ? skill.Name : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
-        if (skill != null) condition.text = skill.condition.ToString();
+        if (skill != null) condition.text = skill.conditionOnlyVisual.ToString();
         lore.text = skill != null ? skill.lore : string.Empty;
     }
 
@@ -621,7 +621,7 @@ public class InventoryWheel : MonoBehaviour
         Image image = ConditionEmplacement[imageIndex];
         if (image == null) return;
 
-        Sprite sprite = skill != null ? conditionSprite[(int)skill.condition] : null;
+        Sprite sprite = skill != null ? conditionSprite[(int)skill.conditionOnlyVisual] : null;
         if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
         else if (sprite == null) sprite = emptySlotSprite3;
 
