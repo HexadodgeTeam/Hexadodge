@@ -20,21 +20,24 @@ public class PlayerHealth : MonoBehaviour
     private Color _color;
     private Action<Bullet> _onDeath;
 
+    public int MaxHealthBonus { get; set; } = 0;
+    private int MaxHealth => _data.maxHealth + MaxHealthBonus;
     public bool IsInvincible => _invincibilityTimer > 0f;
     private int Health
     {
         get => _health;
         set
         {
-            _health = Mathf.Clamp(value, 0, _data.maxHealth);
+            _health = Mathf.Clamp(value, 0, MaxHealth);
             UIManager.Instance.healthUI?.Refresh(_health, _color);
         }
     }
 
     public void Init(Data data)
     {
+        Debug.Log("POPPPPPPP");
         _data = data;
-        Health = _data.maxHealth;
+        Health = MaxHealth;
     }
 
     public void SetColor(Color color)

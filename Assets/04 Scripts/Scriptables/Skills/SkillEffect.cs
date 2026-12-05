@@ -20,6 +20,8 @@ public abstract class SkillEffectInstance
     public virtual void OnPhaseEnd() {}
     
     public virtual void Clear() {}
+    
+    public virtual void OnFightEnd() {}
 }
 
 public abstract class SkillEffectInstance<SE> : SkillEffectInstance where SE : SkillEffect

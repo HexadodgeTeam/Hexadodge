@@ -136,6 +136,8 @@ public class FightDataInstance
         _levels[_currentLevelIndex].Phase.End();
         
         if (_clearBulletsOnEnd) SkillManager.Instance.ClearBullets();
+        
+        Game.Instance.OnFightEnd();
     }
 
     public void ReRoll()

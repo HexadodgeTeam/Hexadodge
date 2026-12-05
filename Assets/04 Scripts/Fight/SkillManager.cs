@@ -6,6 +6,7 @@ public class SkillManager : MonoBehaviour
     public static SkillManager Instance { get; private set; }
     
     [SerializeField] private Player player;
+    [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private BulletSpawner bulletSpawner;
     [SerializeField] private AbstractFight fight;
     [SerializeField] private float paintExplosionDelay = 0.73f;
@@ -60,5 +61,21 @@ public class SkillManager : MonoBehaviour
     public Transform GetPlayerTransform()
     {
         return player.transform;
+    }
+
+    public void RegenPlayer(int amount)
+    {
+        playerHealth.Heal(amount);
+    }
+
+    public void IncreaseMaxHealth(int amount)
+    {
+        Debug.Log("asddsa");
+        playerHealth.MaxHealthBonus += amount;
+    }
+
+    public void ResetMaxHealth()
+    {
+        playerHealth.MaxHealthBonus = 0;
     }
 }

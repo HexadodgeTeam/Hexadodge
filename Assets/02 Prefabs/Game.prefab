@@ -290,6 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillManager
   player: {fileID: 6427996418005150682}
+  playerHealth: {fileID: 1246927912482269927}
   bulletSpawner: {fileID: 5877302820710266846}
   fight: {fileID: 3078088578484012142}
   paintExplosionDelay: 0.74
@@ -648,6 +649,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e283dd6eb4efd7540b1fe7dcba8939ad, type: 3}
+--- !u!114 &1246927912482269927 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4314140812260327620, guid: e283dd6eb4efd7540b1fe7dcba8939ad, type: 3}
+  m_PrefabInstance: {fileID: 3067815984725010979}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20ed3a4018311424aa537a385e55a09c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &4702682523360817760 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7768809088596006979, guid: e283dd6eb4efd7540b1fe7dcba8939ad, type: 3}

@@ -80,6 +80,22 @@ public class SkillDataInstance
             skill.Clear();
         }
     }
+
+    public void OnPhaseEnd()
+    {
+        foreach (SkillEffectInstance skill in _effects)
+        {
+            skill.OnPhaseEnd();
+        }
+    }
+
+    public void OnFightEnd()
+    {
+        foreach (SkillEffectInstance skill in _effects)
+        {
+            skill.OnFightEnd();
+        }
+    }
 }
 
 public enum Condition

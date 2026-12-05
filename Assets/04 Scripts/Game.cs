@@ -89,6 +89,22 @@ public class Game : MonoBehaviour
         return true;
     }
 
+    public void OnPhaseEnd()
+    {
+        foreach (SkillDataInstance skill in _skillInstances)
+        {
+            skill.OnPhaseEnd();
+        }
+    }
+
+    public void OnFightEnd()
+    {
+        foreach (SkillDataInstance skill in _skillInstances)
+        {
+            skill.OnFightEnd();
+        }
+    }
+
     public void SetFight(FightData fightData)
     {
         if (fightData.backgroundPrefab)

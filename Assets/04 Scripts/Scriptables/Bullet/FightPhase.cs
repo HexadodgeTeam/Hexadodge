@@ -177,6 +177,8 @@ public class FightPhaseInstance
         {
             _paintEnemyAction.Invoke(i);
         }
+        
+        Game.Instance.OnPhaseEnd();
     }
 
     public void ReRoll()
