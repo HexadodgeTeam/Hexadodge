@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32b9d51769f0de1479899beb47cce2e1, type: 3}
-  m_Name: S_MaxLifeIncrease
+  m_Name: S_Pipe de soins (1-2)
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  ID: 7
-  Name: Max Life Increase
-  Description: Increases player max health by 1.
-  Icon: {fileID: 21300000, guid: 97e90adc26b12534dbb2f947753b0f8f, type: 3}
+  ID: 8
+  Name: Pipe de soins (1-2)
+  Description: "Reg\xE9n\xE8re de 1 PV aux changements de niveaux"
+  Icon: {fileID: 21300000, guid: e67f0e164a1120545829a19dfebe7041, type: 3}
   lore: 
   rarity: 3
   condition: 4
-  level: 3
+  level: 0
   effects:
-  - {fileID: 11400000, guid: 568afedcc79ddcf47a8c4e3ed3e371fb, type: 2}
+  - {fileID: 11400000, guid: f5ddff187dd716f499151c728fa8f4ee, type: 2}
