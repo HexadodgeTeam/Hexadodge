@@ -142,7 +142,7 @@ public class Bullet : MonoBehaviour
     private void EmitProjectiles(BulletProperties.ExplosionInstance explosionInstance)
     {
         // Don't emit if max iteration.
-        if (_properties.MaxIteration.Eval(_t) > 0.5 && _iteration >= _properties.MaxIteration.Eval(_t)) return;
+        if (_properties.MaxIteration.Eval(_t) > -0.5 && _iteration >= _properties.MaxIteration.Eval(_t)) return;
         
         int bulletCount = explosionInstance.BulletCount.Eval(_t);
         float arc = explosionInstance.Arc.Eval(_t);
@@ -161,9 +161,11 @@ public class Bullet : MonoBehaviour
             float angle = bulletCount == 1 ? 0 : i * arc / (bulletCount - 1);
             float rotation = angle - arc / 2f + angleOffset;
             Bullet bullet = _pool.Spawn(transform.position, rotation);
-            if (bullet) bullet.Init(_pool, explosionInstance.Data.bullets.Length > 0
+            if (bullet) bullet.Init(_pool,
+                explosionInstance.Data.bullets.Length > 0
                 ? explosionInstance.Data.bullets.RandomElement()
-                : _data, (_mirror.x, _mirror.y),
+                : _data,
+                explosionInstance.Data.inheritMirror ? (_mirror.x, _mirror.y) : (false, false),
                 _iteration + 1);
         }
     }
