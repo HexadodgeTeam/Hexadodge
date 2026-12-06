@@ -84,13 +84,16 @@ public class BulletProperties
                  "Player : vers le joueur.\n" +
                  "Random : aléatoire.")]
         public ExplosionDirection direction = ExplosionDirection.Player;
+
+        [Tooltip("Est-ce que les bullets résultants devraient hériter du mirror de la bullet.")]
+        public bool inheritMirror = true;
         
         public ExplosionInstance Instance() => new (this);
     }
 
     public class ExplosionInstance
     {
-        public Explosion Data;
+        public readonly Explosion Data;
         public IntCurveInstance BulletCount;
         public FloatCurveInstance Arc;
         public FloatCurveInstance RotationOffset;
