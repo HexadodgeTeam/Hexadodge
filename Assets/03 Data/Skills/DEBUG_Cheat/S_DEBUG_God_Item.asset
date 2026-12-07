@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32b9d51769f0de1479899beb47cce2e1, type: 3}
+  m_Name: S_DEBUG_God_Item
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  ID: 7
+  Name: DEBUG_GOD_MODE
+  Description: 'For debug only , give 999 damages + maxi range '
+  Icon: {fileID: -5157158251248937971, guid: 199d9c72a4e941c4aa1eaf9b70b66a88, type: 3}
+  lore: Used by creators to not beat enemy due to a lack of skill
+  rarity: 3
+  conditionOnlyVisual: 6
+  level: 0
+  effects:
+  - {fileID: 11400000, guid: cd09ad1d3cf936144bd3f20c3bad4026, type: 2}
+  - {fileID: 11400000, guid: 8073dc2872043f74fbb9c2e37a602e00, type: 2}
+  - {fileID: 11400000, guid: effb3a7ddbb1cc8409b2628c39b1ba6e, type: 2}
+  - {fileID: 11400000, guid: 72ee94d16837b9449912c497792a1155, type: 2}
