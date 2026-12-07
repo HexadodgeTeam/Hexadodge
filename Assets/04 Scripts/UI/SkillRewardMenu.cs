@@ -18,6 +18,9 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private TMP_Text rarityField;
     [SerializeField] private TMP_Text descriptionField;
     [SerializeField] private GameObject descriptionPanel;
+    [SerializeField] private Animator animator;
+
+    private SkillData _data;
     
     private void LoadReward(SkillData skillData)
     {
@@ -25,6 +28,7 @@ public class SkillRewardMenu : MonoBehaviour
         conditionField.text = $"{conditionPrefix}{skillData.level}";
         rarityField.text = skillData.rarity.ToString();
         descriptionField.text = skillData.Description;
+        _data = skillData;
         //conditionIcon.sprite = skillData. ;
         //rarityIcon.sprite = skillData. ;
     }
@@ -40,6 +44,13 @@ public class SkillRewardMenu : MonoBehaviour
 
     public void Reveal()
     {
+        animator.SetTrigger(_data.rarity switch
+        {
+            Rarity.Commun => "Commun",
+            Rarity.Rare => "Rare",
+            Rarity.Légendaire => "Legendary",
+            _ => "Commun"
+        });
         SetSkillVisibility(true);
         PlayerState.Instance.ObtainedSkills.Add(PlayerState.Instance.UpcomingSkills[0]);
         PlayerState.Instance.UpcomingSkills.RemoveAt(0);
