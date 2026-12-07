@@ -579,8 +579,8 @@ public class InventoryWheel : MonoBehaviour
             ? GetInventoryItem(itemToShowInventaire)
             : GetEquippedItem(itemToShowEquipement);
 
-        conditionDescription.sprite = conditionSprite[(int)skill.conditionOnlyVisual];
-        rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
+        if (conditionSprite[(int)skill.conditionOnlyVisual]!=null) conditionDescription.sprite = conditionSprite[(int)skill.conditionOnlyVisual];
+        if (rarityForDescription[(int)skill.rarity]!=null)rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
         nameItem.text = skill != null ? skill.Name : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
         if (skill != null) condition.text = skill.conditionOnlyVisual.ToString();
