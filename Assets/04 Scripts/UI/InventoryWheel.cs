@@ -570,12 +570,15 @@ public class InventoryWheel : MonoBehaviour
             itemToShowEquipement = centeredEquipSlot;
     }
 
+    public Image rarityDesciption;
+    public List<Sprite> rarityForDescription = new(); 
     private void RefreshDescription()
     {
         SkillData skill = IsInventory
             ? GetInventoryItem(itemToShowInventaire)
             : GetEquippedItem(itemToShowEquipement);
 
+        rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
         nameItem.text = skill != null ? skill.Name : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
         if (skill != null) condition.text = skill.conditionOnlyVisual.ToString();
