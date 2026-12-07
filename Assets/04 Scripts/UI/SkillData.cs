@@ -97,7 +97,10 @@ public enum ConditionOnlyVisual
     Pallier_02 = 2,
     Pallier_03 = 3,
     Die = 4,
-    TakeDammage = 5
+    TakeDammage = 5,
+    Passif = 6,
+    SwitchPhase = 7
+    
 }
 
 public enum Rarity
@@ -105,5 +108,5 @@ public enum Rarity
     Neutre = 0,
     Commun = 1,
     Rare = 2,
-    Epique = 3
+    Légendaire = 3
 }

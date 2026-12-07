@@ -12,6 +12,8 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private GameObject revealButton;
     [SerializeField] private Image skillIcon;
+    [SerializeField] private Image rarityIcon;
+    [SerializeField] private Image conditionIcon;
     [SerializeField] private TMP_Text conditionField;
     [SerializeField] private TMP_Text rarityField;
     [SerializeField] private TMP_Text descriptionField;
@@ -23,6 +25,8 @@ public class SkillRewardMenu : MonoBehaviour
         conditionField.text = $"{conditionPrefix}{skillData.level}";
         rarityField.text = skillData.rarity.ToString();
         descriptionField.text = skillData.Description;
+        //conditionIcon.sprite = skillData. ;
+        //rarityIcon.sprite = skillData. ;
     }
     
     public void Open()
