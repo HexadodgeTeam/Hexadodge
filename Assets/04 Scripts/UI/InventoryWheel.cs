@@ -201,7 +201,6 @@ public class InventoryWheel : MonoBehaviour
         {
             if (GetEquippedItem(i) == null)
             {
-                print(i+1);
                 scrollbarEquipement.value = 0.1f+ 0.2f*(i);
                 yield return null;
             }
@@ -578,9 +577,20 @@ public class InventoryWheel : MonoBehaviour
         SkillData skill = IsInventory
             ? GetInventoryItem(itemToShowInventaire)
             : GetEquippedItem(itemToShowEquipement);
+        
+        bool hasSkill = skill != null;
+        
+        if (conditionDescription != null)
+        {
+            conditionDescription.enabled = hasSkill;
+            if (hasSkill) conditionDescription.sprite = conditionSprite[(int)skill.conditionOnlyVisual];
+        }
 
-        if (conditionSprite[(int)skill.conditionOnlyVisual]!=null) conditionDescription.sprite = conditionSprite[(int)skill.conditionOnlyVisual];
-        if (rarityForDescription[(int)skill.rarity]!=null)rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
+        if (rarityDesciption != null)
+        {
+            rarityDesciption.enabled = hasSkill;
+            if (hasSkill) rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
+        }
         nameItem.text = skill != null ? skill.Name : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
         if (skill != null) condition.text = skill.conditionOnlyVisual.ToString();
@@ -625,7 +635,6 @@ public class InventoryWheel : MonoBehaviour
         
         Image image = ConditionEmplacement[imageIndex];
         if (image == null) return;
-
         Sprite sprite = skill != null ? conditionSprite[(int)skill.conditionOnlyVisual] : null;
         if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
         else if (sprite == null) sprite = emptySlotSprite3;
@@ -716,8 +725,6 @@ public class InventoryWheel : MonoBehaviour
         state.routine = null;
 
         if (!Mathf.Approximately(nearest, 7)) outlineObject[1].SetActive(!IsInventory);
-        print("ObtainedSkills : " + ObtainedSkills.Count);
-        print("EquippedSkills : " + EquippedSkills.Count);
         if( PlayerState.Instance.ObtainedSkills.Count -PlayerState.Instance.EquippedSkills.Count!=0)outlineObject[0].SetActive(IsInventory);
       
     }

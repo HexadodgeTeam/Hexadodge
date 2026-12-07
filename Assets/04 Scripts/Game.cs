@@ -157,7 +157,6 @@ public class Game : MonoBehaviour
 
     public void SetTransfer()
     {
-        subRun.subRun();
         fight.SetTransfer();
     }
 

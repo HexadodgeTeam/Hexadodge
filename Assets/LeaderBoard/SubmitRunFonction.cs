@@ -83,7 +83,6 @@ public class SubmitRunFonction : MonoBehaviour
             print("pb checked");
          }
       }
-      _ = LevelLeaderboard.SubmitRun(Lvl, timer, item, pallierSkillTime, restLife);
       _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
       forTimer._timer=-5;
    }
