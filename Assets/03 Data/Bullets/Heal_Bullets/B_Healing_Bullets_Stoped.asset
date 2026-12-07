@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
-  m_Name: B_Healing_Bullets
+  m_Name: B_Healing_Bullets_Stoped
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   transform: {fileID: 11400000, guid: a076442a309fe134497a04ebb3db19e1, type: 2}
   properties:
@@ -231,22 +231,22 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_GradientMax:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0.22508526, g: 1, b: 0, a: 0}
-        key3: {r: 0.21960783, g: 1, b: 0.49930066, a: 0}
-        key4: {r: 0.064285755, g: 1, b: 0, a: 0}
-        key5: {r: 0, g: 1, b: 0.47993517, a: 0}
-        key6: {r: 0.4528302, g: 0.4220589, b: 0, a: 0}
-        key7: {r: 0.3207547, g: 0.08568952, b: 0, a: 0}
+        key0: {r: 0, g: 0.9407029, b: 1, a: 1}
+        key1: {r: 0.22508526, g: 1, b: 0, a: 1}
+        key2: {r: 0.21960783, g: 1, b: 0.49930066, a: 0}
+        key3: {r: 0.064285755, g: 1, b: 0, a: 0}
+        key4: {r: 0, g: 1, b: 0.47993517, a: 0}
+        key5: {r: 0.4528302, g: 0.4220589, b: 0, a: 0}
+        key6: {r: 0.3207547, g: 0.08568952, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 7177
-        ctime2: 12607
-        ctime3: 24174
-        ctime4: 36214
-        ctime5: 47735
-        ctime6: 56753
-        ctime7: 65393
+        ctime1: 10005
+        ctime2: 24174
+        ctime3: 36214
+        ctime4: 47735
+        ctime5: 56753
+        ctime6: 65393
+        ctime7: 0
         atime0: 0
         atime1: 65535
         atime2: 0
@@ -257,7 +257,7 @@ MonoBehaviour:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: -1
-        m_NumColorKeys: 8
+        m_NumColorKeys: 7
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
