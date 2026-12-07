@@ -50,6 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   mainMenuScene: MainMenu
   winDelay: 2.5
+  noAttackHintTime: 5
   stick: {fileID: 4745421021602695444}
   controlTypeDropdown: {fileID: 1492574495849225758}
   hitAnimator: {fileID: 2268219843693278199}
@@ -59,6 +60,18 @@ MonoBehaviour:
   - {fileID: 3181828401874885367}
   - {fileID: 8549387379586362273}
   levelTitle: {fileID: 8673788097642421045}
+  arenaMaskParent: {fileID: 692554692768472818}
+  arenaMask: {fileID: 1416485161090045836}
+  timerDisplay: {fileID: 4415540416321736488}
+  winGamePanel: {fileID: 4762654577264860878}
+  loseGamePanel: {fileID: 672251981391229200}
+  healthUI: {fileID: 4196785610782045579}
+  fillUI: {fileID: 6600298856401742356}
+  enemyHealthUI: {fileID: 1156508947069689211}
+  _timer: 0
+  onWin:
+    m_PersistentCalls:
+      m_Calls: []
   attackEvent:
     m_PersistentCalls:
       m_Calls:
@@ -98,15 +111,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  arenaMaskParent: {fileID: 692554692768472818}
-  arenaMask: {fileID: 1416485161090045836}
-  timerDisplay: {fileID: 4415540416321736488}
-  winGamePanel: {fileID: 4762654577264860878}
-  loseGamePanel: {fileID: 672251981391229200}
-  healthUI: {fileID: 4196785610782045579}
-  fillUI: {fileID: 6600298856401742356}
-  enemyHealthUI: {fileID: 1156508947069689211}
-  _timer: 0
+  onNoAttackHint:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1593441564087667903
 GameObject:
   m_ObjectHideFlags: 0

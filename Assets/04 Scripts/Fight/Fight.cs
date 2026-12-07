@@ -61,7 +61,6 @@ public class Fight : AbstractFight
         EarnRewards();
         enemy.TriggerAnim(Death);
         player.TriggerAnim(Victory);
-        onWin.Invoke();
         
         if (data.nextFight)
         {
@@ -70,6 +69,7 @@ public class Fight : AbstractFight
         }
         else
         {
+            onWin.Invoke();
             UIManager.Instance.Win();
         }
     }

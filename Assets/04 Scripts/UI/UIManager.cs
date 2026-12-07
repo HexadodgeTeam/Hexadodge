@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour
     [Header("Parameters")]
     [SerializeField] private string mainMenuScene = "MainMenu";
     [SerializeField] private float winDelay = 1.5f;
+    [SerializeField] private float noAttackHintTime = 5f;
     
     [Header("References")]
     [SerializeField] private GameObject stick;
@@ -21,7 +22,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private BorderFill border;
     [SerializeField] private GameObject[] fillPopUps;
     [SerializeField] private TMP_Text levelTitle;
-    [SerializeField] private UnityEvent attackEvent;
     [SerializeField] private Transform arenaMaskParent;
     [SerializeField] private ArenaBorder arenaMask;
     [SerializeField] private TMP_Text timerDisplay;
@@ -35,6 +35,12 @@ public class UIManager : MonoBehaviour
     private Color _currentColor;
     public float _timer = 0f;
     private Coroutine _winCoroutine;
+    private float _noAttackTimer = -1f;
+    
+    [Header("Events")]
+    [SerializeField] private UnityEvent onWin;
+    [SerializeField] private UnityEvent attackEvent;
+    [SerializeField] private UnityEvent onNoAttackHint;
 
     private void Awake()
     {
@@ -55,12 +61,24 @@ public class UIManager : MonoBehaviour
         int seconds = Mathf.FloorToInt(_timer - minutes * 60);
 
         timerDisplay.text = $"{minutes:00}:{seconds:00}";
+
+        if (_noAttackTimer >= 0f)
+        {
+            _noAttackTimer += Time.deltaTime;
+
+            if (_noAttackTimer >= noAttackHintTime)
+            {
+                onNoAttackHint.Invoke();
+                _noAttackTimer = -1f;
+            }
+        }
     }
 
     public void Win()
     {
         if (_winCoroutine != null) return;
         
+        onWin.Invoke();
         _winCoroutine = StartCoroutine(WinCoroutine());
     }
 
@@ -101,9 +119,7 @@ public class UIManager : MonoBehaviour
 
     IEnumerator SwitchAfterDelay(float delay)
     {
-        
         yield return new WaitForSecondsRealtime(delay);
-        
 
         Game.Instance.ResetTime();
         SceneManager.LoadScene(mainMenuScene);
@@ -124,8 +140,14 @@ public class UIManager : MonoBehaviour
         levelTitle.text = title;
     }
 
+    public void OnMaxLevelReached()
+    {
+        _noAttackTimer = 0f;
+    }
+    
     public void OnAttack()
     {
+        _noAttackTimer = -1f;
         attackEvent.Invoke();
     }
 

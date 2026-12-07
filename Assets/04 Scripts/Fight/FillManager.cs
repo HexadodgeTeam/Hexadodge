@@ -53,6 +53,11 @@ public class FillManager : MonoBehaviour
             {
                 skill.OnLevelReached(CurrentSkillIndex);
             }
+
+            if (CurrentSkillIndex + 1 == skillFractions.Length)
+            {
+                UIManager.Instance.OnMaxLevelReached();
+            }
         }
 
         UIManager.Instance.fillUI.SetFraction(fraction);
