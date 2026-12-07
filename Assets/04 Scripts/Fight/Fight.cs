@@ -28,6 +28,7 @@ public class Fight : AbstractFight
             arena = Instantiate(data.arenaPrefab, transform);
         }
         if (data.borderPrefab) UIManager.Instance.SetArenaMask(data.borderPrefab);
+        if (!Mathf.Approximately(data.healthUiY, -1)) UIManager.Instance.healthUI.SetPosY(data.healthUiY);
     }
 
     private void Update()

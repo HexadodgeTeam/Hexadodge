@@ -4,6 +4,7 @@ using UnityEngine.Events;
 
 public class HealthUI : MonoBehaviour
 {
+    [SerializeField] private RectTransform rectTransform;
     [SerializeField] private List<Heart> hearts;
     [SerializeField] private Heart heartPrefab;
     [SerializeField] private UnityEvent onLowHealth;
@@ -16,6 +17,11 @@ public class HealthUI : MonoBehaviour
         {
             hearts.Add(Instantiate(heartPrefab, transform));
         }
+    }
+
+    public void SetPosY(float y)
+    {
+        rectTransform.anchoredPosition = new Vector2(rectTransform.anchoredPosition.x, y);
     }
     
     public void Refresh(int count, Color color)

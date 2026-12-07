@@ -39,9 +39,13 @@ public class FightData : ScriptableObject, IGizmosDrawer
     [SerializeField]
     internal GameObject backgroundPrefab;
     
-    [Tooltip("Mask de peinture hors de l'arène. Prefab.")]
+    [Tooltip("Bordure de l'arène. Prefab.")]
     [SerializeField]
     internal ArenaBorder borderPrefab;
+
+    [Tooltip("Position Y de l'UI de vie joueur. Si -1, reste par défaut.")]
+    [SerializeField]
+    internal float healthUiY = -1;
 
     [Tooltip("Faire disparaître les bullets à la fin du combat.")]
     [SerializeField]
