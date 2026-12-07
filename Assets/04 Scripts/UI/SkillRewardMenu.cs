@@ -19,7 +19,7 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private TMP_Text descriptionField;
     [SerializeField] private GameObject descriptionPanel;
     [SerializeField] private Animator animator;
-
+    [SerializeField] private InventoryWheel _inventoryWheel;
     private SkillData _data;
     
     private void LoadReward(SkillData skillData)
@@ -30,7 +30,7 @@ public class SkillRewardMenu : MonoBehaviour
         descriptionField.text = skillData.Description;
         _data = skillData;
         //conditionIcon.sprite = skillData. ;
-        //rarityIcon.sprite = skillData. ;
+        rarityIcon.sprite = _inventoryWheel.rarityForDescription[(int)skillData.rarity] ;
     }
     
     public void Open()
