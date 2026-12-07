@@ -29,7 +29,7 @@ public class SkillRewardMenu : MonoBehaviour
         rarityField.text = skillData.rarity.ToString();
         descriptionField.text = skillData.Description;
         _data = skillData;
-        //conditionIcon.sprite = skillData. ;
+        conditionIcon.sprite = _inventoryWheel.conditionSprite[(int)skillData.conditionOnlyVisual];
         rarityIcon.sprite = _inventoryWheel.rarityForDescription[(int)skillData.rarity] ;
     }
     

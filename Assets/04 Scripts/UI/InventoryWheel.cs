@@ -571,13 +571,15 @@ public class InventoryWheel : MonoBehaviour
     }
 
     public Image rarityDesciption;
-    public List<Sprite> rarityForDescription = new(); 
+    public List<Sprite> rarityForDescription = new();
+    public Image conditionDescription;
     private void RefreshDescription()
     {
         SkillData skill = IsInventory
             ? GetInventoryItem(itemToShowInventaire)
             : GetEquippedItem(itemToShowEquipement);
 
+        conditionDescription.sprite = conditionSprite[(int)skill.conditionOnlyVisual];
         rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
         nameItem.text = skill != null ? skill.Name : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
