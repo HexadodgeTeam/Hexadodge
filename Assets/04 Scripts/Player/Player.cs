@@ -64,9 +64,9 @@ public class Player : MonoBehaviour
         Pos = position;
     }
 
-    public void AnimationTrigger(string trigger)
+    public void TriggerAnim(int triggerHash)
     {
-        animator.SetTrigger(trigger);
+        animator.SetTrigger(triggerHash);
     }
 
     private void OnDeath(Bullet bullet)

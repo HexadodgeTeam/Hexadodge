@@ -7,6 +7,8 @@ using UnityEngine.UI;
 
 public class GameOverPanel : UIPanel
 {
+    private static readonly int Death = Animator.StringToHash("Death");
+    
     [SerializeField] private TMP_Text gameOverField;
     [SerializeField] private float zoomTime = 2f;
     [SerializeField] private AnimationCurve zoomCurve;
@@ -52,7 +54,7 @@ public class GameOverPanel : UIPanel
             if (!playerDeathAnimStarted && t >= playerDeathAnimTime)
             {
                 playerDeathAnimStarted = true;
-                player.AnimationTrigger("Death");
+                player.TriggerAnim(Death);
                 gameObject.SetActive(true);
             }
 

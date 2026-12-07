@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Game : MonoBehaviour
 {
+    private static readonly int Attack = Animator.StringToHash("Attack");
+    
     private const int MaxFrameRate = 60;
     
     public static Game Instance { get; private set; }
@@ -84,7 +86,7 @@ public class Game : MonoBehaviour
         fill.OnAttack();
         if (subRun) subRun.stockPallierSkill(skillIndex);
         if (SoundManager.Instance) SoundManager.Instance.PlaySound("Swipe&Punch");
-        player.AnimationTrigger("Attack");
+        player.TriggerAnim(Attack);
         
         return true;
     }

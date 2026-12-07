@@ -1,14 +1,17 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Fight : AbstractFight
 {
     private static readonly int Death = Animator.StringToHash("SwitchPhase");
+    private static readonly int Victory = Animator.StringToHash("Victory");
     
     [Header("Parameters")]
     [SerializeField] public FightData data;
     [SerializeField] private GameObject arena;
-    public SubmitRunFonction subRun;
+    [SerializeField] private SubmitRunFonction subRun;
+    [SerializeField] private UnityEvent onWin;
     
     private FightDataInstance _fightInstance;
 
@@ -56,12 +59,13 @@ public class Fight : AbstractFight
         _fightInstance.End();
         subRun.subRun();
         EarnRewards();
+        enemy.TriggerAnim(Death);
+        player.TriggerAnim(Victory);
+        onWin.Invoke();
         
         if (data.nextFight)
         {
-            
             LevelLeaderboard.OnLevelStart(data.nextFight.title);
-            enemy.TriggerAnim(Death);
             StartCoroutine(SetFightCoroutine());
         }
         else

@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Game Test
       objectReference: {fileID: 0}
+    - target: {fileID: 2904766152425356429, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
+      propertyPath: fight
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6306310727786411180, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
       propertyPath: m_Name
       value: FIGHT TEST
@@ -73,11 +77,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6758262288678559304}
   m_SourcePrefab: {fileID: 100100000, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
---- !u!212 &81874577483394595 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 3152948435012335709, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
-  m_PrefabInstance: {fileID: 3090425486153668222}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &3690301118087069895 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1861658777851156153, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
@@ -114,6 +113,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4702682523360817760, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
   m_PrefabInstance: {fileID: 3090425486153668222}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8347335273191767460 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6427996418005150682, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
+  m_PrefabInstance: {fileID: 3090425486153668222}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 078f8231ec4848d782df1bb5efc79545, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!114 &8895517862959440288 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5877302820710266846, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
@@ -143,11 +153,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   bulletSpawner: {fileID: 8895517862959440288}
+  player: {fileID: 8347335273191767460}
   enemy: {fileID: 3690301118087069895}
   attackFade: {fileID: 7004345888190891244}
+  damageText: {fileID: 0}
   attackDelay: 0.73
   attackFx: {fileID: 5436711858520393130}
-  attackFxSprite: {fileID: 81874577483394595}
+  attackFxSprites: []
+  attackFxParticleSystems: []
   attackEvent:
     m_PersistentCalls:
       m_Calls:

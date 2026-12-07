@@ -218,6 +218,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fight
   bulletSpawner: {fileID: 5877302820710266846}
+  player: {fileID: 6427996418005150682}
   enemy: {fileID: 1861658777851156153}
   attackFade: {fileID: 5464848641276957330}
   damageText: {fileID: 211464728569252318}
@@ -277,6 +278,9 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 201613e97aded594e9f396b3cbec525e, type: 2}
   arena: {fileID: 4971377856772587349}
   subRun: {fileID: 0}
+  onWin:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &2904766152425356429
 MonoBehaviour:
   m_ObjectHideFlags: 0

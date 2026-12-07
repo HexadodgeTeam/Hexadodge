@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
     
     [Header("Parameters")]
     [SerializeField] private string mainMenuScene = "MainMenu";
+    [SerializeField] private float winDelay = 1.5f;
     
     [Header("References")]
     [SerializeField] private GameObject stick;
@@ -33,7 +34,7 @@ public class UIManager : MonoBehaviour
 
     private Color _currentColor;
     public float _timer = 0f;
-    
+    private Coroutine _winCoroutine;
 
     private void Awake()
     {
@@ -58,6 +59,14 @@ public class UIManager : MonoBehaviour
 
     public void Win()
     {
+        if (_winCoroutine != null) return;
+        
+        _winCoroutine = StartCoroutine(WinCoroutine());
+    }
+
+    private IEnumerator WinCoroutine()
+    {
+        yield return new WaitForSeconds(winDelay);
         winGamePanel.Display(true);
     }
     

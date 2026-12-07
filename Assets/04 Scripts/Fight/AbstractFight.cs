@@ -15,6 +15,7 @@ public abstract class AbstractFight : MonoBehaviour
     
     [Header("References")]
     [SerializeField] protected BulletSpawner bulletSpawner;
+    [SerializeField] protected Player player;
     [SerializeField] protected Enemy enemy;
     [SerializeField] private SpriteRenderer attackFade;
     [SerializeField] private TMP_Text damageText;
