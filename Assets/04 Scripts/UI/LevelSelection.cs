@@ -32,6 +32,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private Image playButtonImage;
     [SerializeField] private EnemyMatManager matManager;
     [SerializeField] private List<GameObject> flecheLvl = new();
+    [SerializeField] private List<int> difficultyLevels = new();
 
     public int currentLevel = 0;
     public int previousLevel = 0;
