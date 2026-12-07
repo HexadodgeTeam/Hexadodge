@@ -72,7 +72,11 @@ public class Game : MonoBehaviour
 
     public bool TryAttack()
     {
-        if (!fill.HasSkill) return false;
+        if (!fill.HasSkill)
+        {
+            UIManager.Instance.OnPowerlessAttack();
+            return false;
+        }
         
         int skillIndex = fill.GetSkillIndex();
         bool attacked = fight.TryAttack(skillIndex);

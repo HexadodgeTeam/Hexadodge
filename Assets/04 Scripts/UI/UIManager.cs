@@ -41,6 +41,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private UnityEvent onWin;
     [SerializeField] private UnityEvent attackEvent;
     [SerializeField] private UnityEvent onNoAttackHint;
+    [SerializeField] private UnityEvent noAttackStupid;
 
     private void Awake()
     {
@@ -149,6 +150,11 @@ public class UIManager : MonoBehaviour
     {
         _noAttackTimer = -1f;
         attackEvent.Invoke();
+    }
+
+    public void OnPowerlessAttack()
+    {
+        noAttackStupid.Invoke();
     }
 
     public void SetArenaMask(ArenaBorder borderPrefab)
