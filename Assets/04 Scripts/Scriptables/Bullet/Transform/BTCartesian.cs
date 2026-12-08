@@ -28,17 +28,17 @@ public class BTCartesian : BulletTransform
     [SerializeField] internal FloatCurve rotationSpeed;
     
     [Header("Scale")]
-    [Tooltip("Taille du bullet. 0.25 par défaut. Par rapport à la direction du bullet :\n" +
+    [Tooltip("Taille du bullet. Par rapport à la direction du bullet :\n" +
              "X : Scale avant-arrière.\n" +
              "Y : Scale gauche-droite.")]
     [SerializeField] internal Vector2Curve scale = new(1, 1);
     [Tooltip("Multiplicateur simple appliqué à la scale totale, si besoin de contrôler juste la scale globale " +
              "au lieu des composants x et y individuels.")]
     [SerializeField] internal FloatCurve scaleMultiplier = 1f;
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTGeneralInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTCartesianInstance(this, bulletPos);
 }
 
-public class BTGeneralInstance : BulletTransformInstance
+public class BTCartesianInstance : BulletTransformInstance
 {
     private Vector2CurveInstance _forwardSpeed;
     private Vector2CurveInstance _worldSpeed;
@@ -47,7 +47,7 @@ public class BTGeneralInstance : BulletTransformInstance
     private Vector2CurveInstance _scale;
     private FloatCurveInstance _scaleMultiplier;
 
-    public BTGeneralInstance(BTCartesian data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTCartesianInstance(BTCartesian data, Vector2 bulletPos) : base(data, bulletPos)
     {
         _forwardSpeed = data.forwardSpeed.Instance();
         _worldSpeed = data.worldSpeed.Instance();
