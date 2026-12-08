@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
   m_Name: B_UltiPipe_FumeeLeft
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 11400000, guid: f922edb583e08da46b2238a08c6b77bb, type: 2}
+  transform: {fileID: 11400000, guid: c7f631bdfb6242d4897be2b05dace70c, type: 2}
   properties:
     lifetime:
       curve:
@@ -31,7 +31,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 7
+        m_ConstantMax: 12
     intangibleStart: 0.1
     intangibleEnd: 0.1
     impactType: 1
@@ -166,6 +166,7 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 1
+      inheritMirror: 1
     emitters:
     - {fileID: 11400000, guid: 4aebb905b60da0c4c8f8c93704f3a080, type: 2}
     collider:

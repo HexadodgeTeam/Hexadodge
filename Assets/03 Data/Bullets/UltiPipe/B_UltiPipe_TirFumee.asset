@@ -34,7 +34,7 @@ MonoBehaviour:
         m_ConstantMax: 10
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 1
+    impactType: 0
     destroyOnImpact: 0
     impactPower:
       curve:
@@ -53,7 +53,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     maxIteration:
       curve:
         m_Mode: 0
@@ -166,6 +166,7 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 1
+      inheritMirror: 1
     emitters:
     - {fileID: 11400000, guid: 5cd460a5547f37b4c862078d6b795cf2, type: 2}
     - {fileID: 11400000, guid: 3d180f973b2a0b74ab6a393945a59dc1, type: 2}
@@ -177,7 +178,7 @@ MonoBehaviour:
       circleRadius: 0.5
       isWall: 0
   animation:
-    sprite: {fileID: -1272124190914542917, guid: d93d5cb9a160db9418e940ef39274d49, type: 3}
+    sprite: {fileID: 4939460367594602988, guid: 71336352b4638f0488af7015aa9e3f18, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:

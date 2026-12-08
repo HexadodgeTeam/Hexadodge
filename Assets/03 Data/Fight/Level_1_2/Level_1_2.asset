@@ -34,11 +34,11 @@ MonoBehaviour:
       m_ConstantMax: 0
   levels:
   - phase: {fileID: 11400000, guid: 84437c1aedc37144bac574d1f8f6d79d, type: 2}
-    enemyHealthFraction: 1
+    enemyHealthFraction: 0.9988515
   - phase: {fileID: 11400000, guid: c5e53f08a11a3a544827e75b88a5db12, type: 2}
     enemyHealthFraction: 0.7
   - phase: {fileID: 11400000, guid: d000f56c6b74b1743a12d6f5fabe8f91, type: 2}
-    enemyHealthFraction: 0.4
+    enemyHealthFraction: 0.453
   enemy: {fileID: 11400000, guid: 5591dfba6bb01ac45bad2fac296283e9, type: 2}
   nextFight: {fileID: 11400000, guid: 201613e97aded594e9f396b3cbec525e, type: 2}
   arenaPrefab: {fileID: 3994123169950664376, guid: ec9cc91a449e4614ab3a07670467e9f0, type: 3}
@@ -46,6 +46,7 @@ MonoBehaviour:
   playerSpawnPoint: {x: 0, y: 0}
   backgroundPrefab: {fileID: 453420770198184038, guid: 8e20db363ece8954db1af9362d48dabc, type: 3}
   borderPrefab: {fileID: 0}
+  healthUiY: -1
   clearBulletsOnEnd: 1
   skillRewards:
   - {fileID: 11400000, guid: 688e396dbf8476a458f4b969c27aef2e, type: 2}
