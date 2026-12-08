@@ -8,6 +8,7 @@ public class HealthUI : MonoBehaviour
     [SerializeField] private List<Heart> hearts;
     [SerializeField] private Heart heartPrefab;
     [SerializeField] private UnityEvent onLowHealth;
+    [SerializeField] private UnityEvent onLowHealthGain;
 
     private int _lastCount;
 
@@ -41,6 +42,11 @@ public class HealthUI : MonoBehaviour
         if (count != _lastCount && count == 1)
         {
             onLowHealth.Invoke();
+        }
+
+        if (_lastCount == 1 && count > 1)
+        {
+            onLowHealthGain.Invoke();
         }
 
         _lastCount = count;
