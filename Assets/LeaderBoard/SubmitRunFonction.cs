@@ -84,7 +84,6 @@ public class SubmitRunFonction : MonoBehaviour
          }
       }
       _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
-      forTimer._timer=-5;
    }
    private string BuildPallierString()
    {

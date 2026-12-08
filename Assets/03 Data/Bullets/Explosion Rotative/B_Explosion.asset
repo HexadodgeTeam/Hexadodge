@@ -54,6 +54,24 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 1
+    maxIteration:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: -1
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: -1
     explosion:
       bulletCount:
         curve:
@@ -93,6 +111,43 @@ MonoBehaviour:
             m_RotationOrder: 4
           m_ConstantMin: 0
           m_ConstantMax: 360
+      targetOffset:
+        x:
+          curve:
+            m_Mode: 0
+            m_CurveMultiplier: 0
+            m_CurveMin:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_CurveMax:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_ConstantMin: 0
+            m_ConstantMax: 0
+        y:
+          curve:
+            m_Mode: 0
+            m_CurveMultiplier: 0
+            m_CurveMin:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_CurveMax:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_ConstantMin: 0
+            m_ConstantMax: 0
       rotationOffset:
         curve:
           m_Mode: 0
@@ -112,10 +167,12 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 2
+      inheritMirror: 1
+    emitters: []
     collider:
       shape: 1
       rectangleSize: {x: 1, y: 1}
-      circleRadius: 0.5
+      circleRadius: 0.45
       isWall: 0
   animation:
     sprite: {fileID: 430495578, guid: 85dfa4add36e30e4b93cdea8bfefd11a, type: 3}
@@ -203,3 +260,21 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
+    orderInLayer:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0
