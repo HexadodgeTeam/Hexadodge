@@ -8,13 +8,13 @@ public class LeaderBoardSwap : MonoBehaviour
 {
     public List<Canvas> leaderBoard = new();
 
-    public TextMeshProUGUI pb;
+    public List<TextMeshProUGUI> pb=new();
 
     public Slider timer;
 
     public float loopDuration;
 
-    private bool swap = false;
+    private bool swap = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,7 +34,11 @@ public class LeaderBoardSwap : MonoBehaviour
                 i = 0;
                 if (swap)
                 {
-                    pb.enabled = false;
+                    foreach (TextMeshProUGUI e in pb)
+                    {
+                        e.enabled = false;
+                    }
+                    
                     foreach (Canvas e in leaderBoard)
                     {
                         e.enabled  = true;
@@ -42,7 +46,11 @@ public class LeaderBoardSwap : MonoBehaviour
                 }
                 else
                 {
-                    pb.enabled = true;
+                    foreach (TextMeshProUGUI e in pb)
+                    {
+                        e.enabled = true;
+                    }
+
                     foreach (Canvas e in leaderBoard)
                     {
                         e.enabled = false;
