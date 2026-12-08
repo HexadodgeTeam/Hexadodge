@@ -49,10 +49,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   mainMenuScene: MainMenu
-  winDelay: 2.5
+  winDelay: 5.5
   noAttackHintTime: 5
-  stick: {fileID: 4745421021602695444}
-  controlTypeDropdown: {fileID: 1492574495849225758}
+  controlTypeDropdown: {fileID: 0}
   hitAnimator: {fileID: 2268219843693278199}
   border: {fileID: 7699900343028233220}
   fillPopUps:
@@ -68,6 +67,7 @@ MonoBehaviour:
   healthUI: {fileID: 4196785610782045579}
   fillUI: {fileID: 6600298856401742356}
   enemyHealthUI: {fileID: 1156508947069689211}
+  skillIconsUI: {fileID: 8538468140389786380}
   _timer: 0
   onWin:
     m_PersistentCalls:
@@ -140,19 +140,7 @@ MonoBehaviour:
         m_CallState: 2
   noAttackStupid:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7692409583295468707}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &1593441564087667903
 GameObject:
   m_ObjectHideFlags: 0
@@ -736,10 +724,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Screen UI
       objectReference: {fileID: 0}
-    - target: {fileID: 1966698081636082814, guid: f7175472cf2782745a32862958a17728, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3425641638794061469, guid: f7175472cf2782745a32862958a17728, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -750,14 +734,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3523914320458268293, guid: f7175472cf2782745a32862958a17728, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 4499415613734134416}
-    - target: {fileID: 3814660897912691291, guid: f7175472cf2782745a32862958a17728, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5370041978147639526, guid: f7175472cf2782745a32862958a17728, type: 3}
-      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 4499415613734134416}
     - target: {fileID: 6248450478856686946, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -844,21 +820,18 @@ PrefabInstance:
       propertyPath: zoomBackground
       value: 
       objectReference: {fileID: 694485292310527267}
-    - target: {fileID: 8642858333749338596, guid: f7175472cf2782745a32862958a17728, type: 3}
-      propertyPath: m_Color.a
+    - target: {fileID: 9163896158419568952, guid: f7175472cf2782745a32862958a17728, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8977165736545002570, guid: f7175472cf2782745a32862958a17728, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 4499415613734134416}
+    - target: {fileID: 9163896158419568952, guid: f7175472cf2782745a32862958a17728, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3814660897912691291, guid: f7175472cf2782745a32862958a17728, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5005873145822316721}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f7175472cf2782745a32862958a17728, type: 3}
 --- !u!224 &614315531001185178 stripped
 RectTransform:
@@ -887,17 +860,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4866a9e44a9743508e2c997229d068c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderUI
---- !u!114 &1492574495849225758 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5370041978147639526, guid: f7175472cf2782745a32862958a17728, type: 3}
-  m_PrefabInstance: {fileID: 6787074320902098680}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b743370ac3e4ec2a1668f5455a8ef8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_Dropdown
 --- !u!95 &2268219843693278199 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4704816631373626639, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -919,11 +881,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &4745421021602695444 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2300098492464842732, guid: f7175472cf2782745a32862958a17728, type: 3}
-  m_PrefabInstance: {fileID: 6787074320902098680}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4762654577264860878 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2029101670852005942, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -945,28 +902,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3814660897912691291, guid: f7175472cf2782745a32862958a17728, type: 3}
   m_PrefabInstance: {fileID: 6787074320902098680}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &5005873145822316721
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+--- !u!114 &8538468140389786380 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2904315616421211636, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7692409583295468707}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c7fed4d54e4c4c843b93c92459d108cf, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f1235701fecda47a4984714d4164d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &8549387379586362273 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2924259633922598233, guid: f7175472cf2782745a32862958a17728, type: 3}

@@ -26,12 +26,12 @@ public class SkillData : ScriptableObject
 
 public class SkillDataInstance
 {
-    private readonly SkillData _data;
+    public readonly SkillData Data;
     private readonly SkillEffectInstance[] _effects;
     
     public SkillDataInstance(SkillData data)
     {
-        _data = data;
+        Data = data;
         
         if (data.effects != null)
         {
@@ -46,7 +46,7 @@ public class SkillDataInstance
 
     public void OnLevelReached(int levelFrom0)
     {
-        if (levelFrom0 + 1 == _data.level)
+        if (levelFrom0 + 1 == Data.level)
         {
             foreach (SkillEffectInstance effect in _effects)
             {
@@ -57,12 +57,14 @@ public class SkillDataInstance
 
     public void OnAttack(int levelFrom0)
     {
-        if (levelFrom0 + 1 >= _data.level)
+        if (levelFrom0 + 1 >= Data.level)
         {
             foreach (SkillEffectInstance effect in _effects)
             {
                 effect.OnAttack();
             }
+            
+            UIManager.Instance.skillIconsUI.OnUse(this);
         }
     }
 

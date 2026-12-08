@@ -484,11 +484,6 @@ MonoBehaviour:
   strengthMultiplierWeak: 1
   strengthMultiplierMid: 1
   strengthMultiplierStrong: 1
---- !u!1 &530996501 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7692409583295468707, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-  m_PrefabInstance: {fileID: 2529757443027705894}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &1037737993 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 6062265430867583117, guid: 4a551d5d476e3a342950ac798d9b27c7, type: 3}
@@ -775,49 +770,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 2385846921301444544, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2385846921301444544, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4196785610782045579, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
       propertyPath: onLowHealth.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1514644664}
     - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: winDelay
-      value: 5.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      propertyPath: controlTypeDropdown
       value: 
-      objectReference: {fileID: 530996501}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: noAttackStupid.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 4745421021602695444, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5888574606790291814, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -909,7 +876,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 211464728569252318, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 4278386505
+      value: 16777215
       objectReference: {fileID: 0}
     - target: {fileID: 337676736661952784, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
       propertyPath: m_Name

@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -16,7 +15,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float noAttackHintTime = 5f;
     
     [Header("References")]
-    [SerializeField] private GameObject stick;
     [SerializeField] private TMP_Dropdown controlTypeDropdown;
     [SerializeField] private Animator hitAnimator;
     [SerializeField] private BorderFill border;
@@ -31,6 +29,7 @@ public class UIManager : MonoBehaviour
     public HealthUI healthUI;
     public SliderUI fillUI;
     public SliderUI enemyHealthUI;
+    public SkillIconsUI skillIconsUI;
 
     private Color _currentColor;
     public float _timer = 0f;
@@ -50,7 +49,6 @@ public class UIManager : MonoBehaviour
     
     private void Start()
     {
-        RefreshControlType();
         _timer = 0f;
     }
 
@@ -93,25 +91,8 @@ public class UIManager : MonoBehaviour
     {
         StartCoroutine(loseGamePanel.DieRoutine(player, bullet));
     }
-
-    public void SetControlType(int value)
-    {
-        PlayerPrefs.SetInt("ControlType", value);
-        
-        RefreshControlType();
-    }
     
     public void OnHit() => hitAnimator.SetTrigger(Hit);
-
-    private void RefreshControlType()
-    {
-        int controlType = PlayerPrefs.GetInt("ControlType");
-        bool classic = controlType == (int)Control.Type.Classic;
-
-        stick.SetActive(classic);
-        Game.Instance.ChangeControlType(controlType);
-        controlTypeDropdown.value = controlType;
-    }
 
     public void SwitchToMainMenu()
     {

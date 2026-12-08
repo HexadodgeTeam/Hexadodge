@@ -42,11 +42,19 @@ public class FillManager : MonoBehaviour
         {
             skill.OnLevelReached(CurrentSkillIndex);
         }
+        UIManager.Instance.skillIconsUI.Init(_skills);
     }
     
-    private void SetFillFraction(float fraction)
+    private void SetFillFraction(float fillProgress)
     {
-        while (CurrentSkillIndex + 1 < skillFractions.Length && fraction >= skillFractions[CurrentSkillIndex + 1])
+        foreach (SkillDataInstance skill in _skills)
+        {
+            float progress01 = skill.Data.level == 0 ? 1f : fillProgress / skillFractions[skill.Data.level - 1];
+            
+            UIManager.Instance.skillIconsUI.SetProgress01(skill, progress01);
+        }
+        
+        while (CurrentSkillIndex + 1 < skillFractions.Length && fillProgress >= skillFractions[CurrentSkillIndex + 1])
         {
             CurrentSkillIndex++;
             foreach (SkillDataInstance skill in _skills)
@@ -60,7 +68,7 @@ public class FillManager : MonoBehaviour
             }
         }
 
-        UIManager.Instance.fillUI.SetFraction(fraction);
+        UIManager.Instance.fillUI.SetFraction(fillProgress);
     }
 
     public int GetSkillIndex()
