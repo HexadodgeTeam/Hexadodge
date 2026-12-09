@@ -70,7 +70,7 @@ public class BSCartesian : BulletSpawning
                     Gizmos.DrawSphere(center, 0.05f);
                 }
                 
-                if ((rotations.Length == 1 || pairPositionWithRotation) && rotations[i].CanGizmo)
+                if ((rotations.Length == 1 || pairPositionWithRotation) && i < rotations.Length && rotations[i].CanGizmo)
                 {
                     Gizmos.color = Color.blue;
                     (float, float) angleRange = rotations[i].GetAngleRange();
