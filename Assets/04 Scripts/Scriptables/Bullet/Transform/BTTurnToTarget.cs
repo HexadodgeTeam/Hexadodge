@@ -30,7 +30,7 @@ public class BTTurnToTarget : BulletTransform
 
 public class BTTurnToTargetInstance : BulletTransformInstance
 {
-    private BTTurnToTarget _data;
+    private readonly BTTurnToTarget _data;
     private Vector2CurveInstance _targetOffset;
     private FloatCurveInstance _rotationSpeed;
 
@@ -63,5 +63,7 @@ public class BTTurnToTargetInstance : BulletTransformInstance
     public override void ReRollTransform(Vector2 bulletPos)
     {
         base.ReRoll();
+        _targetOffset.ReRoll();
+        _rotationSpeed.ReRoll();
     }
 }
