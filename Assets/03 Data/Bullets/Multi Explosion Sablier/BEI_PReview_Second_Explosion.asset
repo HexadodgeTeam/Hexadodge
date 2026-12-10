@@ -48,7 +48,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 2
+        m_ConstantMax: 5
     bullets:
     - {fileID: 11400000, guid: 93098d21339623640b52b92d224e0285, type: 2}
     arc:
@@ -68,7 +68,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 180
+        m_ConstantMax: 360
     targetOffset:
       x:
         curve:
@@ -123,8 +123,9 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 90
+        m_ConstantMax: 0
     direction: 0
+    inheritMirror: 1
   interval:
     curve:
       m_Mode: 0
@@ -143,5 +144,5 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 5
-  startFromLifeTimeStart: 1
+  startFromLifeTimeStart: 0.8
   endFromLifetimeEnd: 0
