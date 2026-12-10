@@ -34,8 +34,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 577c4cfde38bc634ea57e60802602e60, type: 2}
   - {fileID: 11400000, guid: 73a082dc0cbcf214397882bc46331fbd, type: 2}
   - {fileID: 11400000, guid: 93e81187fd3083949acebe0d459b2ebe, type: 2}
-  oneTimeSequences: []
-  oneTimeSequencesOnStart: 0
+  oneTimeSequences:
+  - {fileID: 11400000, guid: f7a9152d92fa25d40aa704dd17e3e619, type: 2}
+  oneTimeSequencesOnStart: 1
   randomOrder: 1
   randomCycle: 1
   randomSequenceCanRepeat: 0
@@ -57,7 +58,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 1.5
+      m_ConstantMax: 1
   color: {r: 0.42745098, g: 0.45882353, b: 0.83137256, a: 1}
   gradient:
     serializedVersion: 2
