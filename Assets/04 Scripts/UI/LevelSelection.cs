@@ -156,21 +156,17 @@ public class LevelSelection : MonoBehaviour
         {
             flecheLvl[2].SetActive(true);
             if (currentLevel / 3 - 1 >= 0)
-                
+
             {
-            if (IsUnlocked((((currentLevel/3)-1)*3))) flecheLvl[2].GetComponent<Image>().color = Boutonflechecolo;
-            else flecheLvl[2].GetComponent<Image>().color = Boutonflechecolobase;
+                flecheLvl[2].GetComponent<Image>().color = IsUnlocked((currentLevel/3-1)*3) ? Boutonflechecolo : Boutonflechecolobase;
             }
         }
         if(currentLevel/3==2)flecheLvl[3].SetActive(false);
         else
         {
             flecheLvl[3].SetActive(true);
-            
-            if (IsUnlocked(((currentLevel/3)+1)*3)) flecheLvl[3].GetComponent<Image>().color = Boutonflechecolo;
-            else flecheLvl[3].GetComponent<Image>().color = Boutonflechecolobase;
-           
-            
+
+            flecheLvl[3].GetComponent<Image>().color = IsUnlocked((currentLevel/3+1)*3) ? Boutonflechecolo : Boutonflechecolobase;
         }
     }
 
@@ -443,5 +439,16 @@ public class LevelSelection : MonoBehaviour
     public void PlayHitSound()
     {
         SoundManager.Instance.PlaySound("Hit");
+    }
+    
+    private void OnApplicationQuit()
+    {
+#if UNITY_EDITOR
+        foreach (FightData fight in Fights)
+        {
+            matManager.Init(fight.enemy.material, false, false);
+            matManager.OnQuit();
+        }
+#endif
     }
 }
