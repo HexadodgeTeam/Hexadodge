@@ -130,11 +130,6 @@ public class Game : MonoBehaviour
         StartFight();
     }
 
-    public void ChangeControlType(int value)
-    {
-        player.ChangeControlType(value);
-    }
-
     public void SetPopUpActive(int value) => SetPopUp(value, true);
     public void SetPopUpInactive(int value) => SetPopUp(value, false);
 

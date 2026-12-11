@@ -45,11 +45,6 @@ public class Player : MonoBehaviour
         renderer.color = color;
         health.SetColor(color);
     }
-
-    public void ChangeControlType(int value)
-    {
-        inputHandler.ChangeControlType(value);
-    }
     
     public void PaintCircle(float radius)
     {

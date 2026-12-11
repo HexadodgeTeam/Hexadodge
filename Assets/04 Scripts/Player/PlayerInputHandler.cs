@@ -14,7 +14,7 @@ public class PlayerInputHandler : MonoBehaviour
     [SerializeField] private float moveBorderSpeed = 3f;
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private PlayerMovement movement;
-    [SerializeField] private Transform ghost;
+    [SerializeField] private PlayerDirectionIndicator directionIndicator;
     
     private Camera _camera;
     private bool _isTouching = false;
@@ -22,7 +22,6 @@ public class PlayerInputHandler : MonoBehaviour
     private Vector2 _startTouchPosition;
     private Vector3 _startPosition;
     private Vector2 _moveInput;
-    private Control.Type _controlType = Control.Type.Modern;
 
     private (Func<Vector2, bool>, Vector2)[] _moveBorderChecks;
 
@@ -43,9 +42,10 @@ public class PlayerInputHandler : MonoBehaviour
     
     private void FixedUpdate()
     {
-        if (_controlType == Control.Type.Modern && _isTouching)
+        directionIndicator.IsInputting(_isTouching);
+        
+        if (_isTouching)
         {
-            ghost.gameObject.SetActive(true);
             Vector2 borderPush = Vector2.zero;
             
             foreach ((Func<Vector2, bool> check, Vector2 delta) moveBorderCheck in _moveBorderChecks)
@@ -65,7 +65,7 @@ public class PlayerInputHandler : MonoBehaviour
             Vector3 touchDisplacement = (touchWorldPosition - touchWorldStartPosition) * PlayerSensitivity;
             Vector3 playerDisplacement = transform.position - _startPosition;
             Vector3 delta = touchDisplacement - playerDisplacement;
-            ghost.transform.position = _startPosition + touchDisplacement;
+            directionIndicator.SetGhostPosition(_startPosition + touchDisplacement);
             
             if (delta.magnitude > 0.01f)
             {
@@ -75,14 +75,11 @@ public class PlayerInputHandler : MonoBehaviour
             {
                 _moveInput = Vector2.zero;
             }
-        }
-        else
-        {
-            ghost.gameObject.SetActive(false);
+            
+            directionIndicator.SetScale01(_moveInput.magnitude);
         }
         
-        float multiplier = _controlType == Control.Type.Classic ? stickInputMultiplier : 1f;
-        movement.MoveInput(_moveInput * multiplier);
+        movement.MoveInput(_moveInput);
     }
 
     public void Teleport(Vector2 position)
@@ -96,13 +93,6 @@ public class PlayerInputHandler : MonoBehaviour
         }
     }
     
-    public void ChangeControlType(int value)
-    {
-        _controlType = (Control.Type)value;
-        _isTouching = false;
-        _moveInput = Vector2.zero;
-    }
-    
     public void TryAttack(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -113,8 +103,6 @@ public class PlayerInputHandler : MonoBehaviour
     
     public void InputCursor(InputAction.CallbackContext context)
     {
-        if (_controlType == Control.Type.Classic) return;
-        
         if (context.performed)
         {
             TouchState touch = context.ReadValue<TouchState>();
