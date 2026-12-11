@@ -123,6 +123,7 @@ public class LevelSelection : MonoBehaviour
     public GameObject Inventaire;
     IEnumerator MapShow()
     {
+        yield return new WaitForSeconds(1f);
         while (Recompence.activeSelf || Inventaire.activeSelf)
         {
             yield return new WaitForSeconds(1f);
