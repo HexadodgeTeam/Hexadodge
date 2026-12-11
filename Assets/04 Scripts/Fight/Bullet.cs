@@ -27,6 +27,7 @@ public class Bullet : MonoBehaviour
     private bool _colliderOn;
     private bool _activeRenderer = true;
     private int _iteration; // De combien d'itérations d'explosion est issue cette bullet.
+    private bool _dead;
     
     // Bullet pattern variables.
     private (bool x, bool y) _mirror;
@@ -77,6 +78,7 @@ public class Bullet : MonoBehaviour
         UpdateAnimation();
         _lifetime = _properties.Lifetime;
         _releaseRoutine = StartCoroutine(ReleaseCoroutine());
+        _dead = false;
     }
 
     private IEnumerator ReleaseCoroutine()
@@ -133,10 +135,14 @@ public class Bullet : MonoBehaviour
         ActiveCollider.enabled = colliderShouldBeOn;
     }
 
-    private void Die()
+    public void Die()
     {
+        if (_dead) return;
+        if (_releaseRoutine != null) StopCoroutine(_releaseRoutine);
+        
         EmitProjectiles(_properties.Explosion);
         _pool.Release(this);
+        _dead = true;
     }
 
     private void EmitProjectiles(BulletProperties.ExplosionInstance explosionInstance)
@@ -185,11 +191,12 @@ public class Bullet : MonoBehaviour
         if (!IsTangible()) return;
 		if (_data.properties.impactType == BulletProperties.ImpactType.None) return;
         
-        PlayerHealth playerHealth = playerCollider.GetComponent<PlayerHealth>();
+        IBulletCollidable playerHealth = playerCollider.GetComponent<IBulletCollidable>();
         
         if (!playerHealth.IsInvincible)
         {
             bool playerDied = false;
+            bool destroyBullet = true;
             
             switch (_data.properties.impactType)
             {
@@ -197,11 +204,11 @@ public class Bullet : MonoBehaviour
                     playerDied = playerHealth.TakeDamage(_properties.ImpactPower.Eval(_t), this);
                     break;
                 case BulletProperties.ImpactType.Heal:
-                    playerHealth.Heal(_properties.ImpactPower.Eval(_t));
+                    destroyBullet = playerHealth.Heal(_properties.ImpactPower.Eval(_t));
                     break;
             }
 
-            if (_data.properties.destroyOnImpact)
+            if (destroyBullet && _data.properties.destroyOnImpact)
             {
                 StopCoroutine(_releaseRoutine);
                 

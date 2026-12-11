@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32b9d51769f0de1479899beb47cce2e1, type: 3}
+  m_Name: S_MurProtecteur
+  m_EditorClassIdentifier: Assembly-CSharp::SkillData
+  ID: 8
+  Name: Protective Wall
+  Description: Safe zone around player for some time.
+  Icon: {fileID: 21300000, guid: e67f0e164a1120545829a19dfebe7041, type: 3}
+  lore: 
+  rarity: 3
+  conditionOnlyVisual: 3
+  level: 3
+  effects:
+  - {fileID: 11400000, guid: 0b5ddb71ae412a64bb757925d52ad395, type: 2}
