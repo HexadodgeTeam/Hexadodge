@@ -2,7 +2,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour
+public class PlayerHealth : MonoBehaviour, IBulletCollidable
 {
     private static readonly int IFrames = Animator.StringToHash("IF");
     private static readonly int Enable = Animator.StringToHash("Enable");
@@ -92,9 +92,11 @@ public class PlayerHealth : MonoBehaviour
         return Health <= 0;
     }
 
-    public void Heal(int amount)
+    public bool Heal(int amount)
     {
         Health += amount;
+
+        return true;
     }
 
     public void RegisterDeathAction(Action<Bullet> action)

@@ -64,6 +64,9 @@ MonoBehaviour:
   timerDisplay: {fileID: 4415540416321736488}
   winGamePanel: {fileID: 4762654577264860878}
   loseGamePanel: {fileID: 672251981391229200}
+  chronoGroupUI: {fileID: 1921665773148997782}
+  rewardsContainer: {fileID: 4508907049398900739}
+  skillRewards: {fileID: 7803999800434141131}
   healthUI: {fileID: 4196785610782045579}
   fillUI: {fileID: 6600298856401742356}
   enemyHealthUI: {fileID: 1156508947069689211}
@@ -956,6 +959,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4866a9e44a9743508e2c997229d068c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SliderUI
+--- !u!114 &1921665773148997782 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4943730783775426158, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f7fb549b6f61224d95d92f975845114, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!95 &2268219843693278199 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4704816631373626639, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -977,6 +991,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &4508907049398900739 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6963219443067819771, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &4762654577264860878 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2029101670852005942, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -998,6 +1017,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3814660897912691291, guid: f7175472cf2782745a32862958a17728, type: 3}
   m_PrefabInstance: {fileID: 6787074320902098680}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7803999800434141131 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3638319548128766259, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9f1235701fecda47a4984714d4164d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillIconsUI
 --- !u!1 &8549387379586362273 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2924259633922598233, guid: f7175472cf2782745a32862958a17728, type: 3}
