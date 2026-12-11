@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 882d592421ce413bae0f5b9db6036b91, type: 3}
-  m_Name: BSC_AlternatingPillar_TtoI_Extremities_Positive 1
+  m_Name: BSC_AlternatingPillar_TtoI_Extremities_Positive_Bottom
   m_EditorClassIdentifier: Assembly-CSharp::BSCartesian
   subSpawning: {fileID: 0}
   positions:
@@ -47,57 +47,39 @@ MonoBehaviour:
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: -7.785283
+            value: -8
             inSlope: 0
-            outSlope: 95.11323
+            outSlope: 0
             tangentMode: 69
             weightedMode: 0
             inWeight: 0
-            outWeight: 0
+            outWeight: 0.33333334
           - serializedVersion: 3
-            time: 0.00036242604
-            value: -7.7508116
-            inSlope: 95.11323
-            outSlope: 12181.991
+            time: 0.939
+            value: -8
+            inSlope: -0
+            outSlope: 5318.5938
             tangentMode: 69
             weightedMode: 0
             inWeight: 0.33333334
             outWeight: 0.33333334
           - serializedVersion: 3
-            time: 0.0012017488
-            value: 2.4738107
-            inSlope: 12181.991
-            outSlope: -5.0227237
-            tangentMode: 69
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.16501698
-            value: 1.6510121
-            inSlope: -5.0227237
-            outSlope: -6987.8364
-            tangentMode: 69
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.16636243
-            value: -7.7508116
-            inSlope: -6987.8364
-            outSlope: -0.02251032
+            time: 0.94
+            value: -2.681475
+            inSlope: 5318.5938
+            outSlope: -5.308751
             tangentMode: 69
             weightedMode: 0
             inWeight: 0.33333334
             outWeight: 0.33333334
           - serializedVersion: 3
             time: 1
-            value: -7.769577
-            inSlope: -0.02251032
-            outSlope: 0
-            tangentMode: 69
+            value: -3
+            inSlope: -5.308751
+            outSlope: -5.308751
+            tangentMode: 34
             weightedMode: 0
-            inWeight: 0
+            inWeight: 0.33333334
             outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
