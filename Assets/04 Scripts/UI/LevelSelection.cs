@@ -67,7 +67,7 @@ public class LevelSelection : MonoBehaviour
 
     public TextMeshProUGUI pb;
     public TextMeshProUGUI pbRank;
-
+    
     public void SetCanInteract()
     {
         canInteract = true;
@@ -90,7 +90,8 @@ public class LevelSelection : MonoBehaviour
         actualFloor = currentLevel / LevelsPerFloor;
         runtimeMats = materialsToApply.ConvertAll(m => new Material(m)).ToArray();
     }
-
+    public List<bool> Progression = new ();
+    public List<bool> CompareProgression = new ();
     private void Start()
     {
         PlayerIdentity.Instance.LoadPb();
@@ -103,7 +104,33 @@ public class LevelSelection : MonoBehaviour
         else pb.text = "No PB";
         ChangeSpecificLevel(PlayerState.Instance.GetLevel());
         UpdateFleche();
-       
+        
+        for (int i = 0; i < Fights.Length; i++)
+        {
+            Progression.Add(IsBeaten(i)) ;
+        }
+        
+        List<int> changed = PlayerIdentity.Instance.PreNewProgression(Progression);
+        
+        if (changed.Count > 0)
+        {
+            StartCoroutine(MapShow());
+        }
+    }
+
+    public AnimBeforeActive mapShow;
+    public GameObject Recompence;
+    public GameObject Inventaire;
+    IEnumerator MapShow()
+    {
+        while (Recompence.activeSelf || Inventaire.activeSelf)
+        {
+            yield return new WaitForSeconds(1f);
+        }
+        
+        yield return new WaitForSeconds(1f);
+        mapShow.StartWaitForAnim(true);
+        yield return null;
     }
 
     void UpdateFleche()

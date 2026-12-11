@@ -12,6 +12,7 @@ public class PlayerIdentity : MonoBehaviour
     const string GuidKey   = "device_guid";
     const string PseudoKey = "pseudo";
     const string PbKey = "pb";
+    const string ProgressionKey = "pb";
 
     public static PlayerIdentity Instance { get; private set; }
     static Task initTask;
@@ -19,6 +20,10 @@ public class PlayerIdentity : MonoBehaviour
     public List<float> pb = new List<float>();
     public  List<int> rank = new List<int>();
     public  List<int> Precedentrank = new List<int>();
+
+    public List<bool> progression = new();
+    public bool first = true;
+    
     [Header("Avatars (index = id de l'avatar)")]
     public Sprite[] avatarSprites;
 
@@ -47,6 +52,28 @@ public class PlayerIdentity : MonoBehaviour
         }
 
         while (pb.Count < 6) pb.Add(999999f); 
+    }
+
+    public List<int> PreNewProgression(List<bool> levelProgression)
+    {
+        List<int> changed = new();
+        
+        if (first)
+        {
+            first = false;
+            return changed;
+        }
+
+        for (int i = 0; i < levelProgression.Count; i++)
+        {
+            bool before = i < progression.Count && progression[i];
+
+            if (before != levelProgression[i])
+                changed.Add(i);
+        }
+        progression = new List<bool>(levelProgression);
+
+        return changed;
     }
     public void Awake()
     {
@@ -85,6 +112,8 @@ public class PlayerIdentity : MonoBehaviour
         await GetBestPosition("3-1");
         await GetBestPosition("3-2");
         await GetBestPosition("3-3");
+
+        
     }
 
     public async Task<int?> GetBestPosition(string leaderboard)
