@@ -10,6 +10,7 @@ public class SkillManager : MonoBehaviour
     [SerializeField] private BulletSpawner bulletSpawner;
     [SerializeField] private AbstractFight fight;
     [SerializeField] private float paintExplosionDelay = 0.73f;
+    [SerializeField] private FillManager fillManager;
 
     private void Awake()
     {
@@ -81,5 +82,15 @@ public class SkillManager : MonoBehaviour
     public void EnableShield(float time)
     {
         playerHealth.EnableShield(time);
+    }
+
+    public void AddLevelOffset(int level, float offset)
+    {
+        fillManager.SkillFractionsOffset[level] += offset;
+    }
+
+    public void ResetLevelOffsets()
+    {
+        fillManager.ResetOffset();
     }
 }

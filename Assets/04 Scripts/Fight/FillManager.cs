@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -27,7 +28,9 @@ public class FillManager : MonoBehaviour
                 skillUnlockedEvents[_currentSkillIndex].Invoke();
         }
     }
-    
+
+    public float[] SkillFractionsOffset { get; private set; } = new float[3];
+
     public void Init(List<SkillDataInstance> skills)
     {
         _skills = skills;
@@ -35,7 +38,7 @@ public class FillManager : MonoBehaviour
     
     private void Start()
     {
-        UIManager.Instance.SetThresholdIndicators(skillFractions);
+        UIManager.Instance.SetThresholdIndicators(skillFractions, SkillFractionsOffset);
         grid.OnFillUpdated = SetFillFraction;
         
         foreach (SkillDataInstance skill in _skills)
@@ -49,12 +52,12 @@ public class FillManager : MonoBehaviour
     {
         foreach (SkillDataInstance skill in _skills)
         {
-            float progress01 = skill.Data.level == 0 ? 1f : fillProgress / skillFractions[skill.Data.level - 1];
+            float progress01 = skill.Data.level == 0 ? 1f : fillProgress / GetLevel(skill.Data.level - 1);
             
             UIManager.Instance.skillIconsUI.SetProgress01(skill, progress01);
         }
         
-        while (CurrentSkillIndex + 1 < skillFractions.Length && fillProgress >= skillFractions[CurrentSkillIndex + 1])
+        while (CurrentSkillIndex + 1 < skillFractions.Length && fillProgress >= GetLevel(CurrentSkillIndex + 1))
         {
             CurrentSkillIndex++;
             foreach (SkillDataInstance skill in _skills)
@@ -80,5 +83,18 @@ public class FillManager : MonoBehaviour
     {
         grid.Empty(); // Empty grid.
         CurrentSkillIndex = NoSkill; // Reset skill index.
+    }
+
+    private float GetLevel(int i)
+    {
+        return skillFractions[i] + SkillFractionsOffset[i];
+    }
+
+    public void ResetOffset()
+    {
+        for (int i = 0; i < SkillFractionsOffset.Length; i++)
+        {
+            SkillFractionsOffset[i] = 0f;
+        }
     }
 }

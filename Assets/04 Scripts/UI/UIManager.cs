@@ -107,9 +107,9 @@ public class UIManager : MonoBehaviour
         SceneManager.LoadScene(mainMenuScene);
     }
     
-    public void SetThresholdIndicators(float[] fractions)
+    public void SetThresholdIndicators(float[] fractions, float[] offsets)
     {
-        border.SetThresholdIndicators(fractions);
+        border.SetThresholdIndicators(fractions, offsets);
     }
 
     public void SetPopUpActive(int index, bool active)
