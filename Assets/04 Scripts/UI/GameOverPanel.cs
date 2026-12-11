@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -16,6 +17,7 @@ public class GameOverPanel : UIPanel
     [SerializeField] private float playerDeathAnimTime = 1.5f;
     [SerializeField] private float zoomFov;
     [SerializeField] private float bulletOpacity = 0.2f;
+    [SerializeField] private UnityEvent chronoDisplay;
 
     private Camera _cam;
     private Vector2 _camStartPos;
@@ -72,5 +74,10 @@ public class GameOverPanel : UIPanel
         
         Game.Instance.SetTransfer();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void DisplayChrono()
+    {
+        chronoDisplay.Invoke();
     }
 }

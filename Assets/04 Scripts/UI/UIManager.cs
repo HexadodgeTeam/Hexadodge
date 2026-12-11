@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -25,6 +26,9 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text timerDisplay;
     [SerializeField] private GameOverPanel winGamePanel;
     [SerializeField] private GameOverPanel loseGamePanel;
+    [SerializeField] private ChronoGroupUI chronoGroupUI;
+    [SerializeField] private GameObject rewardsContainer;
+    [SerializeField] private SkillIconsUI skillRewards;
 
     public HealthUI healthUI;
     public SliderUI fillUI;
@@ -32,9 +36,10 @@ public class UIManager : MonoBehaviour
     public SkillIconsUI skillIconsUI;
 
     private Color _currentColor;
-    public float _timer = 0f;
     private Coroutine _winCoroutine;
     private float _noAttackTimer = -1f;
+    public float _timer = 0f;
+    private bool _isTimerRunning = false;
     
     [Header("Events")]
     [SerializeField] private UnityEvent onWin;
@@ -54,12 +59,12 @@ public class UIManager : MonoBehaviour
 
     private void Update()
     {
-        _timer += Time.deltaTime;
-        
-        int minutes = Mathf.FloorToInt(_timer / 60f);
-        int seconds = Mathf.FloorToInt(_timer - minutes * 60);
+        if (_isTimerRunning)
+        {
+            _timer += Time.deltaTime;
 
-        timerDisplay.text = $"{minutes:00}:{seconds:00}";
+            timerDisplay.text = _timer.FormatToTimer();
+        }
 
         if (_noAttackTimer >= 0f)
         {
@@ -73,15 +78,44 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    public void Win()
+    public void OnFightStart()
+    {
+        _timer = 0f;
+        _isTimerRunning = true;
+    }
+
+    public void OnFightEnd()
+    {
+        _isTimerRunning = false;
+    }
+
+    public void AddLevelTimer(float time, FightData fightData, bool newRecord)
+    {
+        string title = fightData.title;
+        chronoGroupUI.AddLevelTimer(time, title, newRecord);
+    }
+
+    public void SetRewards(List<SkillData> rewards)
+    {
+        if (rewards.Count <= 0)
+        {
+            rewardsContainer.gameObject.SetActive(false);
+        }
+        else
+        {
+            skillRewards.Init(rewards);
+        }
+    }
+    
+    public void WinSeries()
     {
         if (_winCoroutine != null) return;
         
         onWin.Invoke();
-        _winCoroutine = StartCoroutine(WinCoroutine());
+        _winCoroutine = StartCoroutine(WinSeriesCoroutine());
     }
 
-    private IEnumerator WinCoroutine()
+    private IEnumerator WinSeriesCoroutine()
     {
         yield return new WaitForSeconds(winDelay);
         winGamePanel.Display(true);
@@ -89,6 +123,7 @@ public class UIManager : MonoBehaviour
     
     public void Lose(Player player, Bullet bullet)
     {
+        OnFightEnd();
         StartCoroutine(loseGamePanel.DieRoutine(player, bullet));
     }
     

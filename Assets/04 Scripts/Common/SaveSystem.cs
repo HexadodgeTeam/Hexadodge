@@ -18,6 +18,7 @@ public class SaveData
     {
         public bool unlocked = false;
         public bool beaten = false;
+        public float beatTime;
     }
 }
 

@@ -32,6 +32,8 @@ public class Fight : AbstractFight
         }
         if (data.borderPrefab) UIManager.Instance.SetArenaMask(data.borderPrefab);
         if (!Mathf.Approximately(data.healthUiY, -1)) UIManager.Instance.healthUI.SetPosY(data.healthUiY);
+        
+        UIManager.Instance.OnFightStart();
     }
 
     private void Update()
@@ -61,6 +63,7 @@ public class Fight : AbstractFight
         EarnRewards();
         enemy.TriggerAnim(Death);
         player.TriggerAnim(Victory);
+        UIManager.Instance.OnFightEnd();
         
         if (data.nextFight)
         {
@@ -70,25 +73,37 @@ public class Fight : AbstractFight
         else
         {
             onWin.Invoke();
-            UIManager.Instance.Win();
+            UIManager.Instance.SetRewards(PlayerState.Instance.UpcomingSkills);
+            UIManager.Instance.WinSeries();
         }
     }
 
     private void EarnRewards()
     {
-        if (PlayerState.Instance.Fights[data].beaten) return;
+        SaveData.FightSaveData fightSaveData = PlayerState.Instance.Fights[data];
         
-        foreach (SkillData skill in data.skillRewards)
-        {
-            PlayerState.Instance.UpcomingSkills.Add(skill);
-        }
+        float beatTime = UIManager.Instance._timer;
+        bool newRecord = !fightSaveData.beaten || beatTime < fightSaveData.beatTime;
+        UIManager.Instance.AddLevelTimer(UIManager.Instance._timer, data, newRecord);
+        
+        if (newRecord)
+            fightSaveData.beatTime = beatTime;
 
-        foreach (FightData fight in data.fightUnlocks)
+        if (!fightSaveData.beaten)
         {
-            PlayerState.Instance.Fights[fight].unlocked = true;
+            foreach (SkillData skill in data.skillRewards)
+            {
+                PlayerState.Instance.UpcomingSkills.Add(skill);
+            }
+
+            foreach (FightData fight in data.fightUnlocks)
+            {
+                PlayerState.Instance.Fights[fight].unlocked = true;
+            }
+        
+            fightSaveData.beaten = true;
         }
         
-        PlayerState.Instance.Fights[data].beaten = true;
         PlayerState.Instance.SaveData();
     }
 
