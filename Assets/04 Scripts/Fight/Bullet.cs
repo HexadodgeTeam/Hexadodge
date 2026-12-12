@@ -70,8 +70,8 @@ public class Bullet : MonoBehaviour
 
         _iteration = iteration;
         _mirror = mirror;
-        spriteRenderer.flipX = mirror.x;
-        spriteRenderer.flipY = mirror.y;
+        spriteRenderer.flipX = _data.animation.inheritMirrorSprite && mirror.x;
+        spriteRenderer.flipY = _data.animation.inheritMirrorSprite && mirror.y;
         _t = 0f;
         _age = 0f;
         UpdateTransform();
@@ -152,16 +152,18 @@ public class Bullet : MonoBehaviour
         
         int bulletCount = explosionInstance.BulletCount.Eval(_t);
         float arc = explosionInstance.Arc.Eval(_t);
-        float angleOffset = explosionInstance.RotationOffset.Eval(_t) + explosionInstance.Data.direction switch
-        {
-            BulletProperties.ExplosionDirection.BulletDirection => transform.eulerAngles.z,
-            BulletProperties.ExplosionDirection.Player => Vector2.SignedAngle(Vector2.right,
-                Player.Pos + explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
-            BulletProperties.ExplosionDirection.Random => Random.Range(0f, 360f),
-            BulletProperties.ExplosionDirection.World => Vector2.SignedAngle(Vector2.right,
-                explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
-            _ => throw new ArgumentOutOfRangeException()
-        };
+        float angleOffset = 
+            explosionInstance.RotationOffset.Eval(_t) * _mirror.ToSign() + 
+            explosionInstance.Data.direction switch 
+            {
+                BulletProperties.ExplosionDirection.BulletDirection => transform.eulerAngles.z,
+                BulletProperties.ExplosionDirection.Player => Vector2.SignedAngle(Vector2.right,
+                    Player.Pos + explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
+                BulletProperties.ExplosionDirection.Random => Random.Range(0f, 360f),
+                BulletProperties.ExplosionDirection.World => Vector2.SignedAngle(Vector2.right,
+                    explosionInstance.TargetOffset.Eval(_t) - (Vector2)transform.position),
+                _ => throw new ArgumentOutOfRangeException()
+            };
         for (int i = 0; i < bulletCount; i++)
         {
             float angle = bulletCount == 1 ? 0 : i * arc / (bulletCount - 1);
@@ -178,22 +180,22 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        PlayerCollision(collision);
+        Collision(collision);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        PlayerCollision(collision.otherCollider);
+        Collision(collision.otherCollider);
     }
 
-    private void PlayerCollision(Collider2D playerCollider)
+    private void Collision(Collider2D playerCollider)
     {
         if (!IsTangible()) return;
 		if (_data.properties.impactType == BulletProperties.ImpactType.None) return;
         
-        IBulletCollidable playerHealth = playerCollider.GetComponent<IBulletCollidable>();
+        IBulletCollidable col = playerCollider.GetComponent<IBulletCollidable>();
         
-        if (!playerHealth.IsInvincible)
+        if (!col.IsInvincible)
         {
             bool playerDied = false;
             bool destroyBullet = true;
@@ -201,10 +203,10 @@ public class Bullet : MonoBehaviour
             switch (_data.properties.impactType)
             {
                 case BulletProperties.ImpactType.Damage:
-                    playerDied = playerHealth.TakeDamage(_properties.ImpactPower.Eval(_t), this);
+                    playerDied = col.TakeDamage(_properties.ImpactPower.Eval(_t), this);
                     break;
                 case BulletProperties.ImpactType.Heal:
-                    destroyBullet = playerHealth.Heal(_properties.ImpactPower.Eval(_t));
+                    destroyBullet = col.Heal(_properties.ImpactPower.Eval(_t));
                     break;
             }
 

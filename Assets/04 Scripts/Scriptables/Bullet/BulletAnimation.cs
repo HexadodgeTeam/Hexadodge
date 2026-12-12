@@ -10,13 +10,14 @@ public class BulletAnimation
     public IntCurve spriteOverLifetimeCurve;
     public ParticleSystem.MinMaxGradient color = Color.white;
     public IntCurve orderInLayer;
+    public bool inheritMirrorSprite = true;
 
     public BulletAnimationInstance Instance() => new(this);
 }
 
 public class BulletAnimationInstance
 {
-    private BulletAnimation _data;
+    private readonly BulletAnimation _data;
     private GradientInstance _gradientInstance;
     private IntCurveInstance _spriteOverLifetimeInstance;
     private IntCurveInstance _orderInLayerInstance;

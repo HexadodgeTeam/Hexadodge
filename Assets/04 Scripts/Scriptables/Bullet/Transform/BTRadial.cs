@@ -68,13 +68,13 @@ public class BTRadialInstance : BulletTransformInstance
         float lifetime01, Vector2 pos)
     {
         _pole += _poleSpeed.Eval(lifetime01) * Game.DeltaTime;
-        _angle += _angleSpeed.Eval(lifetime01) * Game.DeltaTime;
+        _angle += _angleSpeed.Eval(lifetime01) * Game.DeltaTime * (mirror.x ? -1 : 1);
         _distance += _distanceSpeed.Eval(lifetime01) * Game.DeltaTime;
         
         float rad = _angle * Mathf.Deg2Rad;
         Vector2 position = _pole + new Vector2(
-            _distance * Mathf.Cos(rad) * (mirror.x ? -1 : 1), 
-            _distance * Mathf.Sin(rad) * (mirror.y ? -1 : 1));
+            _distance * Mathf.Cos(rad), 
+            _distance * Mathf.Sin(rad));
         
         Vector2 move = position - _lastPos;
         _lastPos = position;

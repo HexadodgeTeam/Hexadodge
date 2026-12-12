@@ -18,3 +18,11 @@ public class FourDirectional<T>
         AllDirections[3] = right;
     }
 }
+
+public static class DirectionUtils
+{
+    public static float ToSign(this (bool x, bool y) mirror)
+    {
+        return mirror.x ^ mirror.y ? -1f : 1f;
+    }
+}
