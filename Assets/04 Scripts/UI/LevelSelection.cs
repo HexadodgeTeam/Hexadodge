@@ -314,7 +314,7 @@ public class LevelSelection : MonoBehaviour
         if (currentLevel < PlayerIdentity.Instance.pb.Count)
         {
             pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999  ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff") : "No PB";
-            pbRank.text =  PlayerIdentity.Instance.rank[currentLevel]>0?PlayerIdentity.Instance.rank[currentLevel].ToString(): "No PB";
+            pbRank.text =  PlayerIdentity.Instance.rank[currentLevel]>0?PlayerIdentity.Instance.rank[currentLevel].ToString(): "   ";
         }
         
         ennemyName.text = CurrentFight.title;
