@@ -34,25 +34,61 @@ public class LeaderboardView : MonoBehaviour
 
     void OnEnable() => Refresh();
 
+    private bool isLoading;
+    private bool hasNextPage;
+    private int requestId;
+
+    private const int MaxFetch = 200;
+
     public async void Refresh()
     {
         if (leaderboard == null) return;
 
-        await PlayerIdentity.Init();
-        if (isAnimatedLeaderBoard) pages = PlayerIdentity.Instance.Precedentrank[0]-10;
-        int perPage = pseudoTexts.Length;
-        var rows = await leaderboard.FetchTop(levelId, pages + perPage);
-        if (this == null) return;
+        int myRequest = ++requestId;
+        isLoading = true;
 
-        for (int i = 0; i < perPage; i++)
+        try
         {
-            if (i + pages < rows.Count) Fill(i, rows[i + pages]);
-            else Clear(i);
+            await PlayerIdentity.Init();
+            if (this == null || myRequest != requestId) return;
+
+            int perPage = pseudoTexts.Length;
+
+            int maxPages = Mathf.Max(0, ((MaxFetch - 1 - perPage) / perPage) * perPage);
+
+            if (isAnimatedLeaderBoard)
+                pages = Mathf.Max(0, PlayerIdentity.Instance.Precedentrank[0] - 10);
+
+            pages = Mathf.Min(pages, maxPages);
+
+            var rows = await leaderboard.FetchTop(levelId, pages + perPage + 1);
+            if (this == null || myRequest != requestId) return;
+
+            if (pages >= rows.Count && pages > 0)
+            {
+                int lastPageStart = rows.Count > 0 ? ((rows.Count - 1) / perPage) * perPage : 0;
+                pages = lastPageStart;
+            }
+
+            hasNextPage = rows.Count > pages + perPage && pages < maxPages;
+
+            for (int i = 0; i < perPage; i++)
+            {
+                if (i + pages < rows.Count) Fill(i, rows[i + pages]);
+                else Clear(i);
+            }
+
+            if (isAnimatedLeaderBoard) StartCoroutine(AnimationLB());
         }
-
-        if (isAnimatedLeaderBoard) StartCoroutine(AnimationLB());
+        catch (Exception e)
+        {
+            Debug.LogError($"Leaderboard refresh failed: {e}");
+        }
+        finally
+        {
+            if (myRequest == requestId) isLoading = false;
+        }
     }
-
     private IEnumerator AnimationLB()
     {
         int precedentRank = PlayerIdentity.Instance.Precedentrank[0];
@@ -91,25 +127,42 @@ public class LeaderboardView : MonoBehaviour
 
     public void ChangeLeaderBoard(string level)
     {
-        levelId =  level;
+        levelId = level;
+        pages = 0;
+        hasNextPage = false;
         Refresh();
     }
+    
 
-    public void NextPages(bool i)
+    public void NextPages(bool next)
     {
-        if (i)
+        if (isLoading || isAnimatedLeaderBoard) return;
+
+        int perPage = pseudoTexts.Length;
+
+        if (next)
         {
-            pages += 15;
-            Refresh();
+            if (!hasNextPage) return;
+            pages += perPage;
         }
         else
         {
-            if (pages - 15 < 0) return;
-            pages -= 15;
-            Refresh();
+            if (pages <= 0) return;
+            pages = Mathf.Max(0, pages - perPage);
         }
+
+        Refresh();
     }
-    
+
+    void Clear(int i)
+    {
+        if (avatarImages.Length > i) avatarImages[i].enabled = false;
+        if (Rank.Length > i && Rank[i] != null) Rank[i].text = "";
+        pseudoTexts[i].text = "";
+        scoreTexts[i].text = "";
+        if (itemRows.Length > i)
+            foreach (var img in itemRows[i].slots) img.enabled = false;
+    }
     private void Fill(int i, LeaderboardRow row)
     {
         if (i >= Rank.Length) return;
@@ -148,13 +201,5 @@ public class LeaderboardView : MonoBehaviour
             }
         }
         
-    }
-
-    void Clear(int i)
-    {
-        avatarImages[i].enabled = false;
-        pseudoTexts[i].text = "";
-        scoreTexts[i].text = "";
-        foreach (var img in itemRows[i].slots) img.enabled = false;
     }
 }

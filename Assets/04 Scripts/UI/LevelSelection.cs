@@ -126,11 +126,13 @@ public class LevelSelection : MonoBehaviour
         yield return new WaitForSeconds(1f);
         while (Recompence.activeSelf || Inventaire.activeSelf)
         {
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(0.2f);
         }
         
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.2f);
         mapShow.StartWaitForAnim(true);
+        yield return new WaitForSeconds(2f);
+        mapShow.StartWaitForAnim(false);
         yield return null;
     }
 
