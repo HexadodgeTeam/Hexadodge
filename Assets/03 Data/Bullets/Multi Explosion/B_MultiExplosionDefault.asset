@@ -90,7 +90,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 7
+          m_ConstantMax: 6
       bullets:
       - {fileID: 11400000, guid: 8ee1730fa4bb17e4db20fb96af03b0e0, type: 2}
       arc:
@@ -110,7 +110,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 360
+          m_ConstantMax: 300
       targetOffset:
         x:
           curve:
@@ -166,7 +166,7 @@ MonoBehaviour:
             m_RotationOrder: 4
           m_ConstantMin: 0
           m_ConstantMax: 0
-      direction: 2
+      direction: 0
       inheritMirror: 1
     emitters: []
     collider:
@@ -278,3 +278,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1
