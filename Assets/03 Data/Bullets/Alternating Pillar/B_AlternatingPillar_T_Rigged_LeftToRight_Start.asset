@@ -175,13 +175,15 @@ MonoBehaviour:
       circleRadius: 0.5
       isWall: 0
   animation:
-    sprite: {fileID: 5941571246908216448, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
-    enableSpriteOverLifetime: 0
-    spriteOverLifetime: []
+    sprite: {fileID: -6163584197620023671, guid: a13885a57aad7c84b82f2fc2eb288c7a, type: 3}
+    enableSpriteOverLifetime: 1
+    spriteOverLifetime:
+    - {fileID: -6163584197620023671, guid: a13885a57aad7c84b82f2fc2eb288c7a, type: 3}
+    - {fileID: -3914024959634055235, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
     spriteOverLifetimeCurve:
       curve:
-        m_Mode: 0
-        m_CurveMultiplier: 0
+        m_Mode: 1
+        m_CurveMultiplier: 1
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -190,14 +192,41 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_CurveMax:
           serializedVersion: 2
-          m_Curve: []
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: Infinity
+            outSlope: Infinity
+            tangentMode: 103
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.9500853
+            value: 1
+            inSlope: Infinity
+            outSlope: Infinity
+            tangentMode: 103
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: Infinity
+            outSlope: Infinity
+            tangentMode: 103
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
     color:
-      m_Mode: 0
+      m_Mode: 1
       m_GradientMin:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -259,7 +288,7 @@ MonoBehaviour:
         m_NumColorKeys: 2
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
-      m_ColorMax: {r: 0, g: 1, b: 0.9495225, a: 1}
+      m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
     orderInLayer:
       curve:
         m_Mode: 0
@@ -278,3 +307,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1
