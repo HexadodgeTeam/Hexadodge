@@ -168,9 +168,12 @@ MonoBehaviour:
           m_ConstantMax: 0
       direction: 0
       inheritMirror: 1
-    emitters: []
+    emitters:
+    - {fileID: 11400000, guid: d23abefb1e0faa442824e863f9951410, type: 2}
+    - {fileID: 11400000, guid: 7378582144fcd1348a2dea9bbac0c552, type: 2}
+    - {fileID: 11400000, guid: 404ad6993af39b94e912be1da535f696, type: 2}
     collider:
-      shape: 0
+      shape: 1
       rectangleSize: {x: 1, y: 1}
       circleRadius: 0.5
       isWall: 0
@@ -278,3 +281,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1

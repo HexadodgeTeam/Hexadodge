@@ -34,8 +34,8 @@ MonoBehaviour:
         m_ConstantMax: 0
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 1
-    destroyOnImpact: 1
+    impactType: 0
+    destroyOnImpact: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     maxIteration:
       curve:
         m_Mode: 0
@@ -90,8 +90,9 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 0
-      bullets: []
+          m_ConstantMax: 3
+      bullets:
+      - {fileID: 11400000, guid: 315afca8d70c7404ea5a4e3074c4b0ec, type: 2}
       arc:
         curve:
           m_Mode: 0
@@ -109,7 +110,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 360
+          m_ConstantMax: 240
       targetOffset:
         x:
           curve:
@@ -165,7 +166,7 @@ MonoBehaviour:
             m_RotationOrder: 4
           m_ConstantMin: 0
           m_ConstantMax: 0
-      direction: 1
+      direction: 0
       inheritMirror: 1
     emitters: []
     collider:
