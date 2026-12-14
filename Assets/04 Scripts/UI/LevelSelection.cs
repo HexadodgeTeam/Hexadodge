@@ -5,6 +5,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
+using Button = UnityEngine.UI.Button;
+using Image = UnityEngine.UI.Image;
+using Slider = UnityEngine.UI.Slider;
 
 public class LevelSelection : MonoBehaviour
 {
@@ -72,6 +76,8 @@ public class LevelSelection : MonoBehaviour
     {
         canInteract = true;
     }
+
+    private List<int> changed = new();
     private void Awake()
     {
         if (enemy.Count < SlotCount || enemyanimator.Count < SlotCount || materials.Count < SlotCount)
@@ -110,7 +116,7 @@ public class LevelSelection : MonoBehaviour
             Progression.Add(IsBeaten(i)) ;
         }
         
-        List<int> changed = PlayerIdentity.Instance.PreNewProgression(Progression);
+        changed = PlayerIdentity.Instance.PreNewProgression(Progression);
         
         if (changed.Count > 0)
         {
@@ -121,18 +127,140 @@ public class LevelSelection : MonoBehaviour
     public AnimBeforeActive mapShow;
     public GameObject Recompence;
     public GameObject Inventaire;
+    public Scrollbar MapSlider;
+    public List<Image> ButonMap = new();
+    public List<GameObject> Particle = new();
+    public List<Slider> mapProgressionSlider = new();
+    public Color32 ColoUnlock;
+    public Color32 ColoLock;
+    public RectTransform scrollViewToUp;
+    
     IEnumerator MapShow()
     {
         yield return new WaitForSeconds(1f);
         while (Recompence.activeSelf || Inventaire.activeSelf)
         {
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(2f);
+        }
+
+        for (int i = 0; i < changed.Count; i++)
+        {
+            materialsToApply[changed[i]].SetFloat(IsComplete,0f);
         }
         
+
         yield return new WaitForSeconds(0.2f);
         mapShow.StartWaitForAnim(true);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
+        for (int i = 0; i < Progression.Count; i++)
+        {
+            if (Progression[i])
+            {
+                bool ischanged = false;
+                foreach (int e in changed)
+                {
+                    
+                    if (changed[e] == i) ischanged=true;
+                    
+                }
+
+                if (!ischanged)
+                {
+                    ButonMap[i].color =  ColoUnlock;
+                    mapProgressionSlider[i].value = 1f;
+                }
+            }
+        }
+        yield return new WaitForSeconds(0.2f);
+        for (int i = 0; i < changed.Count; i++)
+        {
+            
+                if (changed[i] == 0) MapSlider.value = 0;
+                else
+                {
+                    float timer = 0f;
+                    float basePosition = scrollViewToUp.anchoredPosition.y;
+                    while (timer < 0.2f)
+                    {
+                        timer += Time.deltaTime;
+                        
+                        float t = timer / 0.2f;
+                        t = Mathf.SmoothStep(0f, 1f, t);
+                        float LerpPositionY=Mathf.Lerp(basePosition, 1800 - (((changed[i] / 3)) * 900), t);
+                        scrollViewToUp.anchoredPosition = new Vector2(0, LerpPositionY);
+                        yield return null;
+                        //new Vector3(0, 1800 - (((changed[i] / 3)) * 900), 0);
+                    }
+                }
+                materialsToApply[changed[i]].SetFloat(IsComplete,1f);
+                ButonMap[changed[i]].color =  ColoUnlock;
+                Particle[changed[i]].SetActive(true);
+                if (changed[i] % 3 == 0)
+                {
+                    float timer = 0f;
+                    while (timer < 0.2)
+                    {
+                        timer += Time.deltaTime;
+
+                        float t = timer / 0.2f;
+                        t = Mathf.SmoothStep(0f, 1f, t);
+                        mapProgressionSlider[changed[i]].value = Mathf.Lerp(0, 1, t);
+                        mapProgressionSlider[changed[i]+1].value = Mathf.Lerp(0, 1, t);
+                        t += Time.deltaTime;
+                        yield return null;
+                    }
+                }
+                else if (i % 3 == 1)
+                {
+                    float timer = 0f;
+                    while (timer < 0.2)
+                    {
+                        timer += Time.deltaTime;
+
+                        float t = timer / 0.2f;
+                        t = Mathf.SmoothStep(0f, 1f, t);
+                        mapProgressionSlider[changed[i]+1].value = Mathf.Lerp(0, 1, t);
+                        t += Time.deltaTime;
+                        yield return null;
+                    }
+                }
+                yield return new WaitForSeconds(0.5f);
+                Particle[changed[i]].SetActive(false);
+            
+        }
+        yield return new WaitForSeconds(0.5f);
         mapShow.StartWaitForAnim(false);
+        yield return null;
+    }
+
+    public void StartUpdatemap()
+    {
+        StartCoroutine(UpdateMapProgression());
+    }
+    
+    IEnumerator UpdateMapProgression()
+    {
+        mapShow.StartWaitForAnim(true);
+        for (int i = 0; i < Progression.Count; i++)
+        {
+            if (Progression[i])
+            {
+                bool ischanged = false;
+                foreach (int e in changed)
+                {
+                    
+                    if (changed[e] == i) ischanged=true;
+                    
+                }
+
+                if (!ischanged)
+                {
+                    ButonMap[i].color =  ColoUnlock;
+                    mapProgressionSlider[i].value = 1f;
+                }
+            }
+        }
+
         yield return null;
     }
 
