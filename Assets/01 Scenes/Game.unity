@@ -403,6 +403,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bfcda01289ea7b545b195e5e1e62dae3, type: 3}
+--- !u!114 &1510570611 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2787269125640058726, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+  m_PrefabInstance: {fileID: 2529757443027705894}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b3debaa5301f44b9aaeb41a5f2e257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1514644664
 GameObject:
   m_ObjectHideFlags: 0
@@ -548,6 +559,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 790233265763424152, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+      propertyPath: m_Name
+      value: Mask
+      objectReference: {fileID: 0}
+    - target: {fileID: 1876446177508970954, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4196785610782045579, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
       propertyPath: onLowHealth.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -568,6 +587,10 @@ PrefabInstance:
       propertyPath: onLowHealthGain.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 2904951314633214301}
+    - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
+      propertyPath: phaseSeparatorUI
+      value: 
+      objectReference: {fileID: 1510570611}
     - target: {fileID: 4499415613734134416, guid: 30de841448c49ce439ac8024da789e6a, type: 3}
       propertyPath: onWin.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

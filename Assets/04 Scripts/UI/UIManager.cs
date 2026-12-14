@@ -37,6 +37,7 @@ public class UIManager : MonoBehaviour
     public SkillIconsUI skillIconsUI;
     public EnemyHealthPreviewUI enemyHealthPreviewUI;
     public FillAnimation enemyHealthFillAnimation;
+    public PhaseSeparatorUI phaseSeparatorUI;
 
     private Color _currentColor;
     private Coroutine _winCoroutine;

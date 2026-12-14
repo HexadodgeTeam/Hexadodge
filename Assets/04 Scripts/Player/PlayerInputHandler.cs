@@ -9,7 +9,6 @@ public class PlayerInputHandler : MonoBehaviour
     public static bool PlayerTookControl = false;
     public static float PlayerSensitivity = 1.5f;
     
-    [SerializeField] private float stickInputMultiplier = 2f;
     [SerializeField] private float moveBorderWidth = 40f;
     [SerializeField] private float moveBorderSpeed = 3f;
     [SerializeField] private PlayerInput playerInput;

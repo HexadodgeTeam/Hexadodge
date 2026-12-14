@@ -281,6 +281,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2537257349019579348}
+  - component: {fileID: 8368429539917769943}
   - component: {fileID: 1247249006885317461}
   - component: {fileID: 6958940151099621915}
   m_Layer: 5
@@ -309,6 +310,22 @@ RectTransform:
   m_AnchoredPosition: {x: 32.60891, y: 99.53254}
   m_SizeDelta: {x: 322.7272, y: 56.309}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8368429539917769943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5873392775174390375}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b3debaa5301f44b9aaeb41a5f2e257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  minX: -590
+  maxX: 590
+  y: 0
+  phaseSeparatorPrefab: {fileID: 3786572155875822543, guid: 40977ef647391e24dab9104cddb73abc, type: 3}
 --- !u!222 &1247249006885317461
 CanvasRenderer:
   m_ObjectHideFlags: 0

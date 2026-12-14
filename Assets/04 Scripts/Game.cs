@@ -129,6 +129,7 @@ public class Game : MonoBehaviour
         player.InitPaintAction();
         fight.SetFight(fightData);
         PlayerState.Instance.SetLevel(fightData.id);
+        UIManager.Instance.phaseSeparatorUI.SetSeparators(fightData.levels);
         
         // TP player to spawn position.
         player.Teleport(fightData.playerSpawnPoint);
