@@ -33,7 +33,10 @@ public class UIManager : MonoBehaviour
     public HealthUI healthUI;
     public SliderUI fillUI;
     public SliderUI enemyHealthUI;
+    public TMP_Text enemyHealthTextUI;
     public SkillIconsUI skillIconsUI;
+    public EnemyHealthPreviewUI enemyHealthPreviewUI;
+    public FillAnimation enemyHealthFillAnimation;
 
     private Color _currentColor;
     private Coroutine _winCoroutine;

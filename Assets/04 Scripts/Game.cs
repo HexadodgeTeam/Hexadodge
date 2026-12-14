@@ -70,6 +70,11 @@ public class Game : MonoBehaviour
         UIManager.Instance.SetColor(color);
     }
 
+    public void OnLevelReached(int skillIndex)
+    {
+        fight.RefreshAttackPreview(skillIndex);
+    }
+
     public bool TryAttack()
     {
         if (!fill.HasSkill)
@@ -109,6 +114,7 @@ public class Game : MonoBehaviour
         {
             skill.OnFightEnd();
         }
+        UIManager.Instance.enemyHealthFillAnimation.ResetFillTarget();
     }
 
     public void SetFight(FightData fightData)
