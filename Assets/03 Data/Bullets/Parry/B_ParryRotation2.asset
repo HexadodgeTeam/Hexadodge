@@ -34,7 +34,7 @@ MonoBehaviour:
         m_ConstantMax: 3
     intangibleStart: 0.1
     intangibleEnd: 0.1
-    impactType: 1
+    impactType: 2
     destroyOnImpact: 1
     impactPower:
       curve:
@@ -53,7 +53,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     maxIteration:
       curve:
         m_Mode: 0
@@ -169,12 +169,12 @@ MonoBehaviour:
       inheritMirror: 1
     emitters: []
     collider:
-      shape: 0
+      shape: 1
       rectangleSize: {x: 1, y: 1}
-      circleRadius: 0.5
+      circleRadius: 1
       isWall: 0
   animation:
-    sprite: {fileID: -1056541024, guid: 2c4877cd9e982e648b6e08e5c648c102, type: 3}
+    sprite: {fileID: 1433146135, guid: 49f906be25db25147bef34b0a0161aaa, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:
@@ -196,7 +196,7 @@ MonoBehaviour:
         m_ConstantMin: 0
         m_ConstantMax: 0
     color:
-      m_Mode: 0
+      m_Mode: 1
       m_GradientMin:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -229,8 +229,8 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_GradientMax:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
+        key0: {r: 0.86469877, g: 0.4575472, b: 1, a: 0.10980392}
+        key1: {r: 0.8627451, g: 0.45882353, b: 1, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
