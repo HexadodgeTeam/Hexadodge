@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
   m_Name: B_CircleEmitter_Preview
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 0}
+  transform: {fileID: 11400000, guid: 16afcd59af0431743ac0be1942f1958a, type: 2}
   properties:
     lifetime:
       curve:
@@ -35,7 +35,7 @@ MonoBehaviour:
     intangibleStart: 0.1
     intangibleEnd: 0.1
     impactType: 0
-    destroyOnImpact: 1
+    destroyOnImpact: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     maxIteration:
       curve:
         m_Mode: 0
@@ -170,7 +170,7 @@ MonoBehaviour:
       inheritMirror: 1
     emitters: []
     collider:
-      shape: 0
+      shape: 1
       rectangleSize: {x: 1, y: 1}
       circleRadius: 0.5
       isWall: 0
@@ -278,3 +278,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1
