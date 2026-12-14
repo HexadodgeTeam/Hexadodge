@@ -222,7 +222,8 @@ public class Bullet : MonoBehaviour
 
     private bool IsTangible()
     {
-        return _data.properties.impactType != BulletProperties.ImpactType.None &&
+        return (_data.properties.collider.isWall ||
+                _data.properties.impactType != BulletProperties.ImpactType.None) &&
                _age >= _data.properties.intangibleStart &&
                _age <= _lifetime - _data.properties.intangibleEnd;
     }
