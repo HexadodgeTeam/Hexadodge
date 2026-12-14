@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 public class SkillRewardMenu : MonoBehaviour
 {
     [SerializeField] private string conditionPrefix = "Level ";
-    
+
     [Header("UI Elements")]
     [SerializeField] private Button nextButton;
     [SerializeField] private Button equipButton;
@@ -20,8 +21,13 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private GameObject descriptionPanel;
     [SerializeField] private Animator animator;
     [SerializeField] private InventoryWheel _inventoryWheel;
+    [SerializeField] private Button skipButton;
+    [SerializeField] private float[] commonTimeSkips;
+    [SerializeField] private float[] rareTimeSkips;
+    [SerializeField] private float[] legendaryTimeSkips;
+
     private SkillData _data;
-    
+
     private void LoadReward(SkillData skillData)
     {
         skillIcon.sprite = skillData.Icon;
@@ -30,15 +36,34 @@ public class SkillRewardMenu : MonoBehaviour
         descriptionField.text = skillData.Description;
         _data = skillData;
         conditionIcon.sprite = _inventoryWheel.conditionSprite[(int)skillData.conditionOnlyVisual];
-        rarityIcon.sprite = _inventoryWheel.rarityForDescription[(int)skillData.rarity] ;
+        rarityIcon.sprite = _inventoryWheel.rarityForDescription[(int)skillData.rarity];
     }
-    
+
+    public void Skip()
+    {
+        float[] timeSkips = GetRarityTimeSkips(_data.rarity);
+
+        foreach (float skip in timeSkips)
+        {
+            if (GetAnimatorTime() < skip)
+            {
+                SetAnimatorTime(skip);
+                break;
+            }
+        }
+    }
+
+    public void HideSkip()
+    {
+        skipButton.gameObject.SetActive(false);
+    }
+
     public void Open()
     {
         gameObject.SetActive(true);
         equipButton.gameObject.SetActive(false);
         closeButton.gameObject.SetActive(false);
-        
+
         NextReward();
     }
 
@@ -55,6 +80,7 @@ public class SkillRewardMenu : MonoBehaviour
         PlayerState.Instance.ObtainedSkills.Add(PlayerState.Instance.UpcomingSkills[0]);
         PlayerState.Instance.UpcomingSkills.RemoveAt(0);
         PlayerState.Instance.SaveData();
+        skipButton.gameObject.SetActive(true);
 
         if (PlayerState.Instance.UpcomingSkills.Count > 0)
         {
@@ -72,7 +98,7 @@ public class SkillRewardMenu : MonoBehaviour
         SetSkillVisibility(false);
         LoadReward(PlayerState.Instance.UpcomingSkills[0]);
         revealButton.SetActive(true);
-        
+
         nextButton.gameObject.SetActive(false);
     }
 
@@ -85,5 +111,44 @@ public class SkillRewardMenu : MonoBehaviour
     public void Close()
     {
         gameObject.SetActive(false);
+    }
+
+    private float[] GetRarityTimeSkips(Rarity rarity)
+    {
+        return rarity switch
+        {
+            Rarity.Neutre => commonTimeSkips,
+            Rarity.Commun => commonTimeSkips,
+            Rarity.Rare => rareTimeSkips,
+            Rarity.Légendaire => legendaryTimeSkips,
+            _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, null)
+        };
+    }
+
+    private float GetAnimatorNormalizedTime()
+    {
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        return state.loop
+            ? Mathf.Repeat(state.normalizedTime, 1f)
+            : Mathf.Clamp01(state.normalizedTime);
+    }
+
+    private float GetAnimatorTime()
+    {
+        return GetAnimatorNormalizedTime() * animator.GetCurrentAnimatorStateInfo(0).length;
+    }
+
+    private void SetAnimatorNormalizedTime(float normalizedTime)
+    {
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        animator.Play(state.fullPathHash, 0, normalizedTime);
+        animator.Update(0f);
+    }
+
+    private void SetAnimatorTime(float seconds)
+    {
+        float length = animator.GetCurrentAnimatorStateInfo(0).length;
+        if (length > 0f)
+            SetAnimatorNormalizedTime(seconds / length);
     }
 }
