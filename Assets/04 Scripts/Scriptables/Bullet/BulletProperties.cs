@@ -8,7 +8,8 @@ public class BulletProperties
     {
         None,
         Damage,
-        Heal
+        Heal,
+        Passive
     }
 
     public enum ExplosionDirection
