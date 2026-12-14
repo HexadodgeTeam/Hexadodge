@@ -53,7 +53,7 @@ MonoBehaviour:
     x:
       curve:
         m_Mode: 1
-        m_CurveMultiplier: 1
+        m_CurveMultiplier: 3
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -63,24 +63,6 @@ MonoBehaviour:
         m_CurveMax:
           serializedVersion: 2
           m_Curve:
-          - serializedVersion: 3
-            time: 0.00416667
-            value: 0.5094341
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 0.20416668
-            value: 0.5094341
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
           - serializedVersion: 3
             time: 0.25
             value: 2
@@ -234,8 +216,8 @@ MonoBehaviour:
         m_ConstantMax: 1
   scaleMultiplier:
     curve:
-      m_Mode: 0
-      m_CurveMultiplier: 1
+      m_Mode: 1
+      m_CurveMultiplier: 2
       m_CurveMin:
         serializedVersion: 2
         m_Curve: []
@@ -244,7 +226,34 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_CurveMax:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 2
+          inSlope: -22.965944
+          outSlope: -22.965944
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.10000001
+        - serializedVersion: 3
+          time: 0.05002779
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4

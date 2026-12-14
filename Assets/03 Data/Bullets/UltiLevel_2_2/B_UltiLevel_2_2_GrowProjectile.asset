@@ -168,7 +168,8 @@ MonoBehaviour:
           m_ConstantMax: 0
       direction: 0
       inheritMirror: 1
-    emitters: []
+    emitters:
+    - {fileID: 11400000, guid: e0e597ed1053bb5449558e902be90491, type: 2}
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
@@ -230,7 +231,7 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_GradientMax:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
+        key0: {r: 0.99333334, g: 0.9943112, b: 1, a: 1}
         key1: {r: 0, g: 0.14668608, b: 1, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
@@ -238,8 +239,8 @@ MonoBehaviour:
         key5: {r: 0, g: 0, b: 0, a: 0}
         key6: {r: 0, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
-        ctime0: 0
-        ctime1: 65535
+        ctime0: 32243
+        ctime1: 32811
         ctime2: 0
         ctime3: 0
         ctime4: 0
