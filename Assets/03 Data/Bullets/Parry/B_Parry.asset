@@ -90,8 +90,9 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 0
-      bullets: []
+          m_ConstantMax: 1
+      bullets:
+      - {fileID: 11400000, guid: fbf2c0dfa4c1b58499d9560b780ec2f4, type: 2}
       arc:
         curve:
           m_Mode: 0
@@ -168,7 +169,8 @@ MonoBehaviour:
       direction: 0
       inheritMirror: 1
     emitters:
-    - {fileID: 11400000, guid: 6933c0e01bc5da0478222f30e55a888c, type: 2}
+    - {fileID: 11400000, guid: 6a0e42ff753d345499a0754cfa378118, type: 2}
+    - {fileID: 11400000, guid: c5875ddedbd046c44b99df772d3f6d8f, type: 2}
     collider:
       shape: 1
       rectangleSize: {x: 1, y: 1}
