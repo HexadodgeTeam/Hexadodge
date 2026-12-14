@@ -31,7 +31,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 3
+        m_ConstantMax: 4
     intangibleStart: 0.1
     intangibleEnd: 0.1
     impactType: 1
@@ -169,13 +169,15 @@ MonoBehaviour:
       inheritMirror: 1
     emitters:
     - {fileID: 11400000, guid: c27008c0d609cbc4db6ce6e16f04ec06, type: 2}
+    - {fileID: 11400000, guid: 763188b1f07c287468d0aa4c83f99b28, type: 2}
+    - {fileID: 11400000, guid: 5a52a26d5b0cb1e47b34741f204673b6, type: 2}
     collider:
-      shape: 1
-      rectangleSize: {x: 1, y: 1}
+      shape: 0
+      rectangleSize: {x: 1, y: 0.3}
       circleRadius: 0.2
       isWall: 0
   animation:
-    sprite: {fileID: 1107802783, guid: 2c4877cd9e982e648b6e08e5c648c102, type: 3}
+    sprite: {fileID: 467594448470497486, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:
@@ -278,3 +280,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1
