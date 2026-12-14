@@ -71,6 +71,20 @@ public abstract class AbstractFight : MonoBehaviour
             main.startColor = color;
         }
     }
+
+    public void RefreshAttackPreview(int skillIndex)
+    {
+        if (skillIndex == -1)
+        {
+            UIManager.Instance.enemyHealthPreviewUI.RefreshPreview(enemy.HealthRatio);
+            return;
+        }
+        
+        int attackPower = _parameters.attackPowers[skillIndex] + _attackBonus;
+        float healthRatioAfterAttack = enemy.PreviewHealthRatio(attackPower);
+        
+        UIManager.Instance.enemyHealthPreviewUI.RefreshPreview(enemy.HealthRatio, healthRatioAfterAttack);
+    }
     
     public bool TryAttack(int skillIndex)
     {
@@ -91,6 +105,9 @@ public abstract class AbstractFight : MonoBehaviour
         yield return new WaitForSeconds(attackDelay);
         
         enemy.TakeDamage(damage);
+        RefreshAttackPreview(-1);
+        UIManager.Instance.enemyHealthFillAnimation.ToFillTarget();
+        
         yield return null;
         if (Game.Instance.IsInFight) FillGrid.Instance.Active = true;
     }

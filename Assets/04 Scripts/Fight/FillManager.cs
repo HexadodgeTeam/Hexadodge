@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -44,6 +43,7 @@ public class FillManager : MonoBehaviour
         foreach (SkillDataInstance skill in _skills)
         {
             skill.OnLevelReached(CurrentSkillIndex);
+            Game.Instance.OnLevelReached(CurrentSkillIndex);
         }
         UIManager.Instance.skillIconsUI.Init(_skills);
     }
@@ -63,6 +63,7 @@ public class FillManager : MonoBehaviour
             foreach (SkillDataInstance skill in _skills)
             {
                 skill.OnLevelReached(CurrentSkillIndex);
+                Game.Instance.OnLevelReached(CurrentSkillIndex);
             }
 
             if (CurrentSkillIndex + 1 == skillFractions.Length)

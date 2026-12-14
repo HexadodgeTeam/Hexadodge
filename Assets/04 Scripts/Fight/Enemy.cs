@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
         {
             _health = Mathf.Clamp(value, 0, _data.maxHealth);
             HealthRatio = _health / (float)_data.maxHealth;
+            UIManager.Instance.enemyHealthTextUI.text = $"{_health} / {_data.maxHealth}";
 
             if (_health <= 0)
             {
@@ -61,5 +62,10 @@ public class Enemy : MonoBehaviour
     public void MatPaint(int colorIndex)
     {
         matManager.Paint(colorIndex);
+    }
+
+    public float PreviewHealthRatio(int attackPower)
+    {
+        return Mathf.Clamp(_health - attackPower, 0, _data.maxHealth) / (float)_data.maxHealth;
     }
 }
