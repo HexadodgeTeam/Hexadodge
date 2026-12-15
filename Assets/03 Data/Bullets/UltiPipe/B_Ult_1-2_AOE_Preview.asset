@@ -36,6 +36,8 @@ MonoBehaviour:
     intangibleEnd: 0.1
     impactType: 0
     destroyOnImpact: 0
+    paintExplosion: 0
+    paintExplosionRadius: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -72,6 +74,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: -1
+    explosionCondition: -1
     explosion:
       bulletCount:
         curve:
@@ -277,3 +280,4 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
+    inheritMirrorSprite: 1

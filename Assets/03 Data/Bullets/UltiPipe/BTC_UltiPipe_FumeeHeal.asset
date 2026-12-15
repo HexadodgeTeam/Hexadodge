@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BTCartesian
   period:
     curve:
-      m_Mode: 3
+      m_Mode: 0
       m_CurveMultiplier: 0
       m_CurveMin:
         serializedVersion: 2
@@ -29,7 +29,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 2
-      m_ConstantMax: 4
+      m_ConstantMax: 0
   subTransform: {fileID: 11400000, guid: 894b158da0579344799c65b879fb9c00, type: 2}
   subPeriodOverride:
     curve:
@@ -97,7 +97,7 @@ MonoBehaviour:
         m_ConstantMax: 0
     y:
       curve:
-        m_Mode: 1
+        m_Mode: 0
         m_CurveMultiplier: 1
         m_CurveMin:
           serializedVersion: 2
@@ -152,8 +152,8 @@ MonoBehaviour:
   worldSpeed:
     x:
       curve:
-        m_Mode: 0
-        m_CurveMultiplier: 0
+        m_Mode: 1
+        m_CurveMultiplier: 1
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -162,7 +162,34 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_CurveMax:
           serializedVersion: 2
-          m_Curve: []
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0.5
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.5636896
+            value: 0
+            inSlope: -0.015201112
+            outSlope: -0.015201112
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.41286686
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
