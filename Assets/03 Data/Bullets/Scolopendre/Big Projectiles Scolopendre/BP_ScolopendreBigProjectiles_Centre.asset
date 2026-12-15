@@ -9,12 +9,32 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 882d592421ce413bae0f5b9db6036b91, type: 3}
-  m_Name: BSC_Scolopendre_Midle
-  m_EditorClassIdentifier: Assembly-CSharp::BSCartesian
-  subSpawning: {fileID: 0}
-  positions:
-  - x:
+  m_Script: {fileID: 11500000, guid: fbab8d94972011544bcb0fd61bf3b71a, type: 3}
+  m_Name: BP_ScolopendreBigProjectiles_Centre
+  m_EditorClassIdentifier: Assembly-CSharp::BulletPattern
+  period:
+    curve:
+      m_Mode: 0
+      m_CurveMultiplier: 0
+      m_CurveMin:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_CurveMax:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_ConstantMin: 0
+      m_ConstantMax: 0
+  bulletThrows:
+  - bullet: {fileID: 11400000, guid: 72d166dd3d218a243b1cd3b97053b43b, type: 2}
+    throwTransform: {fileID: 0}
+    spawn: {fileID: 11400000, guid: 931d9be27f5c3c84f8822d7ec6e2a4bd, type: 2}
+    spawnCount:
       curve:
         m_Mode: 0
         m_CurveMultiplier: 0
@@ -31,8 +51,8 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: -3
-    y:
+        m_ConstantMax: 1
+    spawnPeriodOverride:
       curve:
         m_Mode: 0
         m_CurveMultiplier: 0
@@ -50,25 +70,25 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 0
-  positionsXFromCount: 0
-  positionsYFromCount: 0
-  rotations:
-  - curve:
+    mirrorX: 0
+    mirrorY: 0
+    mirrorSpawnX: 0
+    mirrorSpawnY: 0
+  throwInterval:
+    curve:
       m_Mode: 0
-      m_CurveMultiplier: 0
+      m_CurveMultiplier: 1
       m_CurveMin:
         serializedVersion: 2
         m_Curve: []
-        m_PreInfinity: 0
-        m_PostInfinity: 0
-        m_RotationOrder: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
       m_CurveMax:
         serializedVersion: 2
         m_Curve: []
-        m_PreInfinity: 0
-        m_PostInfinity: 0
-        m_RotationOrder: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0
-  rotationsFromCount: 0
-  pairPositionWithRotation: 0
+      m_ConstantMax: 10
