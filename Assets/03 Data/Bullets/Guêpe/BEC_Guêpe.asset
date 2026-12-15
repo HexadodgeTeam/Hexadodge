@@ -48,8 +48,9 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 0
-    bullets: []
+        m_ConstantMax: 1
+    bullets:
+    - {fileID: 11400000, guid: 8520ac26c5035cc48ab453d088ee989f, type: 2}
     arc:
       curve:
         m_Mode: 0
@@ -67,7 +68,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 360
+        m_ConstantMax: 0
     targetOffset:
       x:
         curve:
@@ -127,8 +128,8 @@ MonoBehaviour:
     inheritMirror: 1
   curve:
     curve:
-      m_Mode: 0
-      m_CurveMultiplier: 0
+      m_Mode: 1
+      m_CurveMultiplier: 1
       m_CurveMin:
         serializedVersion: 2
         m_Curve: []
@@ -137,7 +138,34 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_CurveMax:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0.011348724
+          value: 0.9855728
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.98
+          value: 0
+          inSlope: -1.7280326
+          outSlope: -1.7280326
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.015242007
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.98611945
+          value: 0.98707867
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
