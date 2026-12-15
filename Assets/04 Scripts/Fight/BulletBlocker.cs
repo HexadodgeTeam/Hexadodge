@@ -8,7 +8,7 @@ public class BulletBlocker : MonoBehaviour, IBulletCollidable
     
     public bool TakeDamage(int amount, Bullet bullet)
     {
-        bullet.Die();
+        bullet.Die(BulletProperties.BulletDeathType.Blocked);
         if (destroyOnHit) Destroy(gameObject);
         
         return false;

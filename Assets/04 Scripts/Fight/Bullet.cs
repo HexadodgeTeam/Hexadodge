@@ -79,13 +79,18 @@ public class Bullet : MonoBehaviour
         _lifetime = _properties.Lifetime;
         _releaseRoutine = StartCoroutine(ReleaseCoroutine());
         _dead = false;
+        
+        foreach (BulletEmitterInstance emitter in _properties.Emitters)
+        {
+            emitter.Tick(_t, _lifetime);
+        }
     }
 
     private IEnumerator ReleaseCoroutine()
     {
         yield return new WaitUntil(HasExpired);
 
-        Die();
+        Die(BulletProperties.BulletDeathType.LifetimeEnd);
     }
 
     private void Update()
@@ -135,12 +140,21 @@ public class Bullet : MonoBehaviour
         ActiveCollider.enabled = colliderShouldBeOn;
     }
 
-    public void Die()
+    public void Die(BulletProperties.BulletDeathType deathType)
     {
         if (_dead) return;
         if (_releaseRoutine != null) StopCoroutine(_releaseRoutine);
-        
-        EmitProjectiles(_properties.Explosion);
+
+        if (_data.properties.explosionCondition.HasFlag(deathType))
+        {
+            EmitProjectiles(_properties.Explosion);
+        }
+
+        if (_data.properties.paintExplosion.HasFlag(deathType))
+        {
+            GridUtils.Circle(FillGrid.Instance.Paint, transform.position, _data.properties.paintExplosionRadius);
+        }
+            
         _pool.Release(this);
         _dead = true;
     }
@@ -215,7 +229,7 @@ public class Bullet : MonoBehaviour
                 StopCoroutine(_releaseRoutine);
                 
                 if (!playerDied) // Keep bullet alive if player death (for lose animation).
-                    Die();
+                    Die(BulletProperties.BulletDeathType.Impact);
             }
         }
     }
