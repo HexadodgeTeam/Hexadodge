@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 882d592421ce413bae0f5b9db6036b91, type: 3}
-  m_Name: BSC_CouloirsLeft
+  m_Name: BSC_CouloirsDeBullets_Top
   m_EditorClassIdentifier: Assembly-CSharp::BSCartesian
   subSpawning: {fileID: 0}
   positions:
@@ -29,18 +29,18 @@ MonoBehaviour:
           m_Curve:
           - serializedVersion: 3
             time: 0
-            value: -12
-            inSlope: 10
-            outSlope: 10
+            value: -9
+            inSlope: 13
+            outSlope: 13
             tangentMode: 34
             weightedMode: 0
             inWeight: 0
             outWeight: 0.33333334
           - serializedVersion: 3
             time: 1
-            value: -2
-            inSlope: 10
-            outSlope: 10
+            value: 4
+            inSlope: 13
+            outSlope: 13
             tangentMode: 34
             weightedMode: 0
             inWeight: 0.33333334
@@ -66,8 +66,8 @@ MonoBehaviour:
           m_PreInfinity: 0
           m_PostInfinity: 0
           m_RotationOrder: 0
-        m_ConstantMin: 0
-        m_ConstantMax: 0
+        m_ConstantMin: 2
+        m_ConstantMax: 2.5
   positionsXFromCount: 1
   positionsYFromCount: 1
   rotations:

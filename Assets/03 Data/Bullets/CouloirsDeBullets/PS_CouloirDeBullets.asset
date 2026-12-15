@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbab8d94972011544bcb0fd61bf3b71a, type: 3}
-  m_Name: PatternCouloirsLeft 1
-  m_EditorClassIdentifier: Assembly-CSharp::BulletPattern
-  period:
+  m_Script: {fileID: 11500000, guid: 40683352dea3ec34589256222fefe81b, type: 3}
+  m_Name: PS_CouloirDeBullets
+  m_EditorClassIdentifier: Assembly-CSharp::PatternSequence
+  duration:
     curve:
       m_Mode: 0
       m_CurveMultiplier: 0
@@ -29,12 +29,10 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0
-  bulletThrows:
-  - bullet: {fileID: 11400000, guid: 9d8f6354ae1c6c04b98e9bdcf6e73c0f, type: 2}
-    throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: 203982957b6487a47945d0ca5bd7c2fa, type: 2}
-    spawnCount:
+      m_ConstantMax: 20
+  timelines:
+  - pattern: {fileID: 11400000, guid: 8367467fc3e61cc4b8686a30fb919c75, type: 2}
+    start:
       curve:
         m_Mode: 0
         m_CurveMultiplier: 0
@@ -51,8 +49,8 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 10
-    spawnPeriodOverride:
+        m_ConstantMax: 2
+    end:
       curve:
         m_Mode: 0
         m_CurveMultiplier: 0
@@ -69,26 +67,43 @@ MonoBehaviour:
           m_PostInfinity: 0
           m_RotationOrder: 0
         m_ConstantMin: 0
-        m_ConstantMax: 0
-    mirrorX: 0
-    mirrorY: 0
-    mirrorSpawnX: 0
-    mirrorSpawnY: 0
-  throwInterval:
-    curve:
-      m_Mode: 0
-      m_CurveMultiplier: 1
-      m_CurveMin:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      m_CurveMax:
-        serializedVersion: 2
-        m_Curve: []
-        m_PreInfinity: 2
-        m_PostInfinity: 2
-        m_RotationOrder: 4
-      m_ConstantMin: 0
-      m_ConstantMax: 4
+        m_ConstantMax: 20
+  - pattern: {fileID: 11400000, guid: cf1fcea4e9a5eb444a934d68f87f3b20, type: 2}
+    start:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_ConstantMin: 0
+        m_ConstantMax: 2
+    end:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_ConstantMin: 0
+        m_ConstantMax: 20
+  animTriggers: []
+  clearBulletsOnEnd: 0
