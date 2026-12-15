@@ -105,6 +105,8 @@ public abstract class AbstractFight : MonoBehaviour
         yield return new WaitForSeconds(attackDelay);
         
         enemy.TakeDamage(damage);
+        AndroidVibration.Vibrate(100);
+        Handheld.Vibrate();
         RefreshAttackPreview(-1);
         UIManager.Instance.enemyHealthFillAnimation.ToFillTarget();
         

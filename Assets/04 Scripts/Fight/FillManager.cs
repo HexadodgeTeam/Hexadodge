@@ -43,8 +43,8 @@ public class FillManager : MonoBehaviour
         foreach (SkillDataInstance skill in _skills)
         {
             skill.OnLevelReached(CurrentSkillIndex);
-            Game.Instance.OnLevelReached(CurrentSkillIndex);
         }
+        Game.Instance.OnLevelReached(CurrentSkillIndex);
         UIManager.Instance.skillIconsUI.Init(_skills);
     }
     
@@ -63,8 +63,10 @@ public class FillManager : MonoBehaviour
             foreach (SkillDataInstance skill in _skills)
             {
                 skill.OnLevelReached(CurrentSkillIndex);
-                Game.Instance.OnLevelReached(CurrentSkillIndex);
             }
+            Game.Instance.OnLevelReached(CurrentSkillIndex);
+            AndroidVibration.Vibrate(100, 0.4f + CurrentSkillIndex / 10f);
+            Handheld.Vibrate();
 
             if (CurrentSkillIndex + 1 == skillFractions.Length)
             {
