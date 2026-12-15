@@ -24,6 +24,7 @@ public class InventoryWheel : MonoBehaviour
     [Header("Focus et description")]
     public bool IsInventory;
     public TextMeshProUGUI nameItem;
+    public TextMeshProUGUI rareteText;
     public TextMeshProUGUI descriptionItem;
     public TextMeshProUGUI condition;
     public TextMeshProUGUI lore;
@@ -592,6 +593,7 @@ public class InventoryWheel : MonoBehaviour
             if (hasSkill) rarityDesciption.sprite = rarityForDescription[(int)skill.rarity];
         }
         nameItem.text = skill != null ? skill.Name : string.Empty;
+        rareteText.text = skill != null ? skill.rarity.ToString() : string.Empty;
         descriptionItem.text = skill != null ? skill.Description : string.Empty;
         if (skill != null) condition.text = skill.conditionOnlyVisual.ToString();
         lore.text = skill != null ? skill.lore : string.Empty;
