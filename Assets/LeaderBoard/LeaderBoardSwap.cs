@@ -10,7 +10,7 @@ public class LeaderBoardSwap : MonoBehaviour
 
     public List<TextMeshProUGUI> pb=new();
 
-    public Slider timer;
+    public List<Slider> timer = new();
 
     public float loopDuration;
 
@@ -27,7 +27,10 @@ public class LeaderBoardSwap : MonoBehaviour
         while (true)
         {
             i+=Time.deltaTime;
-            timer.value = i;
+            foreach (Slider e in timer)
+            {
+                e.value = i;
+            }
             if (i > loopDuration)
             {
                 swap = !swap;
