@@ -4,7 +4,7 @@ public class FightDataTransfer : MonoBehaviour
 {
     public static FightDataTransfer Instance;
     
-    public FightData fightData;
+    [field:SerializeField] public FightData fightData { get; private set; }
 
     public void Awake()
     {

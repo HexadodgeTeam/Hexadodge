@@ -38,6 +38,8 @@ public abstract class AbstractFight : MonoBehaviour
     
     public abstract void SetFight(FightData fightData);
 
+    public abstract FightData GetFight();
+
     public abstract void WinFight();
 
     public void SetAttackColor(Color color)

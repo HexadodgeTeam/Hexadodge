@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
         {
             _healthRatio = value;
             UIManager.Instance.enemyHealthUI.SetFraction(_healthRatio);
+            UIManager.Instance.defeatScreenEnemyHealthUI.SetFraction(_healthRatio);
         }
     }
 

@@ -150,6 +150,11 @@ public class FightTest : AbstractFight
         testData = fightData;
     }
 
+    public override FightData GetFight()
+    {
+        return testData as FightData;
+    }
+
     public override void WinFight()
     {
         UIManager.Instance.WinSeries();

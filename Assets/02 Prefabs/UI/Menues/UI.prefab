@@ -67,9 +67,12 @@ MonoBehaviour:
   chronoGroupUI: {fileID: 1921665773148997782}
   rewardsContainer: {fileID: 4508907049398900739}
   skillRewards: {fileID: 7803999800434141131}
+  defeatScreenLevelTitle: {fileID: 8005938190456698325}
+  restartButtons: {fileID: 2654203737712271849}
   healthUI: {fileID: 4196785610782045579}
   fillUI: {fileID: 6600298856401742356}
   enemyHealthUI: {fileID: 1156508947069689211}
+  defeatScreenEnemyHealthUI: {fileID: 8742000880639970215}
   enemyHealthTextUI: {fileID: 1849700184232601260}
   skillIconsUI: {fileID: 5749920260229880970}
   enemyHealthPreviewUI: {fileID: 6140720175622278322}
@@ -1082,6 +1085,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 4704816631373626639, guid: f7175472cf2782745a32862958a17728, type: 3}
   m_PrefabInstance: {fileID: 6787074320902098680}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2654203737712271849 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8855528351781170961, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2787269125640058726 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8691620322794535326, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -1157,6 +1165,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f1235701fecda47a4984714d4164d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillIconsUI
+--- !u!114 &8005938190456698325 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3542721569336605485, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &8140354407606559171 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3371174217308909371, guid: f7175472cf2782745a32862958a17728, type: 3}
@@ -1184,3 +1203,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &8742000880639970215 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2837649679997011295, guid: f7175472cf2782745a32862958a17728, type: 3}
+  m_PrefabInstance: {fileID: 6787074320902098680}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4866a9e44a9743508e2c997229d068c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SliderUI

@@ -49,6 +49,11 @@ public class Fight : AbstractFight
         Init();
     }
 
+    public override FightData GetFight()
+    {
+        return data;
+    }
+
     private IEnumerator SetFightCoroutine()
     {
         yield return new WaitForSeconds(data.enemy.transitionDuration);

@@ -130,11 +130,17 @@ public class Game : MonoBehaviour
         PlayerState.Instance.SetLevel(fightData.id);
         UIManager.Instance.phaseSeparatorUI.SetSeparators(fightData.levels);
         UIManager.Instance.enemyHealthFillAnimation.ResetFillTarget();
+        UIManager.Instance.SetDefeatScreenRewardButtons(PlayerState.Instance.UpcomingSkills.Count == 0);
         
         // TP player to spawn position.
         player.Teleport(fightData.playerSpawnPoint);
         
         StartFight();
+    }
+
+    public FightData GetFight()
+    {
+        return fight.GetFight();
     }
 
     public void SetPopUpActive(int value) => SetPopUp(value, true);

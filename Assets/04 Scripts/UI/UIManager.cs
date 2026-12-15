@@ -29,10 +29,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] private ChronoGroupUI chronoGroupUI;
     [SerializeField] private GameObject rewardsContainer;
     [SerializeField] private SkillIconsUI skillRewards;
+    [SerializeField] private TMP_Text defeatScreenLevelTitle;
+    [SerializeField] private GameObject restartButtons;
 
     public HealthUI healthUI;
     public SliderUI fillUI;
     public SliderUI enemyHealthUI;
+    public SliderUI defeatScreenEnemyHealthUI;
     public TMP_Text enemyHealthTextUI;
     public SkillIconsUI skillIconsUI;
     public EnemyHealthPreviewUI enemyHealthPreviewUI;
@@ -159,6 +162,7 @@ public class UIManager : MonoBehaviour
     public void SetLevelTitle(string title)
     {
         levelTitle.text = title;
+        defeatScreenLevelTitle.text = title;
     }
 
     public void OnMaxLevelReached()
@@ -189,5 +193,28 @@ public class UIManager : MonoBehaviour
     {
         _currentColor = color;
         fillUI.SetColor(color);
+    }
+
+    public void RestartFight()
+    {
+        FightDataTransfer.Instance.SetData(Game.Instance.GetFight());
+        RestartScene();
+    }
+
+    public void RestartSeries()
+    {
+        RestartScene();
+    }
+
+    public void SetDefeatScreenRewardButtons(bool value)
+    {
+        restartButtons.gameObject.SetActive(value);
+    }
+
+    private void RestartScene()
+    {
+        Time.timeScale = 1f;
+        Game.TimeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
