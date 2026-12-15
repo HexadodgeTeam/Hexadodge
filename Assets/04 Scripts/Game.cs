@@ -114,7 +114,6 @@ public class Game : MonoBehaviour
         {
             skill.OnFightEnd();
         }
-        UIManager.Instance.enemyHealthFillAnimation.ResetFillTarget();
     }
 
     public void SetFight(FightData fightData)
@@ -130,6 +129,7 @@ public class Game : MonoBehaviour
         fight.SetFight(fightData);
         PlayerState.Instance.SetLevel(fightData.id);
         UIManager.Instance.phaseSeparatorUI.SetSeparators(fightData.levels);
+        UIManager.Instance.enemyHealthFillAnimation.ResetFillTarget();
         
         // TP player to spawn position.
         player.Teleport(fightData.playerSpawnPoint);

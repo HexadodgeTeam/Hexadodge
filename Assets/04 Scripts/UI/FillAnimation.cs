@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,7 +13,7 @@ public class FillAnimation : MonoBehaviour
 
     public void ResetFillTarget()
     {
-        fillTarget.fillAmount = 1f;
+        fillAnimation.fillAmount = 1f;
     }
     
     public void ToFillTarget()

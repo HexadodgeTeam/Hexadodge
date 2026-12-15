@@ -14,7 +14,8 @@ public class PhaseSeparatorUI : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
-            Destroy(child.gameObject);
+            if (child.name != "Mask")
+                Destroy(child.gameObject);
         }
         _phaseSeparators.Clear();
         

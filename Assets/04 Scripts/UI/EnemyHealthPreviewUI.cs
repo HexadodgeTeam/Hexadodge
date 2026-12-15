@@ -16,8 +16,10 @@ public class EnemyHealthPreviewUI : MonoBehaviour
         if (_coroutine != null) StopCoroutine(_coroutine);
         
         float left = Value01ToLeft(attackHealthFraction);
+        float right = Value01ToRight(currentHealthFraction);
 
         _coroutine = StartCoroutine(ToFillTargetCoroutine(left));
+        preview.offsetMax = new Vector2(-right, preview.offsetMax.y);
     }
 
     public void RefreshPreview(float currentHealthFraction)
