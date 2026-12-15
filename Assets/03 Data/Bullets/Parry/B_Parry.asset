@@ -36,6 +36,8 @@ MonoBehaviour:
     intangibleEnd: 0.1
     impactType: 2
     destroyOnImpact: 1
+    paintExplosion: 0
+    paintExplosionRadius: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -72,6 +74,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: -1
+    explosionCondition: 5
     explosion:
       bulletCount:
         curve:
@@ -171,6 +174,7 @@ MonoBehaviour:
     emitters:
     - {fileID: 11400000, guid: 6a0e42ff753d345499a0754cfa378118, type: 2}
     - {fileID: 11400000, guid: c5875ddedbd046c44b99df772d3f6d8f, type: 2}
+    - {fileID: 11400000, guid: b399aecdf747d5445b4702408709b806, type: 2}
     collider:
       shape: 1
       rectangleSize: {x: 1, y: 1}

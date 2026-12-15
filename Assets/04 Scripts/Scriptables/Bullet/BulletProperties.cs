@@ -20,6 +20,14 @@ public class BulletProperties
         World
     }
 
+    [Flags] public enum BulletDeathType
+    {
+        None = 0,
+        Impact = 1 << 0,
+        LifetimeEnd = 1 << 1,
+        Blocked = 1 << 2,
+    }
+
     [Tooltip("Durée de vie du bullet. Il est toujours détruit après ce laps de temps.\n" +
              "Utiliser une curve ici n'a aucun effet.")]
     [SerializeField]
@@ -43,6 +51,12 @@ public class BulletProperties
     [SerializeField]
     internal bool destroyOnImpact = true;
 
+    [Tooltip("Explosion de peinture")]
+    public BulletDeathType paintExplosion;
+
+    [Tooltip("Rayon de l'explosion de peinture.")]
+    public float paintExplosionRadius;
+    
     [Tooltip("La puissance de l'impact au contact (dégâts, soin, etc. selon le type d'impact).\n" +
              "Quel que soit le type d'impact, doit être positif pour fonctionner correctement.")]
     [SerializeField]
@@ -51,6 +65,10 @@ public class BulletProperties
     [Tooltip("Nombre d'itérations max d'explosion. -1 : Pas de limite.")]
     public IntCurve maxIteration = -1;
 
+    [Tooltip("Condition de l'explosion.")]
+    public BulletDeathType explosionCondition =
+        BulletDeathType.Impact | BulletDeathType.Blocked | BulletDeathType.LifetimeEnd;
+    
     [Tooltip("Émission de bullet à la mort du projectile.")]
     public Explosion explosion;
 
