@@ -113,6 +113,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4702682523360817760, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
   m_PrefabInstance: {fileID: 3090425486153668222}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7934925043181349163 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4971377856772587349, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
+  m_PrefabInstance: {fileID: 3090425486153668222}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &8347335273191767460 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6427996418005150682, guid: aefd86b91896ff649bd1d86d6353c298, type: 3}
@@ -221,7 +226,7 @@ MonoBehaviour:
       m_Action: Reset
       m_Flags: 0
     m_Flags: 0
-  enemyData: {fileID: 11400000, guid: ce2d230a7ae16b946af4f1b1d706fe84, type: 2}
+  context: {fileID: 11400000, guid: 1e1fcf67c04cf9e48b8520e3838097fd, type: 2}
   color: {r: 0.5251241, g: 0, b: 1, a: 1}
   gradient:
     serializedVersion: 2
@@ -258,3 +263,4 @@ MonoBehaviour:
   bulletRotation: 10.9
   mirrorX: 0
   mirrorY: 0
+  arena: {fileID: 7934925043181349163}

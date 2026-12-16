@@ -35,7 +35,7 @@ public class BTCartesian : BulletTransform
     [Tooltip("Multiplicateur simple appliqué à la scale totale, si besoin de contrôler juste la scale globale " +
              "au lieu des composants x et y individuels.")]
     [SerializeField] internal FloatCurve scaleMultiplier = 1f;
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTCartesianInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(IBulletTransformable bt) => new BTCartesianInstance(this, bt);
 }
 
 public class BTCartesianInstance : BulletTransformInstance
@@ -47,7 +47,7 @@ public class BTCartesianInstance : BulletTransformInstance
     private Vector2CurveInstance _scale;
     private FloatCurveInstance _scaleMultiplier;
 
-    public BTCartesianInstance(BTCartesian data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTCartesianInstance(BTCartesian data, IBulletTransformable bt) : base(data, bt)
     {
         _forwardSpeed = data.forwardSpeed.Instance();
         _worldSpeed = data.worldSpeed.Instance();
@@ -57,29 +57,28 @@ public class BTCartesianInstance : BulletTransformInstance
         _scaleMultiplier = data.scaleMultiplier.Instance();
     }
     
-    protected override (Vector2 p, float r, Vector2 s) TransformTimed((bool x, bool y) mirror, Vector2 forward,
-        float lifetime01, Vector2 pos)
+    protected override (Vector2 p, float r, Vector2 s) TransformTimed(IBulletTransformable bt, float lifetime01)
     {
         // Position
         Vector2 p = Vector2.zero;
-        float rotSign = mirror.x != mirror.y ? -1 : 1;
+        float rotSign = bt.Mirror.ToSign();
         // Rotation
         float r = _rotationSpeed.Eval(lifetime01) * Game.DeltaTime * rotSign;
         // Scale
         Vector2 s = _scale.Eval(lifetime01) * _scaleMultiplier.Eval(lifetime01);
 
-        Vector2 right = new(forward.y, forward.x);
+        Vector2 right = new(bt.Forward.y, bt.Forward.x);
         Vector2 velocity = _forwardSpeed.Eval(lifetime01);
-        p += forward * (velocity.x * Game.DeltaTime)
+        p += bt.Forward * (velocity.x * Game.DeltaTime)
              + right * (velocity.y * Game.DeltaTime); 
         Vector2 worldSpeed = _worldSpeed.Eval(lifetime01) * Game.DeltaTime;
-        p += new Vector2(worldSpeed.x * (mirror.x ? -1 : 1), worldSpeed.y * (mirror.y ? -1 : 1));
+        p += new Vector2(worldSpeed.x * (bt.Mirror.x ? -1 : 1), worldSpeed.y * (bt.Mirror.y ? -1 : 1));
         p += Player.Delta * _playerFollowMultiplier.Eval(lifetime01);
         
         return (p, r, s);
     }
 
-    public override void ReRollTransform(Vector2 bulletPos)
+    public override void ReRollTransform(IBulletTransformable bt)
     {
         base.ReRoll();
         _forwardSpeed.ReRoll();

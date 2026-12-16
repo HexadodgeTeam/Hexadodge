@@ -7,20 +7,19 @@ public class BTFollowPlayer : BulletTransform
     [Tooltip("Le bullet suit le mouvement du joueur sur l'axe X et Y par ces facteurs.")]
     [SerializeField] internal Vector2Curve playerFollowMultiplier;
 
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTFollowPlayerInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(IBulletTransformable bt) => new BTFollowPlayerInstance(this, bt);
 }
 
 public class BTFollowPlayerInstance : BulletTransformInstance
 {
     private Vector2CurveInstance _playerFollowMultiplier;
 
-    public BTFollowPlayerInstance(BTFollowPlayer data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTFollowPlayerInstance(BTFollowPlayer data, IBulletTransformable bt) : base(data, bt)
     {
         _playerFollowMultiplier = data.playerFollowMultiplier.Instance();
     }
     
-    protected override (Vector2 p, float r, Vector2 s) TransformTimed((bool x, bool y) mirror, Vector2 forward,
-        float lifetime01, Vector2 pos)
+    protected override (Vector2 p, float r, Vector2 s) TransformTimed(IBulletTransformable bt, float lifetime01)
     {
         Vector2 p = Vector2.zero;
         p += Player.Delta * _playerFollowMultiplier.Eval(lifetime01);
@@ -28,7 +27,7 @@ public class BTFollowPlayerInstance : BulletTransformInstance
         return (p, 0f, Vector2.one);
     }
 
-    public override void ReRollTransform(Vector2 bulletPos)
+    public override void ReRollTransform(IBulletTransformable bt)
     {
         base.ReRoll();
         _playerFollowMultiplier.ReRoll();

@@ -25,7 +25,7 @@ public class BTTurnToTarget : BulletTransform
     [SerializeField]
     internal FloatCurve rotationSpeed;
     
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTTurnToTargetInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(IBulletTransformable bt) => new BTTurnToTargetInstance(this, bt);
 }
 
 public class BTTurnToTargetInstance : BulletTransformInstance
@@ -34,15 +34,14 @@ public class BTTurnToTargetInstance : BulletTransformInstance
     private Vector2CurveInstance _targetOffset;
     private FloatCurveInstance _rotationSpeed;
 
-    public BTTurnToTargetInstance(BTTurnToTarget data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTTurnToTargetInstance(BTTurnToTarget data, IBulletTransformable bt) : base(data, bt)
     {
         _data = data;
         _targetOffset = data.targetOffset.Instance();
         _rotationSpeed = data.rotationSpeed.Instance();
     }
     
-    protected override (Vector2 p, float r, Vector2 s) TransformTimed((bool x, bool y) mirror, Vector2 forward,
-        float lifetime01, Vector2 pos)
+    protected override (Vector2 p, float r, Vector2 s) TransformTimed(IBulletTransformable bt, float lifetime01)
     {
         Vector2 target = _targetOffset.Eval(lifetime01) + _data.targetType switch
         {
@@ -51,16 +50,16 @@ public class BTTurnToTargetInstance : BulletTransformInstance
             _ => throw new ArgumentOutOfRangeException()
         };
 
-        Vector2 bulletToTarget = target - pos;
+        Vector2 bulletToTarget = target - bt.Pos;
         
-        float signedAngle = Vector2.SignedAngle(forward, bulletToTarget);
+        float signedAngle = Vector2.SignedAngle(bt.Forward, bulletToTarget);
         float rotation = Mathf.Min(Mathf.Abs(signedAngle), _rotationSpeed.Eval(lifetime01) * Game.DeltaTime);
         if (signedAngle < 0) rotation *= -1;
 
         return (Vector2.zero, rotation, Vector2.one);
     }
 
-    public override void ReRollTransform(Vector2 bulletPos)
+    public override void ReRollTransform(IBulletTransformable bt)
     {
         base.ReRoll();
         _targetOffset.ReRoll();

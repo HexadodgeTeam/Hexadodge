@@ -13,7 +13,7 @@ public class FightTest : AbstractFight
     [SerializeField] private InputAction reset;
     
     [Header("If not FightData")]
-    [SerializeField] private EnemyData enemyData;
+    [SerializeField] private FightData context;
 
     [Header("If not (FightData or FightPhase)")]
     [SerializeField] private Color color = Color.white;
@@ -25,6 +25,9 @@ public class FightTest : AbstractFight
     [SerializeField] private float bulletRotation;
     [SerializeField] private bool mirrorX;
     [SerializeField] private bool mirrorY;
+    
+    [Header("References")]
+    [SerializeField] private GameObject arena;
 
     private float _bulletSpawnTimer = 0f;
     private BulletPatternInstance _bulletPatternInstance;
@@ -42,10 +45,28 @@ public class FightTest : AbstractFight
         Refresh();
         reset.Enable();
         
-        if (testData is FightData fightData) enemy.Init(fightData.enemy);
-        else enemy.Init(enemyData);
+        Init();
 
         if (testData is not FightData && testData is not FightPhase) Game.Instance.SetColor(color, gradient);
+    }
+    
+    private void Init()
+    {
+        FightData data = testData as FightData ?? context;
+        
+        enemy.Init(data.enemy);
+        
+        UIManager.Instance.SetLevelTitle(data.title);
+        if (data.arenaPrefab)
+        {
+            Destroy(arena);
+            arena = Instantiate(data.arenaPrefab, transform);
+        }
+        if (data.borderPrefab) UIManager.Instance.SetArenaMask(data.borderPrefab);
+        if (data.gridPrefab) FillGrid.Instance.SetGrid(data.gridPrefab);
+        if (!Mathf.Approximately(data.healthUiY, -1)) UIManager.Instance.healthUI.SetPosY(data.healthUiY);
+    
+        UIManager.Instance.OnFightStart();
     }
     
     private void Refresh()

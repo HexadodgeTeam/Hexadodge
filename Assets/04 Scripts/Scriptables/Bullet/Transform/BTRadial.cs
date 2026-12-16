@@ -38,7 +38,7 @@ public class BTRadial : BulletTransform
     [SerializeField]
     internal FloatCurve angleSpeed;
     
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTRadialInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(IBulletTransformable bt) => new BTRadialInstance(this, bt);
 }
 
 public class BTRadialInstance : BulletTransformInstance
@@ -53,22 +53,21 @@ public class BTRadialInstance : BulletTransformInstance
     private float _distance;
     private Vector2 _lastPos;
 
-    public BTRadialInstance(BTRadial data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTRadialInstance(BTRadial data, IBulletTransformable bt) : base(data, bt)
     {
         _data = data;
         _poleSpeed = data.poleSpeed.Instance();
         _distanceSpeed = data.distanceSpeed.Instance();
         _angleSpeed = data.angleSpeed.Instance();
-        _lastPos = bulletPos;
+        _lastPos = bt.Pos;
         
-        Start(bulletPos);
+        Start(bt.Pos);
     }
     
-    protected override (Vector2 p, float r, Vector2 s) TransformTimed((bool x, bool y) mirror, Vector2 forward,
-        float lifetime01, Vector2 pos)
+    protected override (Vector2 p, float r, Vector2 s) TransformTimed(IBulletTransformable bt, float lifetime01)
     {
         _pole += _poleSpeed.Eval(lifetime01) * Game.DeltaTime;
-        _angle += _angleSpeed.Eval(lifetime01) * Game.DeltaTime * (mirror.x ? -1 : 1);
+        _angle += _angleSpeed.Eval(lifetime01) * Game.DeltaTime * bt.Mirror.ToSign();
         _distance += _distanceSpeed.Eval(lifetime01) * Game.DeltaTime;
         
         float rad = _angle * Mathf.Deg2Rad;
@@ -82,14 +81,14 @@ public class BTRadialInstance : BulletTransformInstance
         return (move, 0f, Vector2.one);
     }
 
-    public override void ReRollTransform(Vector2 bulletPos)
+    public override void ReRollTransform(IBulletTransformable bt)
     {
         base.ReRoll();
         _poleSpeed.ReRoll();
         _distanceSpeed.ReRoll();
         _angleSpeed.ReRoll();
         
-        Start(bulletPos);
+        Start(bt.Pos);
     }
 
     private void Start(Vector2 bulletPos)

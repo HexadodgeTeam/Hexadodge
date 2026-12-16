@@ -124,9 +124,8 @@ public class Game : MonoBehaviour
             background = Instantiate(fightData.backgroundPrefab, transform);
         }
         
-        if (fightData.gridPrefab) FillGrid.Instance.SetGrid(fightData.gridPrefab);
-        player.InitPaintAction();
         fight.SetFight(fightData);
+        player.InitPaintAction();
         PlayerState.Instance.SetLevel(fightData.id);
         UIManager.Instance.phaseSeparatorUI.SetSeparators(fightData.levels);
         UIManager.Instance.enemyHealthFillAnimation.ResetFillTarget();

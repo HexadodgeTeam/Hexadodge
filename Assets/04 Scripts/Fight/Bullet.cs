@@ -6,13 +6,15 @@ using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
 [SelectionBase]
-public class Bullet : MonoBehaviour
+public class Bullet : MonoBehaviour, IBulletTransformable
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private BoxCollider2D boxCollider;
     [SerializeField] private CircleCollider2D circleCollider;
     [SerializeField] private LayerMask triggerLayerMask;
     [SerializeField] private LayerMask wallLayerMask;
+    [SerializeField] private string baseSortingLayer;
+    [SerializeField] private string behindTerrainSortingLayer;
     
     private const float BaseScaleFactor = 0.25f;
     [SerializeField] private BulletData _data;
@@ -28,6 +30,7 @@ public class Bullet : MonoBehaviour
     private bool _activeRenderer = true;
     private int _iteration; // De combien d'itérations d'explosion est issue cette bullet.
     private bool _dead;
+    private bool _isBehindTerrain;
     
     // Bullet pattern variables.
     private (bool x, bool y) _mirror;
@@ -42,7 +45,7 @@ public class Bullet : MonoBehaviour
         if (!FightTest.ModifyOnPlay && _data == data)
         {
             // If same data was already present on pooled object, just re-roll random values.
-            _transform.ReRollTransform(transform.position);
+            _transform.ReRollTransform(this);
             _properties.ReRoll();
             _animation.ReRoll();
         }
@@ -51,7 +54,7 @@ public class Bullet : MonoBehaviour
             // If no data or different, init bullet.
             _data = data;
             _properties = _data.properties.Instance(EmitProjectiles);
-            _transform = _data.transform?.Instance(transform.position);
+            _transform = _data.transform?.Instance(this);
             _animation = _data.animation.Instance();
             _pool = pool;
             spriteRenderer.sprite = _data.animation.sprite;
@@ -76,6 +79,7 @@ public class Bullet : MonoBehaviour
         _age = 0f;
         UpdateTransform();
         UpdateAnimation();
+        SetLayer(false);
         _lifetime = _properties.Lifetime;
         _releaseRoutine = StartCoroutine(ReleaseCoroutine());
         _dead = false;
@@ -118,14 +122,13 @@ public class Bullet : MonoBehaviour
         
         spriteRenderer.color = _animation.GetColor(_t);
         if (_data.animation.enableSpriteOverLifetime) spriteRenderer.sprite = _animation.GetSpriteOverLifetime(_t);
-        spriteRenderer.sortingOrder = _animation.GetOrderInLayerOverLifetime(_t);
+        if (_data.animation.enableOrderInLayer) spriteRenderer.sortingOrder = _animation.GetOrderInLayerOverLifetime(_t);
     }
 
     private void UpdateTransform()
     {
-        (Vector2 position, float rotation, Vector2 scale) =
-            _transform?.Transform(_mirror, transform.right, transform.position, _t) 
-            ?? (Vector2.zero, 0f, Vector2.one);
+        (Vector2 position, float rotation, Vector2 scale) = _transform?.Transform(this, _t) 
+                                                            ?? (Vector2.zero, 0f, Vector2.one);
         
         transform.Translate(position, Space.World);
         transform.Rotate(Vector3.forward, rotation);
@@ -236,7 +239,8 @@ public class Bullet : MonoBehaviour
 
     private bool IsTangible()
     {
-        return (_data.properties.collider.isWall ||
+        return !_isBehindTerrain &&
+               (_data.properties.collider.isWall ||
                 _data.properties.impactType != BulletProperties.ImpactType.None) &&
                _age >= _data.properties.intangibleStart &&
                _age <= _lifetime - _data.properties.intangibleEnd;
@@ -257,5 +261,19 @@ public class Bullet : MonoBehaviour
         Color bulletColor = spriteRenderer.color;
         bulletColor.a = opacity;
         spriteRenderer.color = bulletColor;
+    }
+
+    public (bool x, bool y) Mirror => _mirror;
+    public Vector2 Forward => transform.right;
+    public Vector2 Pos => transform.position;
+    public void SetLayer(bool behindTerrain)
+    {
+        spriteRenderer.sortingLayerName = behindTerrain ? behindTerrainSortingLayer : baseSortingLayer;
+        _isBehindTerrain = behindTerrain;
+    }
+
+    public void SetOrderInLayer(int orderInLayer)
+    {
+        spriteRenderer.sortingOrder = orderInLayer;
     }
 }

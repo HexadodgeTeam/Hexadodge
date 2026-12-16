@@ -25,7 +25,7 @@ public class BTAttract : BulletTransform
     [SerializeField]
     internal FloatCurve attractSpeed;
     
-    public override BulletTransformInstance Instance(Vector2 bulletPos) => new BTAttractInstance(this, bulletPos);
+    public override BulletTransformInstance Instance(IBulletTransformable bt) => new BTAttractInstance(this, bt);
 }
 
 public class BTAttractInstance : BulletTransformInstance
@@ -34,15 +34,14 @@ public class BTAttractInstance : BulletTransformInstance
     private Vector2CurveInstance _targetOffset;
     private FloatCurveInstance _attractSpeed;
 
-    public BTAttractInstance(BTAttract data, Vector2 bulletPos) : base(data, bulletPos)
+    public BTAttractInstance(BTAttract data, IBulletTransformable bt) : base(data, bt)
     {
         _data = data;
         _targetOffset = data.targetOffset.Instance();
         _attractSpeed = data.attractSpeed.Instance();
     }
     
-    protected override (Vector2 p, float r, Vector2 s) TransformTimed((bool x, bool y) mirror, Vector2 forward,
-        float lifetime01, Vector2 pos)
+    protected override (Vector2 p, float r, Vector2 s) TransformTimed(IBulletTransformable bt, float lifetime01)
     {
         Vector2 target = _targetOffset.Eval(lifetime01) + _data.targetType switch
         {
@@ -51,7 +50,7 @@ public class BTAttractInstance : BulletTransformInstance
             _ => throw new ArgumentOutOfRangeException()
         };
 
-        Vector2 bulletToTarget = target - pos;
+        Vector2 bulletToTarget = target - bt.Pos;
 
         Vector2 direction = bulletToTarget.normalized;
         float speed = _attractSpeed.Eval(lifetime01) * Game.DeltaTime;
@@ -59,7 +58,7 @@ public class BTAttractInstance : BulletTransformInstance
         return (direction * speed, 0f, Vector2.one);
     }
 
-    public override void ReRollTransform(Vector2 bulletPos)
+    public override void ReRollTransform(IBulletTransformable bt)
     {
         base.ReRoll();
         _targetOffset.ReRoll();

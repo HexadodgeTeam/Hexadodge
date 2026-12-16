@@ -8,6 +8,6 @@ public class SettAttemps : MonoBehaviour
     {
         return;
         // TODO Ca fait crash le jeu pls fix
-        LevelLeaderboard.OnLevelStart(fightData.fightData.title);
+        // LevelLeaderboard.OnLevelStart(fightData.fightData.title);
     }
 }
