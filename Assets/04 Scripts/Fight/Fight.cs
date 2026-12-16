@@ -56,7 +56,11 @@ public class Fight : AbstractFight
 
     private IEnumerator SetFightCoroutine()
     {
-        yield return new WaitForSeconds(data.enemy.transitionDuration);
+        yield return new WaitForSeconds(data.enemy.transitionDuration - 1f);
+        
+        UIManager.Instance.SetTerrainTransition();
+        
+        yield return new WaitForSeconds(1f);
 
         Game.Instance.SetFight(data.nextFight);
     }

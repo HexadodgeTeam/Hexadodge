@@ -16,7 +16,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private float noAttackHintTime = 5f;
     
     [Header("References")]
-    [SerializeField] private TMP_Dropdown controlTypeDropdown;
     [SerializeField] private Animator hitAnimator;
     [SerializeField] private BorderFill border;
     [SerializeField] private GameObject[] fillPopUps;
@@ -31,6 +30,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private SkillIconsUI skillRewards;
     [SerializeField] private TMP_Text defeatScreenLevelTitle;
     [SerializeField] private GameObject restartButtons;
+    [SerializeField] private GameObject terrainTransitionPrefab;
+    [SerializeField] private float terrainTransitionLifetime = 2f;
 
     public HealthUI healthUI;
     public SliderUI fillUI;
@@ -53,6 +54,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private UnityEvent attackEvent;
     [SerializeField] private UnityEvent onNoAttackHint;
     [SerializeField] private UnityEvent noAttackStupid;
+    [SerializeField] private UnityEvent terrainTransition;
 
     private void Awake()
     {
@@ -209,6 +211,17 @@ public class UIManager : MonoBehaviour
     public void SetDefeatScreenRewardButtons(bool value)
     {
         restartButtons.gameObject.SetActive(value);
+    }
+
+    public void SetTerrainTransition()
+    {
+        if (terrainTransitionPrefab)
+        {
+            GameObject terrainTransitionObj = Instantiate(terrainTransitionPrefab);
+            Destroy(terrainTransitionObj, terrainTransitionLifetime);
+        }
+        
+        terrainTransition.Invoke();
     }
 
     private void RestartScene()
