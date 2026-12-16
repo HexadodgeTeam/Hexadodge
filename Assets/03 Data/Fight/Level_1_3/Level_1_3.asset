@@ -31,7 +31,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0
+      m_ConstantMax: 1
   levels:
   - phase: {fileID: 11400000, guid: dc6743eac0054ba46988dc1ca20da6ec, type: 2}
     enemyHealthFraction: 1
@@ -46,6 +46,7 @@ MonoBehaviour:
   playerSpawnPoint: {x: 0, y: 0}
   backgroundPrefab: {fileID: 453420770198184038, guid: 9535b581ffd2eb64aada85ea21e2afe3, type: 3}
   borderPrefab: {fileID: 0}
+  healthUiY: -1
   clearBulletsOnEnd: 1
   skillRewards: []
   fightUnlocks: []
