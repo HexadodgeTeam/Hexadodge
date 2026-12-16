@@ -20,7 +20,7 @@ public class SEFillRangeInstance : SkillEffectInstance<SEFillRange>
 
     public override void OnAttack()
     {
-        SkillManager.Instance.MultiplyFillRange(1f / _data.fillRangeMultiplier);
+        SkillManager.Instance.ResetFillRangeMultiplier();
     }
 
     public override void Clear()

@@ -24,7 +24,7 @@ public class SkillManager : MonoBehaviour
     
     public void MultiplyFillRange(float multiplier)
     {
-        player.FillRangeMultiplier *= multiplier;
+        player.SmoothRangeMultiplier(player.FillRangeMultiplier * multiplier, 0.5f, true);
     }
     
     public void AddAttackBonus(int value)

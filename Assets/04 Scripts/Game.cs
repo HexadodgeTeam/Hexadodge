@@ -154,6 +154,8 @@ public class Game : MonoBehaviour
     {
         IsInFight = true;
         FillGrid.Instance.Active = true;
+        player.FillRangeAnimation = 0f;
+        player.SmoothRangeMultiplier(1f, 0.8f, false);
     }
     
     public void WinFight()

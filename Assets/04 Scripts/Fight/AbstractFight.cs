@@ -111,7 +111,12 @@ public abstract class AbstractFight : MonoBehaviour
         UIManager.Instance.enemyHealthFillAnimation.ToFillTarget();
         
         yield return null;
-        if (Game.Instance.IsInFight) FillGrid.Instance.Active = true;
+        if (Game.Instance.IsInFight)
+        {
+            FillGrid.Instance.Active = true;
+            player.FillRangeAnimation = 0f;
+            player.SmoothRangeMultiplier(1f, 0.8f, false);
+        }
     }
 
     private IEnumerator AttackSlowdownCoroutine()

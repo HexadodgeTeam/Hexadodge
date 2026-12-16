@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 [SelectionBase]
@@ -15,10 +16,13 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerInputHandler inputHandler;
     [SerializeField] private PlayerHealth health;
     [SerializeField] private Animator animator;
+    [SerializeField] private AnimationCurve fillExpandCurve;
 
     private Action<Vector3Int> _paint;
+    private Coroutine _smoothRangeCoroutine;
 
     public float FillRangeMultiplier { get; set; } = 1f;
+    public float FillRangeAnimation { get; set; } = 1f;
 
     private void Start()
     {
@@ -37,7 +41,7 @@ public class Player : MonoBehaviour
     {
         Delta = (Vector2)transform.position - Pos;
         Pos = transform.position;
-        PaintCircle(data.fillRange * FillRangeMultiplier);
+        PaintCircle(data.fillRange * FillRangeMultiplier * FillRangeAnimation);
     }
 
     public void UpdateColor(Color color)
@@ -72,5 +76,35 @@ public class Player : MonoBehaviour
     public void SetDeathLayer()
     {
         renderer.sortingLayerName = "DeathPlayer";
+    }
+
+    public void SmoothRangeMultiplier(float target, float time, bool skill)
+    {
+        if (_smoothRangeCoroutine != null) StopCoroutine(_smoothRangeCoroutine);
+        
+        _smoothRangeCoroutine = StartCoroutine(SmoothRangeCoroutine(target, time, skill));
+    }
+
+    private IEnumerator SmoothRangeCoroutine(float target, float time, bool skill)
+    {
+        float t = 0f;
+        float start = skill ? FillRangeMultiplier : FillRangeAnimation;
+        
+        while (t < time)
+        {
+            t += Game.DeltaTime;
+
+            if (skill)
+                FillRangeMultiplier = Mathf.LerpUnclamped(start, target, fillExpandCurve.Evaluate(t / time));
+            else
+                FillRangeAnimation = Mathf.LerpUnclamped(start, target, fillExpandCurve.Evaluate(t / time));
+            
+            yield return null;
+        }
+        
+        if (skill)
+            FillRangeMultiplier = target;
+        else
+            FillRangeAnimation = target;
     }
 }
