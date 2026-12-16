@@ -30,7 +30,7 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 3
-  subTransform: {fileID: 11400000, guid: 7a1c3c4f87396ad4e9e856aadf372ee4, type: 2}
+  subTransform: {fileID: 11400000, guid: e3a05cbff5e583944905f2c78bfd286a, type: 2}
   subPeriodOverride:
     curve:
       m_Mode: 0
@@ -143,8 +143,8 @@ MonoBehaviour:
         m_ConstantMax: 0
     y:
       curve:
-        m_Mode: 0
-        m_CurveMultiplier: 0
+        m_Mode: 1
+        m_CurveMultiplier: 0.5
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -153,12 +153,48 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_CurveMax:
           serializedVersion: 2
-          m_Curve: []
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 2.6252413
+            outSlope: 2.6252413
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.71666664
+          - serializedVersion: 3
+            time: 0.25
+            value: 0.5
+            inSlope: -0.015987894
+            outSlope: -0.015987894
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.7416667
+          - serializedVersion: 3
+            time: 0.75
+            value: -0.5
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 2.7621486
+            outSlope: 2.7621486
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.5666666
+            outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 0
+        m_ConstantMax: -1
   playerFollowMultiplier:
     curve:
       m_Mode: 0
