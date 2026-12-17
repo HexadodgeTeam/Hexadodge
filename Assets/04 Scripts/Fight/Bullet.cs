@@ -15,6 +15,7 @@ public class Bullet : MonoBehaviour, IBulletTransformable
     [SerializeField] private LayerMask wallLayerMask;
     [SerializeField] private string baseSortingLayer;
     [SerializeField] private string behindTerrainSortingLayer;
+    [SerializeField] private float damageDisabledOpacityMultiplier = 0.25f;
     
     private const float BaseScaleFactor = 0.25f;
     [SerializeField] private BulletData _data;
@@ -31,6 +32,7 @@ public class Bullet : MonoBehaviour, IBulletTransformable
     private int _iteration; // De combien d'itérations d'explosion est issue cette bullet.
     private bool _dead;
     private bool _isBehindTerrain;
+    private bool _disableDamage;
     
     // Bullet pattern variables.
     private (bool x, bool y) _mirror;
@@ -83,6 +85,7 @@ public class Bullet : MonoBehaviour, IBulletTransformable
         _lifetime = _properties.Lifetime;
         _releaseRoutine = StartCoroutine(ReleaseCoroutine());
         _dead = false;
+        _disableDamage = false;
         
         foreach (BulletEmitterInstance emitter in _properties.Emitters)
         {
@@ -120,7 +123,9 @@ public class Bullet : MonoBehaviour, IBulletTransformable
     {
         if (!_activeRenderer) return;
         
-        spriteRenderer.color = _animation.GetColor(_t);
+        Color color = _animation.GetColor(_t);
+        if (_disableDamage) color.a *= damageDisabledOpacityMultiplier;
+        spriteRenderer.color = color;
         if (_data.animation.enableSpriteOverLifetime) spriteRenderer.sprite = _animation.GetSpriteOverLifetime(_t);
         if (_data.animation.enableOrderInLayer) spriteRenderer.sortingOrder = _animation.GetOrderInLayerOverLifetime(_t);
     }
@@ -146,6 +151,11 @@ public class Bullet : MonoBehaviour, IBulletTransformable
     public void Die(BulletProperties.BulletDeathType deathType)
     {
         if (_dead) return;
+        if (deathType == BulletProperties.BulletDeathType.Blocked && !_data.properties.destroyOnImpact)
+        {
+            _disableDamage = true;
+            return;
+        }
         if (_releaseRoutine != null) StopCoroutine(_releaseRoutine);
 
         if (_data.properties.explosionCondition.HasFlag(deathType))
@@ -220,7 +230,7 @@ public class Bullet : MonoBehaviour, IBulletTransformable
             switch (_data.properties.impactType)
             {
                 case BulletProperties.ImpactType.Damage:
-                    playerDied = col.TakeDamage(_properties.ImpactPower.Eval(_t), this);
+                    playerDied = !_disableDamage && col.TakeDamage(_properties.ImpactPower.Eval(_t), this);
                     break;
                 case BulletProperties.ImpactType.Heal:
                     destroyBullet = col.Heal(_properties.ImpactPower.Eval(_t));
