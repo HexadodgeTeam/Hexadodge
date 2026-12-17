@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &5128742 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7191716674673856883, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &165538799
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -238,6 +243,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &284691799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6084732316355531225, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &339027773 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3020037245840790820, guid: bae1875cc8b5e48479270610f7143fe7, type: 3}
@@ -282,6 +292,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec9153560eb33424b90cb08ef92d90f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+--- !u!1 &527019794 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3738183083598889045, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &665463124 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8798493968758102165, guid: ed92732b23f3b414ab183686803a9450, type: 3}
@@ -315,6 +330,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &775649622 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6706160351810436220, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &907757976
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,6 +437,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 509569022}
+    - target: {fileID: 1528451677839736262, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: m_Name
+      value: PS_Unlock_VFX
+      objectReference: {fileID: 0}
     - target: {fileID: 1704621406992611594, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -570,6 +594,42 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 907757976}
     - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: ColoUnlock.rgba
+      value: 4278228225
+      objectReference: {fileID: 0}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[1]'
+      value: 
+      objectReference: {fileID: 284691799}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2019464482}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[3]'
+      value: 
+      objectReference: {fileID: 775649622}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[4]'
+      value: 
+      objectReference: {fileID: 5128742}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[5]'
+      value: 
+      objectReference: {fileID: 527019794}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[6]'
+      value: 
+      objectReference: {fileID: 1238417067}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[7]'
+      value: 
+      objectReference: {fileID: 2038714060}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+      propertyPath: 'Particle.Array.data[8]'
+      value: 
+      objectReference: {fileID: 1400831962}
+    - target: {fileID: 3715227635401843820, guid: ed92732b23f3b414ab183686803a9450, type: 3}
       propertyPath: 'LeaderBoard.Array.data[0]'
       value: 
       objectReference: {fileID: 2125986051}
@@ -659,6 +719,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 776277394785736295, guid: 834ee47df1f113947a543476082dd78b, type: 3}
   m_PrefabInstance: {fileID: 3997665793553959591}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1238417067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7739644012539978198, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1246168448 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5162079841991699570, guid: 834ee47df1f113947a543476082dd78b, type: 3}
@@ -715,6 +780,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1400831962 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1596830757694432254, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1403892597 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6639184408292408023, guid: ed92732b23f3b414ab183686803a9450, type: 3}
@@ -1009,6 +1079,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &2019464482 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5957416656323374432, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2038714060 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2603800858166308528, guid: ed92732b23f3b414ab183686803a9450, type: 3}
+  m_PrefabInstance: {fileID: 1198907817}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2047536665 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7531793134153431706, guid: 1ea9ac2e5ba2ad547bfc12a209f0a721, type: 3}
