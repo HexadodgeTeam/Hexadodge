@@ -233,11 +233,12 @@ public class LevelSelection : MonoBehaviour
             
         }
 
+        
+        yield return new WaitForSeconds(0.5f);
         foreach (GameObject e in Particle)
         {
             e.SetActive(false);
         }
-        yield return new WaitForSeconds(0.5f);
         cantIntercact.SetActive(false);
         mapShow.StartWaitForAnim(false);
         yield return null;
