@@ -127,6 +127,7 @@ public class LevelSelection : MonoBehaviour
     public AnimBeforeActive mapShow;
     public GameObject Recompence;
     public GameObject Inventaire;
+    public GameObject TransitionGO;
     public Scrollbar MapSlider;
     public List<Image> ButonMap = new();
     public List<GameObject> Particle = new();
@@ -134,13 +135,15 @@ public class LevelSelection : MonoBehaviour
     public Color32 ColoUnlock;
     public Color32 ColoLock;
     public RectTransform scrollViewToUp;
+    public GameObject cantIntercact;
     
     IEnumerator MapShow()
     {
+        
         yield return new WaitForSeconds(1f);
-        while (Recompence.activeSelf || Inventaire.activeSelf)
+        while (Recompence.activeSelf || Inventaire.activeSelf || TransitionGO.activeSelf)
         {
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(0.2f);
         }
 
         for (int i = 0; i < changed.Count; i++)
@@ -151,6 +154,7 @@ public class LevelSelection : MonoBehaviour
 
         yield return new WaitForSeconds(0.2f);
         mapShow.StartWaitForAnim(true);
+        cantIntercact.SetActive(true);
         yield return new WaitForSeconds(1f);
         for (int i = 0; i < Progression.Count; i++)
         {
@@ -225,10 +229,16 @@ public class LevelSelection : MonoBehaviour
                     }
                 }
                 yield return new WaitForSeconds(0.5f);
-                Particle[changed[i]].SetActive(false);
+                
             
         }
+
+        foreach (GameObject e in Particle)
+        {
+            e.SetActive(false);
+        }
         yield return new WaitForSeconds(0.5f);
+        cantIntercact.SetActive(false);
         mapShow.StartWaitForAnim(false);
         yield return null;
     }
