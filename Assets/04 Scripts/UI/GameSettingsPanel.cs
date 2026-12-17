@@ -32,7 +32,7 @@ public class GameSettingsPanel : UIPanel
             {
                 u = t / 0.3f;
                 settings[i].value = Mathf.Lerp(0, 1, u);
-                t+=Time.deltaTime;
+                t+=Time.unscaledDeltaTime;
             } 
             SoundManager.Instance.Mute(false);
         }
@@ -42,7 +42,7 @@ public class GameSettingsPanel : UIPanel
             {
                 u = t / 0.3f;
                 settings[i].value = Mathf.Lerp(1, 0, u);
-                t+=Time.deltaTime;
+                t+=Time.unscaledDeltaTime;
             } 
             SoundManager.Instance.Mute(true);
         }
