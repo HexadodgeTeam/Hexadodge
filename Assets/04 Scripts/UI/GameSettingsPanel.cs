@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ public class GameSettingsPanel : UIPanel
 {
     [SerializeField] private TMP_Text sensitivityText;
     [SerializeField] private Slider sensitivitySlider;
+    [SerializeField] private List<Slider> settings = new();
 
     private void Awake()
     {
@@ -18,5 +20,32 @@ public class GameSettingsPanel : UIPanel
         PlayerPrefs.SetFloat("Sensitivity", value);
         if (sensitivityText) sensitivityText.text = "Sensitivity: " + value.ToString("0.00");
         PlayerInputHandler.PlayerSensitivity = value;
+    }
+
+    public void ChangeSettings(int i)
+    {
+        float t = 0;
+        float u = 0;
+        if (settings[i].value <= 0.5)
+        {
+            while (t < 0.3f)
+            {
+                u = t / 0.3f;
+                settings[i].value = Mathf.Lerp(0, 1, u);
+                t+=Time.deltaTime;
+            } 
+            SoundManager.Instance.Mute(false);
+        }
+        else
+        {
+            while (t < 0.3f)
+            {
+                u = t / 0.3f;
+                settings[i].value = Mathf.Lerp(1, 0, u);
+                t+=Time.deltaTime;
+            } 
+            SoundManager.Instance.Mute(true);
+        }
+        
     }
 }

@@ -69,6 +69,14 @@ public class SoundManager : MonoBehaviour
      return audioSources.Count>0?audioSources[1]:null;
   }
 
+  public void Mute(bool isMuted)
+  {
+     foreach (AudioSource source in audioSources)
+     {
+        source.mute = isMuted;
+     }
+  }
+
   public void PlaySound(string soundName)
   {
      if (!soundsDictionary.TryGetValue(soundName, out AudioClip clip))
