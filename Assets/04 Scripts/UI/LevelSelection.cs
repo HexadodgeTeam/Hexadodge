@@ -77,7 +77,7 @@ public class LevelSelection : MonoBehaviour
         canInteract = true;
     }
 
-    private List<int> changed = new();
+    public List<int> changed = new();
     private void Awake()
     {
         if (enemy.Count < SlotCount || enemyanimator.Count < SlotCount || materials.Count < SlotCount)
@@ -115,7 +115,7 @@ public class LevelSelection : MonoBehaviour
         {
             Progression.Add(IsBeaten(i)) ;
         }
-        
+        changed.Clear();
         changed = PlayerIdentity.Instance.PreNewProgression(Progression);
         
         if (changed.Count > 0)
@@ -161,11 +161,10 @@ public class LevelSelection : MonoBehaviour
             if (Progression[i])
             {
                 bool ischanged = false;
-                foreach (int e in changed)
+                print(changed.Count);
+                for (int e = 0; e < changed.Count; e++)
                 {
-                    
                     if (changed[e] == i) ischanged=true;
-                    
                 }
 
                 if (!ischanged)
