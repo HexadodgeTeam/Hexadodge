@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SkillManager : MonoBehaviour
@@ -11,6 +12,8 @@ public class SkillManager : MonoBehaviour
     [SerializeField] private AbstractFight fight;
     [SerializeField] private float paintExplosionDelay = 0.73f;
     [SerializeField] private FillManager fillManager;
+
+    private List<SEAmplifiedImpactType> _amplifiedImpactTypeSEs = new();
 
     private void Awake()
     {
@@ -92,5 +95,35 @@ public class SkillManager : MonoBehaviour
     public void ResetLevelOffsets()
     {
         fillManager.ResetOffset();
+    }
+
+    public void AddAmplifiedImpactTypeSE(SEAmplifiedImpactType se)
+    {
+        _amplifiedImpactTypeSEs.Add(se);
+    }
+
+    public void ClearAmplifiedImpactTypeSEs()
+    {
+        _amplifiedImpactTypeSEs.Clear();
+    }
+
+    public int GetAmplifiedImpact(BulletProperties.ImpactType impactType, int impactPower)
+    {
+        foreach (SEAmplifiedImpactType se in _amplifiedImpactTypeSEs)
+        {
+            if (se.impactType != impactType) continue;
+
+            switch (se.amplifyType)
+            {
+                case SEAmplifiedImpactType.AmplifyType.Add:
+                    impactPower += se.amplifyValue;
+                    break;
+                case SEAmplifiedImpactType.AmplifyType.Multiply:
+                    impactPower *= se.amplifyValue;
+                    break;
+            }
+        }
+
+        return impactPower;
     }
 }

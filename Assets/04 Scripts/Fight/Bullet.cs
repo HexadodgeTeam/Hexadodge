@@ -227,13 +227,17 @@ public class Bullet : MonoBehaviour, IBulletTransformable
             bool playerDied = false;
             bool destroyBullet = true;
             
+            int amplifiedImpactPower = SkillManager.Instance.GetAmplifiedImpact(
+                _data.properties.impactType,
+                _properties.ImpactPower.Eval(_t));
+            
             switch (_data.properties.impactType)
             {
                 case BulletProperties.ImpactType.Damage:
-                    playerDied = !_disableDamage && col.TakeDamage(_properties.ImpactPower.Eval(_t), this);
+                    playerDied = !_disableDamage && col.TakeDamage(amplifiedImpactPower, this);
                     break;
                 case BulletProperties.ImpactType.Heal:
-                    destroyBullet = col.Heal(_properties.ImpactPower.Eval(_t));
+                    destroyBullet = col.Heal(amplifiedImpactPower);
                     break;
             }
 
