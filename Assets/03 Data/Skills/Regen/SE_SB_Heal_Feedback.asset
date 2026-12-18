@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: SE_SB_Heal_Feedback
   m_EditorClassIdentifier: Assembly-CSharp::SESpawnBullet
   bulletThrows:
-  - bullet: {fileID: 11400000, guid: 017d13d5dfa1ce648ac95cd09e0b94a6, type: 2}
+  - bullet: {fileID: 11400000, guid: 2601dafde07409b448969f9243b24fdc, type: 2}
     throwTransform: {fileID: 0}
-    spawn: {fileID: 11400000, guid: ebbfddc6858fc8e41bfabdb67d8dcbd2, type: 2}
+    spawn: {fileID: 11400000, guid: 307aacb9246667b4a8d3b4547a9ad52b, type: 2}
     spawnCount:
       curve:
         m_Mode: 0
@@ -57,4 +57,4 @@ MonoBehaviour:
     mirrorSpawnX: 0
     mirrorSpawnY: 0
   spawnOnLevelReached: 0
-  spawnOnAttack: 0
+  spawnOnAttack: 1
