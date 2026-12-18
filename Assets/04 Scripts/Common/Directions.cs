@@ -19,7 +19,7 @@ public class FourDirectional<T>
     }
 }
 
-public static class DirectionUtils
+public static class DirectionExtensions
 {
     public static float ToSign(this (bool x, bool y) mirror)
     {

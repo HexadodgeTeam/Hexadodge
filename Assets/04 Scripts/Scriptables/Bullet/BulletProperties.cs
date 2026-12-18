@@ -148,7 +148,7 @@ public class BulletProperties
         }
         
         [Tooltip("Forme du collider. Rectangle ou cercle.")]
-        public Shape shape = Shape.Rectangle;
+        public Shape shape = Shape.Circle;
 
         [Tooltip("Dimensions du collider si c'est un rectangle.")]
         public Vector2 rectangleSize = new(1, 1);

@@ -46,7 +46,7 @@ public class BSRadial : BulletSpawning
     [SerializeField]
     private bool rotationOffsetFromCount = false;
     
-    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01)
+    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01, Vector2 pos)
     {
         Vector2 center = new Vector2(
             pole.x.Eval(poleXFromCount ? count01 : time01, Random.value),
@@ -64,7 +64,7 @@ public class BSRadial : BulletSpawning
         return (position, rotation);
     }
 
-    public override void OnDrawGizmos()
+    protected override void OnDrawOwnGizmos()
     {
         if (pole.x.CanGizmo && pole.y.CanGizmo && distance.CanGizmo)
         {

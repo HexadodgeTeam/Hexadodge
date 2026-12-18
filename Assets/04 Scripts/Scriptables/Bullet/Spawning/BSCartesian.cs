@@ -32,7 +32,7 @@ public class BSCartesian : BulletSpawning
     [SerializeField]
     private bool pairPositionWithRotation;
 
-    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01)
+    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01, Vector2 pos)
     {
         if (pairPositionWithRotation && positions.Length != rotations.Length)
             throw new Exception("Le nombre de positions diffère du nombre de rotations.");
@@ -53,7 +53,7 @@ public class BSCartesian : BulletSpawning
         return (position, rotation);
     }
 
-    public override void OnDrawGizmos()
+    protected override void OnDrawOwnGizmos()
     {
         for (var i = 0; i < positions.Length; i++)
         {

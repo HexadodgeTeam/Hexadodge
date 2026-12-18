@@ -17,7 +17,7 @@ public class BTTurnToTarget : BulletTransform
     [SerializeField]
     internal TargetType targetType = TargetType.Player;
 
-    [Tooltip("Offset par rapport à la au référentiel à cibler. Surtout utile pour le mode WorldPos.")]
+    [Tooltip("Offset par rapport au référentiel à cibler. Surtout utile pour le mode WorldPos.")]
     [SerializeField]
     internal Vector2Curve targetOffset;
 

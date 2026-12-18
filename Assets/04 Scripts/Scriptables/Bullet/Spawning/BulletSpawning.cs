@@ -11,12 +11,18 @@ public abstract class BulletSpawning : ScriptableObject
             ? subSpawning.GetCombinedSpawn(time01, mirror, spawnTime01)
             : (Vector2.zero, 0f);
         
-        (Vector2 p, float r) spawn = GetSpawn(time01, mirror, spawnTime01);
+        (Vector2 p, float r) spawn = GetSpawn(time01, mirror, spawnTime01, subSpawn.p);
         
         return (subSpawn.p + spawn.p, subSpawn.r + spawn.r);
     }
     
-    protected abstract (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01);
+    protected abstract (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01, Vector2 pos);
     
-    public abstract void OnDrawGizmos();
+    public void OnDrawGizmos()
+    {
+        OnDrawOwnGizmos();
+        subSpawning?.OnDrawGizmos();
+    }
+    
+    protected abstract void OnDrawOwnGizmos();
 }

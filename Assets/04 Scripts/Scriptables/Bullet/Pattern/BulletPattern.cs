@@ -143,7 +143,6 @@ public class BulletThrowInstance
             float count01 = spawnCount == 1 ? 0.5f : i / (float)(spawnCount - 1);
             (Vector2 p, float r) s = _data.spawn.GetCombinedSpawn(
                 period01,
-                
                 (_data.mirrorX, _data.mirrorY),
                 count01);
 
