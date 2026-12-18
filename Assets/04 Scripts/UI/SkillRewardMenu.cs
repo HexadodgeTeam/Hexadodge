@@ -31,7 +31,7 @@ public class SkillRewardMenu : MonoBehaviour
 
     private void LoadReward(SkillData skillData)
     {
-        nameField.text = skillData.name;
+        nameField.text = skillData.Name;
         skillIcon.sprite = skillData.Icon;
         conditionField.text = $"{conditionPrefix}{skillData.level}";
         rarityField.text = skillData.rarity.ToString();
