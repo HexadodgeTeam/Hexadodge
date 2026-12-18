@@ -6,6 +6,8 @@ public class SESpawnBullet : SkillEffect
     public BulletThrow[] bulletThrows;
     public bool spawnOnLevelReached = false;
     public bool spawnOnAttack = true;
+    public bool spawnOnPhaseEnd = false;
+    public bool spawnOnFightEnd = false;
 
     public override SkillEffectInstance Instance() => new SESpawnBulletInstance(this);
 }
@@ -32,6 +34,16 @@ public class SESpawnBulletInstance : SkillEffectInstance<SESpawnBullet>
     public override void OnAttack()
     {
         if (_data.spawnOnAttack) SpawnBullet();
+    }
+
+    public override void OnPhaseEnd()
+    {
+        if (_data.spawnOnPhaseEnd) SpawnBullet();
+    }
+
+    public override void OnFightEnd()
+    {
+        if (_data.spawnOnFightEnd) SpawnBullet();
     }
 
     private void SpawnBullet()
