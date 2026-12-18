@@ -69,6 +69,8 @@ public class LevelSelection : MonoBehaviour
 
     private static Vector3 BgPosition(int floor) => new Vector3(0f, -floor * FloorHeight, 0f);
 
+    public List<Image> Difficulty = new();
+
     public TextMeshProUGUI pb;
     public TextMeshProUGUI pbRank;
     
@@ -441,7 +443,7 @@ public class LevelSelection : MonoBehaviour
         Refresh();
         isChanging = false;
     }
-
+    public List<Sprite> difficultySprite = new List<Sprite>();
     public void Refresh()
     {
         for (int i = 0; i < SlotCount; i++)
@@ -454,7 +456,21 @@ public class LevelSelection : MonoBehaviour
             pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999  ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff") : "No PB";
             pbRank.text =  PlayerIdentity.Instance.rank[currentLevel]>0?PlayerIdentity.Instance.rank[currentLevel].ToString(): "   ";
         }
-        
+
+        int y = 0;
+        foreach (Image e in Difficulty)
+        {
+            if (y < CurrentFight.Difficulty)
+            {
+                e.sprite = difficultySprite[0];
+            } 
+            else 
+            {
+                e.sprite = difficultySprite[1];
+            }
+
+            y++;
+        }
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
         playButtonImage.color = CurrentFight.FirstColor;

@@ -11,7 +11,7 @@ public class InventoryWheel : MonoBehaviour
     private bool isReady = false;
     private const float StepAngle = 42f;
     private const float HalfStepAngle = StepAngle / 2f;
-    private const int InventoryImageOffset = 5;
+    private const int InventoryImageOffset = 3;
 
     [Header("Données")]
     public List<GameObject> outlineObject = new List<GameObject>();
@@ -620,13 +620,14 @@ public class InventoryWheel : MonoBehaviour
         SetRarity(InventoryImageOffset + slot, skill);
     }
 
+    public int itemEquipedNumb = 3;
     private void SetIcon(int imageIndex, SkillData skill)
     {
         Image image = itemEmplacement[imageIndex];
         if (image == null) return;
 
         Sprite sprite = skill != null ? skill.Icon : null;
-        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
+        if (sprite == null && imageIndex <= itemEquipedNumb-1) sprite = emptySlotSprite;
         else if (sprite == null) sprite = emptySlotSprite3;
         
         if (image.sprite != sprite) image.sprite = sprite;
@@ -638,7 +639,7 @@ public class InventoryWheel : MonoBehaviour
         Image image = ConditionEmplacement[imageIndex];
         if (image == null) return;
         Sprite sprite = skill != null ? conditionSprite[(int)skill.conditionOnlyVisual] : null;
-        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite;
+        if (sprite == null && imageIndex <= itemEquipedNumb-1) sprite = emptySlotSprite;
         else if (sprite == null) sprite = emptySlotSprite3;
 
         if (image.sprite != sprite) image.sprite = sprite;
@@ -652,7 +653,7 @@ public class InventoryWheel : MonoBehaviour
         if (image == null) return;
 
         Sprite sprite = skill != null ? rarity[(int)skill.rarity] : null;
-        if (sprite == null && imageIndex <= 4) sprite = emptySlotSprite2;
+        if (sprite == null && imageIndex <= itemEquipedNumb-1) sprite = emptySlotSprite2;
         else if (sprite == null) sprite = emptySlotSprite3;
 
         if (image.sprite != sprite) image.sprite = sprite;

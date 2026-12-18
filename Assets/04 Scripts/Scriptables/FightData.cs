@@ -11,6 +11,9 @@ public class FightData : ScriptableObject, IGizmosDrawer
     [Tooltip("Titre du combat.")]
     [SerializeField] internal string title;
     
+    [Tooltip("Difficulte du combat.")]
+    [SerializeField] internal int Difficulty;
+    
     [Tooltip("Durée d'attente entre 2 phases.\n" + "Utiliser une courbe ici n'a aucun effet.")]
     [SerializeField] internal FloatCurve waitBetweenPhases = 0.5f;
     
