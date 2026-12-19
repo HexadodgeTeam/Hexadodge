@@ -126,7 +126,9 @@ public class LevelSelection : MonoBehaviour
         }
     }
 
-    public AnimBeforeActive mapShow;
+    public GameObject CrossButton;
+    public GameObject mapShow;
+    public AnimBeforeActive mapshowA;
     public GameObject Recompence;
     public GameObject Inventaire;
     public GameObject TransitionGO;
@@ -145,7 +147,7 @@ public class LevelSelection : MonoBehaviour
         yield return new WaitForSeconds(1f);
         while (Recompence.activeSelf || Inventaire.activeSelf || TransitionGO.activeSelf)
         {
-            yield return new WaitForSeconds(0.2f);
+            yield return new WaitForSeconds(0.05f);
         }
 
         for (int i = 0; i < changed.Count; i++)
@@ -153,9 +155,8 @@ public class LevelSelection : MonoBehaviour
             materialsToApply[changed[i]].SetFloat(IsComplete,0f);
         }
         
-
-        yield return new WaitForSeconds(0.2f);
-        mapShow.StartWaitForAnim(true);
+        mapShow.SetActive(true);
+        CrossButton.SetActive(false);
         cantIntercact.SetActive(true);
         yield return new WaitForSeconds(1f);
         for (int i = 0; i < Progression.Count; i++)
@@ -241,7 +242,8 @@ public class LevelSelection : MonoBehaviour
             e.SetActive(false);
         }
         cantIntercact.SetActive(false);
-        mapShow.StartWaitForAnim(false);
+        CrossButton.SetActive(true);
+        mapshowA.StartWaitForAnim(false);
         yield return null;
     }
 
@@ -252,7 +254,7 @@ public class LevelSelection : MonoBehaviour
     
     IEnumerator UpdateMapProgression()
     {
-        mapShow.StartWaitForAnim(true);
+        mapshowA.StartWaitForAnim(true);
         for (int i = 0; i < Progression.Count; i++)
         {
             if (Progression[i])

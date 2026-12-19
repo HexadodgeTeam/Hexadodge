@@ -6589,10 +6589,6 @@ PrefabInstance:
       propertyPath: m_SortingLayer
       value: 9
       objectReference: {fileID: 0}
-    - target: {fileID: 5549173247619702774, guid: 60b2377e53b371b4fb0836e01855a68a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5603217187543518917, guid: 60b2377e53b371b4fb0836e01855a68a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -6866,6 +6862,11 @@ MonoBehaviour:
 --- !u!1 &7191716674673856883 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8894698161416741756, guid: 60b2377e53b371b4fb0836e01855a68a, type: 3}
+  m_PrefabInstance: {fileID: 1782947080334012943}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7367764961454556447 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9115782479371925264, guid: 60b2377e53b371b4fb0836e01855a68a, type: 3}
   m_PrefabInstance: {fileID: 1782947080334012943}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &7669076626619451978 stripped
@@ -8683,6 +8684,10 @@ PrefabInstance:
     - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
       propertyPath: mapShow
       value: 
+      objectReference: {fileID: 632209462449634015}
+    - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
+      propertyPath: mapshowA
+      value: 
       objectReference: {fileID: 6659108375562683455}
     - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
       propertyPath: MapSlider
@@ -8704,6 +8709,10 @@ PrefabInstance:
       propertyPath: playButton
       value: 
       objectReference: {fileID: 2328723389541428967}
+    - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
+      propertyPath: CrossButton
+      value: 
+      objectReference: {fileID: 7367764961454556447}
     - target: {fileID: 8802657376753565302, guid: 8b16c16af2edc86408f07d8bfb2997c7, type: 3}
       propertyPath: TransitionGO
       value: 

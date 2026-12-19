@@ -198,11 +198,14 @@ public class InventoryWheel : MonoBehaviour
 
             isSwapping = false;
         }
-        for (int i = 0; i < 5; i++)
+
+        bool y = false;
+        for (int i = 0; i < 3; i++)
         {
-            if (GetEquippedItem(i) == null)
+            if (GetEquippedItem(i) == null && !y)
             {
-                scrollbarEquipement.value = 0.1f+ 0.2f*(i);
+                scrollbarEquipement.value = (0.1f+ 0.2f*(i))*2;
+                y = true;
                 yield return null;
             }
         }
@@ -250,11 +253,11 @@ public class InventoryWheel : MonoBehaviour
         EquippedSkills[itemToShowEquipement] = null;
 
         OnItemsChanged();
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < 3; i++)
         {
             if (GetEquippedItem(i) != null)
             {
-                scrollbarEquipement.value = 0.1f+0.2f*i;
+                scrollbarEquipement.value = (0.1f+ 0.2f*(i))*2;
                 return;
             }
             
