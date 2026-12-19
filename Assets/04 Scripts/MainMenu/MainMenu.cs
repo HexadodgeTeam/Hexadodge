@@ -29,7 +29,7 @@ public class MainMenu : MonoBehaviour
         if (this == null) return;
 
         string playerName = PlayerIdentity.GetPseudo();
-        if (playerName == "Joueur")
+        if (playerName == "Joueur" || playerName == "")
         {
             setPseudo.SetActive(true);
             levelSelection.canInteract = false;
