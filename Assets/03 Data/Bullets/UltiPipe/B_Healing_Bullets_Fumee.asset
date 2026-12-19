@@ -179,6 +179,24 @@ MonoBehaviour:
       circleRadius: 1.5
       isWall: 0
   animation:
+    period:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0
     sprite: {fileID: 8474789408821978993, guid: 1bf1ed79a3a33a044954073e36c13982, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
@@ -234,22 +252,22 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_GradientMax:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 1, b: 1, a: 1}
-        key2: {r: 0.22508526, g: 1, b: 0, a: 0}
-        key3: {r: 0.21960783, g: 1, b: 0.49930066, a: 0}
-        key4: {r: 0.064285755, g: 1, b: 0, a: 0}
-        key5: {r: 0, g: 1, b: 0.47993517, a: 0}
-        key6: {r: 0.4528302, g: 0.4220589, b: 0, a: 0}
-        key7: {r: 0.3207547, g: 0.08568952, b: 0, a: 0}
+        key0: {r: 0.28841043, g: 1, b: 0, a: 1}
+        key1: {r: 0.22508526, g: 1, b: 0, a: 1}
+        key2: {r: 0.21960783, g: 1, b: 0.49930066, a: 0}
+        key3: {r: 0.064285755, g: 1, b: 0, a: 0}
+        key4: {r: 0, g: 1, b: 0.47993517, a: 0}
+        key5: {r: 0.4528302, g: 0.4220589, b: 0, a: 0}
+        key6: {r: 0.3207547, g: 0.08568952, b: 0, a: 0}
+        key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 7177
-        ctime2: 12607
-        ctime3: 24174
-        ctime4: 36214
-        ctime5: 47735
-        ctime6: 56753
-        ctime7: 65393
+        ctime1: 12607
+        ctime2: 24174
+        ctime3: 36214
+        ctime4: 47735
+        ctime5: 56753
+        ctime6: 65393
+        ctime7: 0
         atime0: 0
         atime1: 65535
         atime2: 0
@@ -260,10 +278,11 @@ MonoBehaviour:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: -1
-        m_NumColorKeys: 8
+        m_NumColorKeys: 7
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
+    enableOrderInLayer: 1
     orderInLayer:
       curve:
         m_Mode: 0

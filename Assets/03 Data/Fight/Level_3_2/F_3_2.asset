@@ -33,7 +33,13 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 0.5
-  levels: []
+  levels:
+  - phase: {fileID: 11400000, guid: ba285368e9ab4ac4396cbe176b947eb0, type: 2}
+    enemyHealthFraction: 1
+  - phase: {fileID: 11400000, guid: 5bb2f0952052a9c4f89d1ae0971d8260, type: 2}
+    enemyHealthFraction: 0.659
+  - phase: {fileID: 11400000, guid: fe3d16adf6ecbca4b8379ad6e7750dc1, type: 2}
+    enemyHealthFraction: 0.304
   enemy: {fileID: 11400000, guid: 1c2862343c673f94b90873a71f48fd19, type: 2}
   nextFight: {fileID: 11400000, guid: 8e9cc4ccfdec5304aa8d14c91f8f9524, type: 2}
   arenaPrefab: {fileID: 4292540586719915768, guid: 6f90c7080d811534e9dc436d9ecbb7d2, type: 3}
