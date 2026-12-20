@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f64df99dd40747829fef288839b33c55, type: 3}
   m_Name: B_ExplosionFleche_PrevisuDown
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  transform: {fileID: 0}
+  transform: {fileID: 11400000, guid: faf9f356504a61745813a0e17d27a15c, type: 2}
   properties:
     lifetime:
       curve:
@@ -36,6 +36,8 @@ MonoBehaviour:
     intangibleEnd: 0.1
     impactType: 0
     destroyOnImpact: 1
+    paintExplosion: 0
+    paintExplosionRadius: 0
     impactPower:
       curve:
         m_Mode: 0
@@ -54,6 +56,25 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 1
+    maxIteration:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: -1
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: -1
+    explosionCondition: -1
     explosion:
       bulletCount:
         curve:
@@ -93,6 +114,43 @@ MonoBehaviour:
             m_RotationOrder: 4
           m_ConstantMin: 0
           m_ConstantMax: 1
+      targetOffset:
+        x:
+          curve:
+            m_Mode: 0
+            m_CurveMultiplier: 0
+            m_CurveMin:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_CurveMax:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_ConstantMin: 0
+            m_ConstantMax: 0
+        y:
+          curve:
+            m_Mode: 0
+            m_CurveMultiplier: 0
+            m_CurveMin:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_CurveMax:
+              serializedVersion: 2
+              m_Curve: []
+              m_PreInfinity: 2
+              m_PostInfinity: 2
+              m_RotationOrder: 4
+            m_ConstantMin: 0
+            m_ConstantMax: 0
       rotationOffset:
         curve:
           m_Mode: 0
@@ -112,13 +170,34 @@ MonoBehaviour:
           m_ConstantMin: 0
           m_ConstantMax: 0
       direction: 0
+      inheritMirror: 1
+    emitters:
+    - {fileID: 11400000, guid: 09157e6d9571b494bbba00d4e2f0ec10, type: 2}
     collider:
       shape: 0
       rectangleSize: {x: 1, y: 1}
       circleRadius: 0.5
       isWall: 0
   animation:
-    sprite: {fileID: -5906729336746580959, guid: 954bc3a57c6d08d418a8b95f5ec94cbc, type: 3}
+    period:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0
+    sprite: {fileID: 21300000, guid: 61656697624d442468537dd0f11ab8a6, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:
@@ -173,21 +252,21 @@ MonoBehaviour:
         m_NumAlphaKeys: 2
       m_GradientMax:
         serializedVersion: 2
-        key0: {r: 1, g: 1, b: 1, a: 1}
-        key1: {r: 1, g: 0, b: 0, a: 1}
-        key2: {r: 0, g: 0, b: 0, a: 0}
-        key3: {r: 0, g: 0, b: 0, a: 0}
-        key4: {r: 0, g: 0, b: 0, a: 0}
-        key5: {r: 0, g: 0, b: 0, a: 0}
-        key6: {r: 0, g: 0, b: 0, a: 0}
+        key0: {r: 1, g: 1, b: 1, a: 0}
+        key1: {r: 1, g: 0.99293983, b: 0.99293983, a: 0.27450982}
+        key2: {r: 1, g: 0.5686275, b: 0, a: 0}
+        key3: {r: 1, g: 0.9925613, b: 0.9925613, a: 0}
+        key4: {r: 1, g: 0.5668886, b: 0, a: 0}
+        key5: {r: 1, g: 0.9920749, b: 0.9920749, a: 0}
+        key6: {r: 1, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 65535
-        ctime2: 0
-        ctime3: 0
-        ctime4: 0
-        ctime5: 0
-        ctime6: 0
+        ctime1: 58594
+        ctime2: 59964
+        ctime3: 61238
+        ctime4: 62797
+        ctime5: 64213
+        ctime6: 65535
         ctime7: 0
         atime0: 0
         atime1: 65535
@@ -199,7 +278,27 @@ MonoBehaviour:
         atime7: 0
         m_Mode: 0
         m_ColorSpace: -1
-        m_NumColorKeys: 2
+        m_NumColorKeys: 7
         m_NumAlphaKeys: 2
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
+    enableOrderInLayer: 1
+    orderInLayer:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0
+    inheritMirrorSprite: 1
