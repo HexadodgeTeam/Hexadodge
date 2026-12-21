@@ -48,7 +48,8 @@ public static class AndroidVibration
             vibrator.Call("vibrate", milliseconds); // no strength control pre-API 26
         }
 #else
-        Debug.Log($"Vibrate {milliseconds}ms @ {strength:0.00}");
+        if (PlayerState.Instance.gameData.vibrations.logVibrations)
+            Debug.Log($"Vibrate {milliseconds}ms @ {strength:0.00}");
 #endif
     }
 

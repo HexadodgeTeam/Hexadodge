@@ -26,6 +26,9 @@ public class FightData : ScriptableObject, IGizmosDrawer
     [Tooltip("Si défini, le combat enchaîne directement vers celui-ci sans repasser par le menu.")]
     [SerializeField] internal FightData nextFight;
 
+    [Tooltip("Est-ce que le combat est le premier dans sa série (utilisé pour l'UI).")]
+    public bool isFirstFight;
+
     [Tooltip("Arène du combat. Prefab définissant les collisions.")]
     [SerializeField]
     internal GameObject arenaPrefab;

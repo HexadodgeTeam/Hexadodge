@@ -30,6 +30,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private SkillIconsUI skillRewards;
     [SerializeField] private TMP_Text defeatScreenLevelTitle;
     [SerializeField] private GameObject restartButtons;
+    [SerializeField] private GameObject restartSeriesButton;
     [SerializeField] private GameObject terrainTransitionPrefab;
     [SerializeField] private float terrainTransitionLifetime = 2f;
 
@@ -208,9 +209,10 @@ public class UIManager : MonoBehaviour
         RestartScene();
     }
 
-    public void SetDefeatScreenRewardButtons(bool value)
+    public void SetDefeatScreenRewardButtons(bool value, bool isFirstFight)
     {
         restartButtons.gameObject.SetActive(value);
+        restartSeriesButton.gameObject.SetActive(!isFirstFight);
     }
 
     public void SetTerrainTransition()

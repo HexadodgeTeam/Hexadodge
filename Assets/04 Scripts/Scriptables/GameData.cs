@@ -75,6 +75,8 @@ public class VibrationSettings
         }
     }
 
+    [Tooltip("Afficher les vibrations dans les logs.")]
+    public bool logVibrations = false;
     [Tooltip("Vibration à l'attaque du joueur (le moment où il double tap).")]
     public Vibration playerAttack;
     [Tooltip("Vibration lorsque le joueur prend des dégâts.")]
