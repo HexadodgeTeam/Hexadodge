@@ -476,6 +476,7 @@ public class LevelSelection : MonoBehaviour
         ennemyName.text = CurrentFight.title;
         playButton.interactable = IsUnlocked(currentLevel);
         playButtonImage.color = CurrentFight.FirstColor;
+        PlayerState.Instance.SetAccentColor(CurrentFight.FirstColor);
     }
     private int[] SlotLevels()
     {
