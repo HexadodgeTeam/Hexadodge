@@ -27,6 +27,7 @@ public abstract class AbstractFight : MonoBehaviour
     [SerializeField] private List<ParticleSystem> attackFxParticleSystems;
     [SerializeField] private UnityEvent attackEvent;
     [SerializeField] private Color attackFadeColor;
+    [SerializeField] private float slowdownMaxTime = 5f;
     
     private FightParameters _parameters;
     private int _attackBonus = 0;
@@ -137,7 +138,8 @@ public abstract class AbstractFight : MonoBehaviour
             yield return null;
         }
 
-        yield return new WaitUntil(PlayerRetookControl);
+        float attackTime = Time.time;
+        yield return new WaitUntil(() => PlayerRetookControl() || Time.time - attackTime >= slowdownMaxTime);
 
         t = 0f;
 

@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
 
@@ -57,7 +56,6 @@ public class FillGrid : MonoBehaviour
         set
         {
             _filledTileCount = value;
-            Debug.Log("filled tile count " + _filledTileCount);
             OnFillUpdated?.Invoke(_filledTileCount / (float)_totalTileCount);
         }
     }
