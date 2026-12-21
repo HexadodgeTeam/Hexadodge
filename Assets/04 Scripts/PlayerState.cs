@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
-    public readonly string Level = "MenuLevel";
+    private readonly string Level = "MenuLevel";
+    public static float PlayerSensitivity;
     
     public static PlayerState Instance;
     
@@ -30,6 +31,8 @@ public class PlayerState : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
+        PlayerSensitivity = GetSensitivity();
     }
     
     public void LoadData()
@@ -149,5 +152,24 @@ public class PlayerState : MonoBehaviour
     public void SetAccentColor(Color color)
     {
         matColorReplacer.ChangeColor(color);
+    }
+    
+    public static float GetSensitivity()
+    {
+        if (PlayerPrefs.HasKey("Sensitivity"))
+        {
+            return PlayerPrefs.GetFloat("Sensitivity");
+        }
+        else
+        {
+            SetSensitivity(Instance.gameData.fight.baseSensitivity);
+            return PlayerSensitivity;
+        }
+    }
+
+    public static void SetSensitivity(float sensitivity)
+    {
+        PlayerSensitivity = sensitivity;
+        PlayerPrefs.SetFloat("Sensitivity", sensitivity);
     }
 }

@@ -77,6 +77,6 @@ public class MainMenu : MonoBehaviour
     {
         PlayerPrefs.SetFloat("Sensitivity", value);
         if (sensitivityText) sensitivityText.text = "Sensitivity: " + value.ToString("0.00");
-        PlayerInputHandler.PlayerSensitivity = value;
+        PlayerState.SetSensitivity(value);
     }
 }

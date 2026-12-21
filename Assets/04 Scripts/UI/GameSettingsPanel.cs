@@ -12,14 +12,14 @@ public class GameSettingsPanel : UIPanel
     private void Awake()
     {
         if (sensitivitySlider)
-            sensitivitySlider.value = PlayerPrefs.HasKey("Sensitivity") ? PlayerPrefs.GetFloat("Sensitivity") : 1.5f;
+            sensitivitySlider.value = PlayerState.GetSensitivity();
     }
 
     public void UpdateSensitivity(float value)
     {
         PlayerPrefs.SetFloat("Sensitivity", value);
         if (sensitivityText) sensitivityText.text = "Sensitivity: " + value.ToString("0.00");
-        PlayerInputHandler.PlayerSensitivity = value;
+        PlayerState.SetSensitivity(value);
     }
 
     public void ChangeSettings(int i)

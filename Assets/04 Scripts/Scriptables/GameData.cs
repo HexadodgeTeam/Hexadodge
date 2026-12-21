@@ -45,6 +45,9 @@ public class GameData : ScriptableObject
 [Serializable]
 public class FightParameters
 {
+    [Header("Controls")]
+    public float baseSensitivity = 2f;
+    [Header("Attack")]
     public int[] attackPowers;
     [Min(0f)] public float attackSlowdownTimeScale = 0.1f;
     public AnimationCurve attackSlowdownIn = new(new Keyframe(0, 0), new Keyframe(1, 1));
