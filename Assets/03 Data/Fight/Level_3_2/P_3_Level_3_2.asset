@@ -30,13 +30,16 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_ConstantMin: 0
       m_ConstantMax: 20
-  sequences: []
+  sequences:
+  - {fileID: 11400000, guid: 9de68935f782ab64bb8bc6b6b1d127e7, type: 2}
+  - {fileID: 11400000, guid: d10eca347141c4d4fb5ebcfa347d0aa5, type: 2}
+  - {fileID: 11400000, guid: a259bc4fc71f4fd40992886cd43c48c8, type: 2}
   oneTimeSequences: []
   oneTimeSequencesOnStart: 0
   randomOrder: 1
   randomCycle: 0
   randomSequenceCanRepeat: 0
-  clearBulletsOnEnd: 0
+  clearBulletsOnEnd: 1
   waitBetweenSequence:
     curve:
       m_Mode: 0
@@ -54,7 +57,7 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       m_ConstantMin: 0
-      m_ConstantMax: 0.5
+      m_ConstantMax: 1.5
   color: {r: 0.31417105, g: 0.042452812, b: 1, a: 1}
   gradient:
     serializedVersion: 2
