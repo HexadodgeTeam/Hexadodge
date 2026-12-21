@@ -63,7 +63,7 @@ public class FightTest : AbstractFight
             arena = Instantiate(data.arenaPrefab, transform);
         }
         if (data.borderPrefab) UIManager.Instance.SetArenaMask(data.borderPrefab);
-        if (data.gridPrefab) FillGrid.Instance.SetGrid(data.gridPrefab);
+        if (data.gridPrefab) FillGrid.Instance.SetGrid(data.gridPrefab, data.gridFillCount);
         if (!Mathf.Approximately(data.healthUiY, -1)) UIManager.Instance.healthUI.SetPosY(data.healthUiY);
     
         UIManager.Instance.OnFightStart();

@@ -2,18 +2,15 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 using Random = UnityEngine.Random;
 
 public class FillGrid : MonoBehaviour
 {
     public static FillGrid Instance { get; private set; }
-    public float ScaleX;
-    private float ScaleY;
+    public float Scale { get; private set; }
     public bool Active { get; set; }
-
-    [Header("Bounds")]
-    [SerializeField] private Rect gridBounds;
 
     [Header("Grow")]
     [SerializeField] private float minFilledCellScale = 1f;
@@ -60,6 +57,7 @@ public class FillGrid : MonoBehaviour
         set
         {
             _filledTileCount = value;
+            Debug.Log("filled tile count " + _filledTileCount);
             OnFillUpdated?.Invoke(_filledTileCount / (float)_totalTileCount);
         }
     }
@@ -67,17 +65,15 @@ public class FillGrid : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        ScaleX = transform.localScale.x;
-        ScaleY = transform.localScale.y;
+        Scale = transform.localScale.x;
 
-        UpdateTileCount();
+        UpdateTileCount(799);
     }
 
-    private void UpdateTileCount()
+    private void UpdateTileCount(int fillCount)
     {
-        _totalTileCount = backgroundTilemap.GetTilesRangeCount(
-            new Vector3Int((int)(gridBounds.xMin / ScaleX), (int)(gridBounds.yMin / ScaleY)),
-            new Vector3Int((int)(gridBounds.xMax / ScaleX), (int)(gridBounds.yMax / ScaleY)));
+        _totalTileCount = fillCount;
+        FilledTileCount = 0;
     }
 
     public Vector3 CellToWorld(Vector3Int cell)
@@ -189,14 +185,6 @@ public class FillGrid : MonoBehaviour
         _gradient = gradient;
     }
 
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(
-            new Vector3(gridBounds.center.x, gridBounds.center.y),
-            new Vector3(gridBounds.size.x, gridBounds.size.y));
-    }
-
     private TileBase RandomFilledTile()
     {
         return filledTiles[Random.Range(0, filledTiles.Length)];
@@ -230,7 +218,7 @@ public class FillGrid : MonoBehaviour
 
     private IEnumerator EmptyAnimation()
     {
-        float shrinkTime = emptyAnimationDuration / gridBounds.size.y;
+        float shrinkTime = emptyAnimationDuration / backgroundTilemap.cellBounds.size.y;
 
         void EmptyRow(int y)
         {
@@ -296,11 +284,10 @@ public class FillGrid : MonoBehaviour
 
     #endregion
     
-    public void SetGrid(Tilemap gridPrefab)
+    public void SetGrid(Tilemap gridPrefab, int fillCount)
     {
         Destroy(backgroundTilemap.gameObject);
         backgroundTilemap = Instantiate(gridPrefab, transform);
-        UpdateTileCount();
-        FilledTileCount = 0;
+        UpdateTileCount(fillCount);
     }
 }

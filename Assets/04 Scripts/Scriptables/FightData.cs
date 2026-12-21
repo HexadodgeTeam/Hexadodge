@@ -6,65 +6,59 @@ using UnityEngine.Tilemaps;
 public class FightData : ScriptableObject, IGizmosDrawer
 {
     [Tooltip("Id du combat. Doit être unique, et correspondre à sa place dans la GameData.")]
-    [SerializeField] internal int id;
+    public int id;
     
     [Tooltip("Titre du combat.")]
-    [SerializeField] internal string title;
+    public string title;
     
     [Tooltip("Difficulte du combat.")]
-    [SerializeField] internal int Difficulty;
+    public int Difficulty;
     
     [Tooltip("Durée d'attente entre 2 phases.\n" + "Utiliser une courbe ici n'a aucun effet.")]
-    [SerializeField] internal FloatCurve waitBetweenPhases = 0.5f;
+    public FloatCurve waitBetweenPhases = 0.5f;
     
     [Tooltip("Les différent paliers du combat, contenant chacun une phase.")]
-    [SerializeField] internal FightLevel[] levels;
+    public FightLevel[] levels;
 
     [Tooltip("Les données de l'ennemi.")]
-    [SerializeField] internal EnemyData enemy;
+    public EnemyData enemy;
     
     [Tooltip("Si défini, le combat enchaîne directement vers celui-ci sans repasser par le menu.")]
-    [SerializeField] internal FightData nextFight;
+    public FightData nextFight;
 
     [Tooltip("Est-ce que le combat est le premier dans sa série (utilisé pour l'UI).")]
     public bool isFirstFight;
 
     [Tooltip("Arène du combat. Prefab définissant les collisions.")]
-    [SerializeField]
-    internal GameObject arenaPrefab;
+    public GameObject arenaPrefab;
 
     [Tooltip("Grille de remplissage du combat. Prefab définissant la zone à remplir.")]
-    [SerializeField]
-    internal Tilemap gridPrefab;
+    public Tilemap gridPrefab;
+
+    [Tooltip("Nombre de cases à remplir.")]
+    public int gridFillCount = 799;
     
     [Tooltip("Point d'apparition du joueur au début du combat. Particulièrement utile si l'arène n'est pas accessible en 0 0.")]
-    [SerializeField]
-    internal Vector2 playerSpawnPoint;
+    public Vector2 playerSpawnPoint;
 
     [Tooltip("Fond du combat.")]
-    [SerializeField]
-    internal GameObject backgroundPrefab;
+    public GameObject backgroundPrefab;
     
     [Tooltip("Bordure de l'arène. Prefab.")]
-    [SerializeField]
-    internal ArenaBorder borderPrefab;
+    public ArenaBorder borderPrefab;
 
     [Tooltip("Position Y de l'UI de vie joueur. Si -1, reste par défaut.")]
-    [SerializeField]
-    internal float healthUiY = -1;
+    public float healthUiY = -1;
 
     [Tooltip("Faire disparaître les bullets à la fin du combat.")]
-    [SerializeField]
-    internal bool clearBulletsOnEnd = true;
+    public bool clearBulletsOnEnd = true;
     
     [Header("Meta-progression")]
     [Tooltip("Compétence(s) en récompense du combat.")]
-    [SerializeField]
-    internal SkillData[] skillRewards;
+    public SkillData[] skillRewards;
     
     [Tooltip("Combat qui sont débloqués lorsque celui-ci est terminé.")]
-    [SerializeField]
-    internal FightData[] fightUnlocks;
+    public FightData[] fightUnlocks;
     
     public FightDataInstance Instance(Action<int> animTriggerAction, Action<BulletSpawn> spawnAction, Action<int> paintEnemyAction)
         => new(this, animTriggerAction, spawnAction, paintEnemyAction);

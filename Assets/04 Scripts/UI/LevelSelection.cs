@@ -107,9 +107,9 @@ public class LevelSelection : MonoBehaviour
         Refresh();
         SoundManager.Instance.ClearSound();
         SoundManager.Instance.PlaySound("Ambiance");
-        if (PlayerIdentity.Instance.pb[currentLevel] < 999999)
-            pb.text = System.TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff");
-        else pb.text = "No PB";
+        pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999
+            ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff")
+            : "No PB";
         ChangeSpecificLevel(PlayerState.Instance.GetLevel());
         UpdateFleche();
         
