@@ -95,8 +95,8 @@ public class Game : MonoBehaviour
         fill.OnAttack();
         if (subRun) subRun.stockPallierSkill(skillIndex);
         if (SoundManager.Instance) SoundManager.Instance.PlaySound("Swipe&Punch");
-        AndroidVibration.Vibrate(100, 0.4f);
-        Handheld.Vibrate();
+        PlayerState.Instance.gameData.vibrations.playerAttack.Vibrate();
+        
         player.TriggerAnim(Attack);
         
         return true;

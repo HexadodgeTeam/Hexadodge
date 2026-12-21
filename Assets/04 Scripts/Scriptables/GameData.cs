@@ -6,6 +6,8 @@ public class GameData : ScriptableObject
 {
     public FightParameters fight;
 
+    public VibrationSettings vibrations;
+
     [Tooltip("Tous les combats du jeu. Un combat doit être enregistré ici pour être sauvegardé correctement.")]
     public FightData[] gameFights;
     
@@ -54,4 +56,31 @@ public class FightParameters
     public float attackSlowdownInDuration = 0.3f;
     public AnimationCurve attackSlowdownOut = new(new Keyframe(0, 0), new Keyframe(1, 1));
     public float attackSlowdownOutDuration = 0.2f;
+}
+
+[Serializable]
+public class VibrationSettings
+{
+    [Serializable]
+    public class Vibration
+    {
+        [Tooltip("Durée de la vibration en millisecondes.")]
+        public long milliseconds = 100;
+        [Tooltip("Force de la vibration (ne fonctionne pas sur tous les téléphones).")]
+        public float strength = 0.5f;
+        
+        public void Vibrate()
+        {
+            AndroidVibration.Vibrate(milliseconds, strength);
+        }
+    }
+
+    [Tooltip("Vibration à l'attaque du joueur (le moment où il double tap).")]
+    public Vibration playerAttack;
+    [Tooltip("Vibration lorsque le joueur prend des dégâts.")]
+    public Vibration playerHit;
+    [Tooltip("Vibration lorsque l'ennemi prend des dégâts (après l'animation d'attaque).")]
+    public Vibration enemyHit;
+    [Tooltip("Vibrations lorsque les paliers respectifs sont atteints.")]
+    public Vibration[] fillLevelsReached;
 }

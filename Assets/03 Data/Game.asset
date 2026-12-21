@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Game
   m_EditorClassIdentifier: Assembly-CSharp::GameData
   fight:
+    baseSensitivity: 2
     attackPowers: 080000001400000020000000
     attackSlowdownTimeScale: 0.1
     attackSlowdownIn:
@@ -65,6 +66,23 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attackSlowdownOutDuration: 0.2
+  vibrations:
+    playerAttack:
+      milliseconds: 90
+      strength: 0.5
+    playerHit:
+      milliseconds: 100
+      strength: 1
+    enemyHit:
+      milliseconds: 100
+      strength: 1
+    fillLevelsReached:
+    - milliseconds: 60
+      strength: 0.5
+    - milliseconds: 60
+      strength: 0.5
+    - milliseconds: 60
+      strength: 0.5
   gameFights:
   - {fileID: 11400000, guid: 1e1fcf67c04cf9e48b8520e3838097fd, type: 2}
   - {fileID: 11400000, guid: 52fefae77d48a4a48814c2df1e5673a6, type: 2}

@@ -78,8 +78,7 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
         }
         
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Hit");
-        AndroidVibration.Vibrate(80);
-        Handheld.Vibrate();
+        PlayerState.Instance.gameData.vibrations.playerHit.Vibrate();
         
         UIManager.Instance.OnHit();
         Health -= amount;

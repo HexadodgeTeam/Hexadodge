@@ -65,8 +65,7 @@ public class FillManager : MonoBehaviour
                 skill.OnLevelReached(CurrentSkillIndex);
             }
             Game.Instance.OnLevelReached(CurrentSkillIndex);
-            AndroidVibration.Vibrate(100, 0.4f + CurrentSkillIndex / 10f);
-            Handheld.Vibrate();
+            PlayerState.Instance.gameData.vibrations.fillLevelsReached[CurrentSkillIndex].Vibrate();
 
             if (CurrentSkillIndex + 1 == skillFractions.Length)
             {
