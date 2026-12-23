@@ -95,6 +95,7 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
 
     public bool Heal(int amount)
     {
+        UIManager.Instance.OnHeal();
         Health += amount;
 
         return true;

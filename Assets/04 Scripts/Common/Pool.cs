@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
-public class Pool<TPoolObject> where TPoolObject : MonoBehaviour
+public class Pool<TPoolObject> where TPoolObject : MonoBehaviour, IPoolable
 {
     private readonly IObjectPool<TPoolObject> _pool;
     private readonly Func<TPoolObject> _instantiateObjectFunc;
@@ -60,10 +60,11 @@ public class Pool<TPoolObject> where TPoolObject : MonoBehaviour
     {
         foreach (TPoolObject poolObject in _poolObjects.ToList())
         {
-            Release(poolObject);
+            if (poolObject.ShouldClear)
+            {
+                Release(poolObject);
+            }
         }
-        _poolObjects.Clear();
-        Count = 0;
     }
 
     private void OnGet(TPoolObject po) => po.gameObject.SetActive(true);

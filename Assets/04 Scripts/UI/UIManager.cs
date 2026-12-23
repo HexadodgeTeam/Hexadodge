@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 public class UIManager : MonoBehaviour
 {
     private static readonly int Hit = Animator.StringToHash("Hit");
+    private static readonly int Heal = Animator.StringToHash("Heal");
     public static UIManager Instance { get; private set; }
     
     [Header("Parameters")]
@@ -138,6 +139,7 @@ public class UIManager : MonoBehaviour
     }
     
     public void OnHit() => hitAnimator.SetTrigger(Hit);
+    public void OnHeal() => hitAnimator.SetTrigger(Heal);
 
     public void SwitchToMainMenu()
     {

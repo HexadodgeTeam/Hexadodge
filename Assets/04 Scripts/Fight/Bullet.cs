@@ -6,7 +6,7 @@ using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
 [SelectionBase]
-public class Bullet : MonoBehaviour, IBulletTransformable
+public class Bullet : MonoBehaviour, IBulletTransformable, IPoolable
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private BoxCollider2D boxCollider;
@@ -41,6 +41,7 @@ public class Bullet : MonoBehaviour, IBulletTransformable
         _data.properties.collider.shape == BulletProperties.Collider.Shape.Rectangle
             ? boxCollider
             : circleCollider;
+    public bool ShouldClear => _data.properties.impactType != BulletProperties.ImpactType.Heal;
 
     public void Init(Pool<Bullet> pool, BulletData data, (bool x, bool y) mirror, int iteration)
     {
@@ -222,32 +223,29 @@ public class Bullet : MonoBehaviour, IBulletTransformable
         
         IBulletCollidable col = playerCollider.GetComponent<IBulletCollidable>();
         
-        if (!col.IsInvincible)
+        bool playerDied = false;
+        bool destroyBullet = true;
+        
+        int amplifiedImpactPower = SkillManager.Instance.GetAmplifiedImpact(
+            _data.properties.impactType,
+            _properties.ImpactPower.Eval(_t));
+        
+        switch (_data.properties.impactType)
         {
-            bool playerDied = false;
-            bool destroyBullet = true;
-            
-            int amplifiedImpactPower = SkillManager.Instance.GetAmplifiedImpact(
-                _data.properties.impactType,
-                _properties.ImpactPower.Eval(_t));
-            
-            switch (_data.properties.impactType)
-            {
-                case BulletProperties.ImpactType.Damage:
-                    playerDied = !_disableDamage && col.TakeDamage(amplifiedImpactPower, this);
-                    break;
-                case BulletProperties.ImpactType.Heal:
-                    destroyBullet = col.Heal(amplifiedImpactPower);
-                    break;
-            }
+            case BulletProperties.ImpactType.Damage:
+                playerDied = !_disableDamage && col.TakeDamage(amplifiedImpactPower, this);
+                break;
+            case BulletProperties.ImpactType.Heal:
+                destroyBullet = col.Heal(amplifiedImpactPower);
+                break;
+        }
 
-            if (destroyBullet && _data.properties.destroyOnImpact)
-            {
-                StopCoroutine(_releaseRoutine);
-                
-                if (!playerDied) // Keep bullet alive if player death (for lose animation).
-                    Die(BulletProperties.BulletDeathType.Impact);
-            }
+        if (destroyBullet && _data.properties.destroyOnImpact)
+        {
+            StopCoroutine(_releaseRoutine);
+            
+            if (!playerDied) // Keep bullet alive if player death (for lose animation).
+                Die(BulletProperties.BulletDeathType.Impact);
         }
     }
 
