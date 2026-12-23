@@ -178,9 +178,27 @@ MonoBehaviour:
     collider:
       shape: 1
       rectangleSize: {x: 1, y: 1}
-      circleRadius: 1
+      circleRadius: 1.25
       isWall: 0
   animation:
+    period:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        m_ConstantMin: 0
+        m_ConstantMax: 0
     sprite: {fileID: 30753781, guid: 49f906be25db25147bef34b0a0161aaa, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
@@ -266,6 +284,7 @@ MonoBehaviour:
         m_NumAlphaKeys: 5
       m_ColorMin: {r: 0, g: 0, b: 0, a: 1}
       m_ColorMax: {r: 1, g: 1, b: 1, a: 1}
+    enableOrderInLayer: 1
     orderInLayer:
       curve:
         m_Mode: 0
