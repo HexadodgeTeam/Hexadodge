@@ -11,6 +11,7 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
 
     [SerializeField] private Animator playerAnimator;
     [SerializeField] private Animator shieldAnimator;
+    [SerializeField] private SmallHealthUI smallHealthUI;
     [SerializeField] private float shieldDisableMarge = 0.2f;
     [SerializeField] private bool iFramesOnShieldBreak = true;
     [Serializable]
@@ -52,6 +53,7 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
     {
         _color = color;
         UIManager.Instance.healthUI?.Refresh(_health, _color);
+        smallHealthUI.SetColor(color);
     }
 
     private void Update()
@@ -81,7 +83,9 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
         PlayerState.Instance.gameData.vibrations.playerHit.Vibrate();
         
         UIManager.Instance.OnHit();
+        int oldHealth = Health;
         Health -= amount;
+        smallHealthUI.OnHealthChange(oldHealth, Health, true);
         
         EnableInvincibility();
         
@@ -96,7 +100,9 @@ public class PlayerHealth : MonoBehaviour, IBulletCollidable
     public bool Heal(int amount)
     {
         UIManager.Instance.OnHeal();
+        int oldHealth = Health;
         Health += amount;
+        smallHealthUI.OnHealthChange(oldHealth, Health, false);
 
         return true;
     }
