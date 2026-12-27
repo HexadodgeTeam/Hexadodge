@@ -26,7 +26,7 @@ public class BSTurnToTarget : BulletSpawning
     [SerializeField]
     private FloatCurve rotationOffset;
     
-    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01, Vector2 pos)
+    protected override (Vector2 p, float r) GetSpawn(float time01, (bool x, bool y) mirror, float count01, Vector2 pos, float throwRandom01)
     {
         Vector2 target = targetOffset.Eval(time01, Random.value, Random.value) + targetType switch
         {

@@ -121,6 +121,7 @@ public class BulletThrowInstance
     private readonly Action<BulletSpawn> _spawnAction;
     private PeriodTimer _periodTimer;
     private IntCurveInstance _spawnCount;
+    private float _random;
     
     public BulletThrowInstance(BulletThrow data, Action<BulletSpawn> spawnAction)
     {
@@ -128,6 +129,7 @@ public class BulletThrowInstance
         _periodTimer = new PeriodTimer(_data.spawnPeriodOverride);
         _spawnAction = spawnAction;
         _spawnCount = data.spawnCount.Instance();
+        _random = Random.value;
     }
 
     public void SpawnBullet(float time01)
@@ -144,7 +146,8 @@ public class BulletThrowInstance
             (Vector2 p, float r) s = _data.spawn.GetCombinedSpawn(
                 period01,
                 (_data.mirrorX, _data.mirrorY),
-                count01);
+                count01,
+                _random);
 
             if (_data.throwTransform) s = _data.throwTransform.TransformSpawn(time01, ttRandom01, s);
             
@@ -159,5 +162,7 @@ public class BulletThrowInstance
     public void ReRoll()
     {
         _periodTimer.ReRoll();
+        _spawnCount.ReRoll();
+        _random = Random.value;
     }
 }
