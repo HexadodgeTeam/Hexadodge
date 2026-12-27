@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2545f9fcc63c4417a6b31c994301ff72, type: 3}
-  m_Name: "BTC_M\xE2choire_Dents_Slow"
+  m_Name: BTC_Machoire_Global
   m_EditorClassIdentifier: Assembly-CSharp::BTCartesian
   period:
     curve:
@@ -73,37 +73,64 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 0.25
-            value: 1
-            inSlope: -0.00017075613
-            outSlope: -0.00017075613
-            tangentMode: 1
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.35
-            value: 0
-            inSlope: 0.5486045
-            outSlope: 0
-            tangentMode: 65
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 1
+            time: 0.39999998
             value: 0
             inSlope: 0
             outSlope: 0
             tangentMode: 0
             weightedMode: 0
-            inWeight: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 0.5025008
+            value: -0.4029013
+            inSlope: 1.1128513
+            outSlope: 1.1128513
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.7129812
+          - serializedVersion: 3
+            time: 0.63078326
+            value: 0.5951718
+            inSlope: 17.769735
+            outSlope: 17.769735
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33546987
+            outWeight: 1
+          - serializedVersion: 3
+            time: 0.65000004
+            value: 7.989698
+            inSlope: 0.24872135
+            outSlope: 0.24872135
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 0.7366072
+            value: -0.4177154
+            inSlope: -0.28128564
+            outSlope: -0.28128564
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.9322633
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0.3350116
+            outSlope: 0.3350116
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 1
             outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     y:
       curve:
         m_Mode: 0
@@ -244,7 +271,43 @@ MonoBehaviour:
         m_RotationOrder: 4
       m_CurveMax:
         serializedVersion: 2
-        m_Curve: []
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 34.10321
+          outSlope: 34.10321
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0.17241381
+        - serializedVersion: 3
+          time: 0.048013244
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.95033103
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -50.71215
+          outSlope: -50.71215
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.11666889
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4

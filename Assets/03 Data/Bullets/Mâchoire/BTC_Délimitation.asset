@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2545f9fcc63c4417a6b31c994301ff72, type: 3}
-  m_Name: "BTC_M\xE2choire_Gensives_Slow"
+  m_Name: "BTC_D\xE9limitation"
   m_EditorClassIdentifier: Assembly-CSharp::BTCartesian
   period:
     curve:
@@ -52,8 +52,8 @@ MonoBehaviour:
   forwardSpeed:
     x:
       curve:
-        m_Mode: 1
-        m_CurveMultiplier: 1
+        m_Mode: 0
+        m_CurveMultiplier: 0
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -62,48 +62,12 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_CurveMax:
           serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 0.25
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 0.35
-            value: 0
-            inSlope: -1.2596084
-            outSlope: 0
-            tangentMode: 65
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
+          m_Curve: []
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     y:
       curve:
         m_Mode: 0
@@ -198,8 +162,8 @@ MonoBehaviour:
   scale:
     x:
       curve:
-        m_Mode: 0
-        m_CurveMultiplier: 1
+        m_Mode: 1
+        m_CurveMultiplier: 15
         m_CurveMin:
           serializedVersion: 2
           m_Curve: []
@@ -208,12 +172,48 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_CurveMax:
           serializedVersion: 2
-          m_Curve: []
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 8.55904
+            outSlope: 8.55904
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.06760562
+          - serializedVersion: 3
+            time: 0.29387417
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.70033103
+            value: 1.0037736
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.9958608
+            value: 0
+            inSlope: -6.6153736
+            outSlope: -6.6153736
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.11484587
+            outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 1
+        m_ConstantMax: 0
     y:
       curve:
         m_Mode: 0
@@ -231,7 +231,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         m_ConstantMin: 0
-        m_ConstantMax: 10
+        m_ConstantMax: 0.1
   scaleMultiplier:
     curve:
       m_Mode: 0
