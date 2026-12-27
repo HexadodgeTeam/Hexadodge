@@ -32,8 +32,8 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 3
-    intangibleStart: 0.1
-    intangibleEnd: 0.1
+    intangibleStart: 0
+    intangibleEnd: 0
     impactType: 1
     destroyOnImpact: 0
     paintExplosion: 0
@@ -176,7 +176,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: dc9a10fab665a3b48a1c079a0e984ec2, type: 2}
     collider:
       shape: 0
-      rectangleSize: {x: 1, y: 1}
+      rectangleSize: {x: 1.2, y: 1.3}
       circleRadius: 0.5
       isWall: 0
   animation:
