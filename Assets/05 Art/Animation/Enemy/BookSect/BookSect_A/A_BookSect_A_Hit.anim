@@ -21,7 +21,7 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 2094898878202805003, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+      value: {fileID: 0}
     - time: 0.083333336
       value: {fileID: -850487758, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
     - time: 0.25
@@ -34,6 +34,23 @@ AnimationClip:
     path: Enemy_Visual
     classID: 212
     script: {fileID: 0}
+    flags: 2
+  - serializedVersion: 2
+    curve:
+    - time: 0
+      value: {fileID: 2094898878202805003, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - time: 0.083333336
+      value: {fileID: -850487758, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - time: 0.25
+      value: {fileID: 748798736, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - time: 0.33333334
+      value: {fileID: 596292486, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - time: 0.41666666
+      value: {fileID: 596292486, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    attribute: m_Sprite
+    path: Enemy_Visual_Image
+    classID: 114
+    script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     flags: 2
   m_SampleRate: 24
   m_WrapMode: 0
@@ -51,7 +68,21 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 2894247917
+      attribute: 2015549526
+      script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+      typeID: 114
+      customType: 0
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
     pptrCurveMapping:
+    - {fileID: 0}
+    - {fileID: -850487758, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - {fileID: 748798736, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - {fileID: 596292486, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
+    - {fileID: 596292486, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
     - {fileID: 2094898878202805003, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
     - {fileID: -850487758, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
     - {fileID: 748798736, guid: 6619609a9cb46c8429d25cee77dcb036, type: 3}
