@@ -68,13 +68,50 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 2
+  - pattern: {fileID: 11400000, guid: c6efb3e277d777c40aa2f5e98c53365f, type: 2}
+    start:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_ConstantMin: 0
+        m_ConstantMax: 0
+    end:
+      curve:
+        m_Mode: 0
+        m_CurveMultiplier: 0
+        m_CurveMin:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_CurveMax:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 0
+          m_PostInfinity: 0
+          m_RotationOrder: 0
+        m_ConstantMin: 0
+        m_ConstantMax: 12
   animTriggers:
   - animationTrigger: Loop_Start
     triggerTime: 0
   - animationTrigger: Loop_Exit
-    triggerTime: 12.5
+    triggerTime: 10
   - animationTrigger: IdleBreak
-    triggerTime: 14
+    triggerTime: 12
   - animationTrigger: Loop_Attack
     triggerTime: 9.6
   - animationTrigger: Loop_Attack
