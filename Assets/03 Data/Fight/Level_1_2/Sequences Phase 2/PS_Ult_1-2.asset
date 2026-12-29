@@ -105,5 +105,23 @@ MonoBehaviour:
           m_RotationOrder: 0
         m_ConstantMin: 0
         m_ConstantMax: 15
-  animTriggers: []
+  animTriggers:
+  - animationTrigger: Loop_Exit_A
+    triggerTime: 0
+  - animationTrigger: Return_Middle
+    triggerTime: 0
+  - animationTrigger: Prep_B
+    triggerTime: 1.5
+  - animationTrigger: Loop_Enter_A
+    triggerTime: 3
+  - animationTrigger: Loop_Attack_A
+    triggerTime: 5
+  - animationTrigger: Loop_Attack_A
+    triggerTime: 6.5
+  - animationTrigger: Loop_Attack_A
+    triggerTime: 8
+  - animationTrigger: Loop_Attack_A
+    triggerTime: 10
+  - animationTrigger: Loop_Exit_A
+    triggerTime: 11
   clearBulletsOnEnd: 0
