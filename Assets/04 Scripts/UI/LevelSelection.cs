@@ -140,7 +140,7 @@ public class LevelSelection : MonoBehaviour
     public Color32 ColoLock;
     public RectTransform scrollViewToUp;
     public GameObject cantIntercact;
-    
+    public AnimBeforeActive InventoryActive;
     IEnumerator MapShow()
     {
         
@@ -154,7 +154,7 @@ public class LevelSelection : MonoBehaviour
         {
             materialsToApply[changed[i]].SetFloat(IsComplete,0f);
         }
-        
+        InventoryActive.OnEnable();
         mapShow.SetActive(true);
         CrossButton.SetActive(false);
         cantIntercact.SetActive(true);
@@ -270,7 +270,7 @@ public class LevelSelection : MonoBehaviour
                 if (!ischanged)
                 {
                     ButonMap[i].color =  ColoUnlock;
-                    mapProgressionSlider[i].value = 1f;
+                    if (i!=8) mapProgressionSlider[i].value = 1f;
                 }
             }
         }
