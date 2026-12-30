@@ -100,16 +100,14 @@ public enum ConditionOnlyVisual
     Pallier_02 = 2,
     Pallier_03 = 3,
     Die = 4,
-    TakeDammage = 5,
+    TakeDamage = 5,
     Passif = 6
-    
-    
 }
 
 public enum Rarity
 {
-    Neutre = 0,
-    Commun = 1,
+    Neutral = 0,
+    Common = 1,
     Rare = 2,
-    Légendaire = 3
+    Legendary = 3
 }

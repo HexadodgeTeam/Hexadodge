@@ -73,10 +73,9 @@ public class SkillRewardMenu : MonoBehaviour
     {
         animator.SetTrigger(_data.rarity switch
         {
-            Rarity.Commun => "Commun",
             Rarity.Rare => "Rare",
-            Rarity.Légendaire => "Legendary",
-            _ => "Commun"
+            Rarity.Legendary => "Legendary",
+            _ => "Common"
         });
         SetSkillVisibility(true);
         PlayerState.Instance.ObtainedSkills.Add(PlayerState.Instance.UpcomingSkills[0]);
@@ -119,10 +118,10 @@ public class SkillRewardMenu : MonoBehaviour
     {
         return rarity switch
         {
-            Rarity.Neutre => commonTimeSkips,
-            Rarity.Commun => commonTimeSkips,
+            Rarity.Neutral => commonTimeSkips,
+            Rarity.Common => commonTimeSkips,
             Rarity.Rare => rareTimeSkips,
-            Rarity.Légendaire => legendaryTimeSkips,
+            Rarity.Legendary => legendaryTimeSkips,
             _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, null)
         };
     }
