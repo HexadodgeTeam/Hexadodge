@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
@@ -37,6 +38,7 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private EnemyMatManager matManager;
     [SerializeField] private List<GameObject> flecheLvl = new();
     [SerializeField] private List<int> difficultyLevels = new();
+    [SerializeField] private UnityEvent onSwipe;
 
     public int currentLevel = 0;
     public int previousLevel = 0;
@@ -340,9 +342,15 @@ public class LevelSelection : MonoBehaviour
             return;
 
         if (Mathf.Abs(delta.x) > Mathf.Abs(delta.y))
+        {
+            // Swipe happened.
             ChangeLevel(delta.x > 0 ? -1 : 1);
+            onSwipe.Invoke();
+        }
         else
+        {
             ChangeFloorL(delta.y > 0 ? -1 : 1);
+        }
     }
 
     public void ChangeSpecificLevel(int lvl)

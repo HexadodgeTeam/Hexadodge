@@ -79,13 +79,61 @@ MonoBehaviour:
   playButton: {fileID: 0}
   playButtonImage: {fileID: 0}
   matManager: {fileID: 2809121799630672950}
+  flecheLvl: []
+  difficultyLevels: 
+  onSwipe:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OnSwipe
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   currentLevel: 0
   previousLevel: 0
   actualFloor: 0
   isOpen: 0
   runtimeMats: []
   canInteract: 1
+  Boutonflechecolo:
+    serializedVersion: 2
+    rgba: 0
+  Boutonflechecolobase:
+    serializedVersion: 2
+    rgba: 0
+  Difficulty: []
   pb: {fileID: 0}
+  pbRank: {fileID: 0}
+  changed: 
+  Progression: 
+  CompareProgression: 
+  CrossButton: {fileID: 0}
+  mapShow: {fileID: 0}
+  mapshowA: {fileID: 0}
+  Recompence: {fileID: 0}
+  Inventaire: {fileID: 0}
+  TransitionGO: {fileID: 0}
+  MapSlider: {fileID: 0}
+  ButonMap: []
+  Particle: []
+  mapProgressionSlider: []
+  ColoUnlock:
+    serializedVersion: 2
+    rgba: 0
+  ColoLock:
+    serializedVersion: 2
+    rgba: 0
+  scrollViewToUp: {fileID: 0}
+  cantIntercact: {fileID: 0}
+  InventoryActive: {fileID: 0}
+  difficultySprite: []
 --- !u!114 &2809121799630672950
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -9,9 +9,9 @@ public class InventoryWheel : MonoBehaviour
     private bool isReady = false;
     private const int InventoryImageOffset = 3;
 
-    [Header("Données")] public List<GameObject> outlineObject = new List<GameObject>();
-    public List<Image> itemEmplacement = new List<Image>();
-    public List<Image> ConditionEmplacement = new List<Image>();
+    [Header("Données")] public List<GameObject> outlineObject = new();
+    public List<Image> itemEmplacement = new();
+    public List<Image> ConditionEmplacement = new();
     public Sprite emptySlotSprite;
     public Sprite emptySlotSprite2;
     public Sprite emptySlotSprite3;
@@ -26,14 +26,14 @@ public class InventoryWheel : MonoBehaviour
     public int itemToShowEquipement;
     public Vector3 Deplacementpop;
     public Vector3 DeplacementInitial;
-    public List<Sprite> conditionSprite = new List<Sprite>();
-    public List<Sprite> rarity = new List<Sprite>();
+    public List<Sprite> conditionSprite = new();
+    public List<Sprite> rarity = new();
 
     [Header("Roue inventaire")] public WheelScroller inventoryScroller;
-    public List<RectTransform> PivotSlotInventaire = new List<RectTransform>();
-    public List<RectTransform> SlotInventaire = new List<RectTransform>();
-    public List<bool> isSlotInventaireShow = new List<bool>();
-    public List<int> indexItemInventaire = new List<int>();
+    public List<RectTransform> PivotSlotInventaire = new();
+    public List<RectTransform> SlotInventaire = new();
+    public List<bool> isSlotInventaireShow = new();
+    public List<int> indexItemInventaire = new();
 
     [Tooltip("Écart en degrés entre deux cartes.")]
     public float inventorySlotAngle = 7f;
@@ -44,9 +44,9 @@ public class InventoryWheel : MonoBehaviour
     public float popRange;
 
     [Header("Roue équipement")] public WheelScroller equipScroller;
-    public List<RectTransform> PivotSlotEquipement = new List<RectTransform>();
-    public List<RectTransform> SlotEquipement = new List<RectTransform>();
-    public List<bool> isSlotEquipShow = new List<bool>();
+    public List<RectTransform> PivotSlotEquipement = new();
+    public List<RectTransform> SlotEquipement = new();
+    public List<bool> isSlotEquipShow = new();
 
     [Tooltip("Écart en degrés entre deux cartes. Négatif pour inverser l'ordre.")]
     public float equipSlotAngle = 14f;
@@ -58,7 +58,7 @@ public class InventoryWheel : MonoBehaviour
 
     private int EquipSlotCount => Mathf.Min(PivotSlotEquipement.Count, InventoryImageOffset);
 
-    private readonly List<Quaternion> slotBaseLocalRotation = new List<Quaternion>();
+    private readonly List<Quaternion> slotBaseLocalRotation = new();
 
     private bool isSwapping;
 

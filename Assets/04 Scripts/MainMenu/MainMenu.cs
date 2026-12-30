@@ -2,17 +2,22 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameScene = "Game";
     [SerializeField] private float launchGameDelay = 1f;
+    [SerializeField] private float slideTolerance = 0.5f;
     [SerializeField] private FightData tutorialFight;
     [SerializeField] private GameObject setPseudo;
     [SerializeField] private SkillRewardMenu skillRewardMenu;
     [SerializeField] private LevelSelection levelSelection;
     [SerializeField] private TextMeshProUGUI sensitivityText;
+    [SerializeField] private UnityEvent playEvent;
+
+    private Coroutine _startFightCoroutine;
     
     private async void Start()
     {
@@ -36,6 +41,31 @@ public class MainMenu : MonoBehaviour
         }
         
         HandleSkillRewards();
+    }
+
+    public void StartFight()
+    {
+        _startFightCoroutine = StartCoroutine(StartFightCoroutine());
+    }
+
+    public void StartFightInstant()
+    {
+        playEvent.Invoke();
+    }
+
+    public void OnSwipe()
+    {
+        if (_startFightCoroutine != null)
+        {
+            StopCoroutine(_startFightCoroutine);
+        }
+    }
+
+    private IEnumerator StartFightCoroutine()
+    {
+        yield return new WaitForSeconds(slideTolerance);
+        
+        playEvent.Invoke();
     }
 
     private void HandleSkillRewards()
