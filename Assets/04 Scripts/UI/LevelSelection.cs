@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
 using Button = UnityEngine.UI.Button;
 using Image = UnityEngine.UI.Image;
 using Slider = UnityEngine.UI.Slider;
@@ -14,7 +13,7 @@ using Slider = UnityEngine.UI.Slider;
 public class LevelSelection : MonoBehaviour
 {
     public const int LastLevel = 8;
-    
+
     private const int SlotCenter = 0;
     private const int SlotRight = 1;
     private const int SlotLeft = 2;
@@ -39,7 +38,6 @@ public class LevelSelection : MonoBehaviour
     [SerializeField] private Image playButtonImage;
     [SerializeField] private EnemyMatManager matManager;
     [SerializeField] private List<GameObject> flecheLvl = new();
-    [SerializeField] private List<int> difficultyLevels = new();
     [SerializeField] private UnityEvent onSwipe;
 
     public int currentLevel = 0;
@@ -56,7 +54,7 @@ public class LevelSelection : MonoBehaviour
     private Vector2[] slots;
     private Vector2 swipeStart;
     private bool isChanging;
-    private int[] displayedLevels;
+    private bool _isShowingMap;
 
     private static readonly int SlideLeftHash = Animator.StringToHash("Slide_Left");
     private static readonly int SlideRightHash = Animator.StringToHash("Slide_Right");
@@ -66,8 +64,8 @@ public class LevelSelection : MonoBehaviour
     private static readonly int IsComplete = Shader.PropertyToID("_isComplete");
 
     private bool CanChange => !isChanging && rects != null && enemyAnim.Count > 0;
-    private int FloorCount => Mathf.CeilToInt(enemyAnim.Count / (float)LevelsPerFloor);
-    private FightData[] Fights => PlayerState.Instance.gameData.gameFights;
+    private int FloorCount => enemyAnim.Count / LevelsPerFloor;
+    private static FightData[] Fights => PlayerState.Instance.gameData.gameFights;
     private FightData CurrentFight => Fights[currentLevel < Fights.Length ? currentLevel : 0];
     private int FloorSize(int floor) => Mathf.Clamp(enemyAnim.Count - floor * LevelsPerFloor, 1, LevelsPerFloor);
 
@@ -77,13 +75,14 @@ public class LevelSelection : MonoBehaviour
 
     public TextMeshProUGUI pb;
     public TextMeshProUGUI pbRank;
-    
+
     public void SetCanInteract()
     {
         canInteract = true;
     }
 
     public List<int> changed = new();
+
     private void Awake()
     {
         if (enemy.Count < SlotCount || enemyanimator.Count < SlotCount || materials.Count < SlotCount)
@@ -102,8 +101,10 @@ public class LevelSelection : MonoBehaviour
         actualFloor = currentLevel / LevelsPerFloor;
         runtimeMats = materialsToApply.ConvertAll(m => new Material(m)).ToArray();
     }
-    public List<bool> Progression = new ();
-    public List<bool> CompareProgression = new ();
+
+    public List<bool> Progression = new();
+    public List<bool> CompareProgression = new();
+
     private void Start()
     {
         PlayerIdentity.Instance.LoadPb();
@@ -116,14 +117,15 @@ public class LevelSelection : MonoBehaviour
             : "No PB";
         ChangeSpecificLevel(PlayerState.Instance.GetLevel());
         UpdateFleche();
-        
+
         for (int i = 0; i < Fights.Length; i++)
         {
-            Progression.Add(IsBeaten(i)) ;
+            Progression.Add(IsBeaten(i));
         }
+
         changed.Clear();
         changed = PlayerIdentity.Instance.PreNewProgression(Progression);
-        
+
         if (changed.Count > 0)
         {
             StartCoroutine(MapShow());
@@ -145,24 +147,29 @@ public class LevelSelection : MonoBehaviour
     public RectTransform scrollViewToUp;
     public GameObject cantIntercact;
     public AnimBeforeActive InventoryActive;
-    IEnumerator MapShow()
+
+    private IEnumerator MapShow()
     {
-        
-        yield return new WaitForSeconds(1f);
+        if (_isShowingMap) yield break;
+        _isShowingMap = true;
+        canInteract = false;
+
+        yield return new WaitForSecondsRealtime(1f);
         while (Recompence.activeSelf || Inventaire.activeSelf || TransitionGO.activeSelf)
         {
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForSecondsRealtime(0.05f);
         }
 
         for (int i = 0; i < changed.Count; i++)
         {
-            materialsToApply[changed[i]].SetFloat(IsComplete,0f);
+            materialsToApply[changed[i]].SetFloat(IsComplete, 0f);
         }
+
         InventoryActive.OnEnable();
         mapShow.SetActive(true);
         CrossButton.SetActive(false);
         cantIntercact.SetActive(true);
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSecondsRealtime(1f);
         for (int i = 0; i < Progression.Count; i++)
         {
             if (Progression[i])
@@ -171,111 +178,107 @@ public class LevelSelection : MonoBehaviour
                 print(changed.Count);
                 for (int e = 0; e < changed.Count; e++)
                 {
-                    if (changed[e] == i) ischanged=true;
+                    if (changed[e] == i) ischanged = true;
                 }
 
                 if (!ischanged)
                 {
-                    ButonMap[i].color =  ColoUnlock;
-                    mapProgressionSlider[i].value = 1f;
+                    ButonMap[i].color = ColoUnlock;
+                    SetSlider(i, 1f);
                 }
             }
         }
-        yield return new WaitForSeconds(0.2f);
+
+        yield return new WaitForSecondsRealtime(0.2f);
         for (int i = 0; i < changed.Count; i++)
         {
-            
-                if (changed[i] == 0) MapSlider.value = 0;
-                else
+            if (changed[i] == 0) MapSlider.value = 0;
+            else
+            {
+                float timer = 0f;
+                float basePosition = scrollViewToUp.anchoredPosition.y;
+                while (timer < 0.2f)
                 {
-                    float timer = 0f;
-                    float basePosition = scrollViewToUp.anchoredPosition.y;
-                    while (timer < 0.2f)
-                    {
-                        timer += Time.deltaTime;
-                        
-                        float t = timer / 0.2f;
-                        t = Mathf.SmoothStep(0f, 1f, t);
-                        float LerpPositionY=Mathf.Lerp(basePosition, 1800 - (((changed[i] / 3)) * 900), t);
-                        scrollViewToUp.anchoredPosition = new Vector2(0, LerpPositionY);
-                        yield return null;
-                        //new Vector3(0, 1800 - (((changed[i] / 3)) * 900), 0);
-                    }
-                }
-                materialsToApply[changed[i]].SetFloat(IsComplete,1f);
-                ButonMap[changed[i]].color =  ColoUnlock;
-                Particle[changed[i]].SetActive(true);
-                if (changed[i] % 3 == 0)
-                {
-                    float timer = 0f;
-                    while (timer < 0.2)
-                    {
-                        timer += Time.deltaTime;
+                    timer += Time.unscaledDeltaTime;
 
-                        float t = timer / 0.2f;
-                        t = Mathf.SmoothStep(0f, 1f, t);
-                        mapProgressionSlider[changed[i]].value = Mathf.Lerp(0, 1, t);
-                        mapProgressionSlider[changed[i]+1].value = Mathf.Lerp(0, 1, t);
-                        t += Time.deltaTime;
-                        yield return null;
-                    }
+                    float t = timer / 0.2f;
+                    t = Mathf.SmoothStep(0f, 1f, t);
+                    float LerpPositionY = Mathf.Lerp(basePosition, 1800 - ((changed[i] / 3) * 900), t);
+                    scrollViewToUp.anchoredPosition = new Vector2(0, LerpPositionY);
+                    yield return null;
+                    //new Vector3(0, 1800 - (((changed[i] / 3)) * 900), 0);
                 }
-                else if (i % 3 == 1)
-                {
-                    float timer = 0f;
-                    while (timer < 0.2)
-                    {
-                        timer += Time.deltaTime;
+            }
 
-                        float t = timer / 0.2f;
-                        t = Mathf.SmoothStep(0f, 1f, t);
-                        mapProgressionSlider[changed[i]+1].value = Mathf.Lerp(0, 1, t);
-                        t += Time.deltaTime;
-                        yield return null;
-                    }
+            materialsToApply[changed[i]].SetFloat(IsComplete, 1f);
+            ButonMap[changed[i]].color = ColoUnlock;
+            Particle[changed[i]].SetActive(true);
+            if (changed[i] % 3 == 0)
+            {
+                float timer = 0f;
+                while (timer < 0.2)
+                {
+                    timer += Time.unscaledDeltaTime;
+
+                    float t = timer / 0.2f;
+                    t = Mathf.SmoothStep(0f, 1f, t);
+                    SetSlider(changed[i], Mathf.Lerp(0, 1, t));
+                    SetSlider(changed[i] + 1, Mathf.Lerp(0, 1, t));
+                    yield return null;
                 }
-                yield return new WaitForSeconds(0.5f);
-                
-            
+            }
+            else if (changed[i] % 3 == 1)
+            {
+                float timer = 0f;
+                while (timer < 0.2)
+                {
+                    timer += Time.unscaledDeltaTime;
+
+                    float t = timer / 0.2f;
+                    t = Mathf.SmoothStep(0f, 1f, t);
+                    SetSlider(changed[i] + 1, Mathf.Lerp(0, 1, t));
+                    yield return null;
+                }
+            }
+
+            yield return new WaitForSecondsRealtime(0.5f);
         }
-
         
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
         foreach (GameObject e in Particle)
         {
             e.SetActive(false);
         }
+
         cantIntercact.SetActive(false);
         CrossButton.SetActive(true);
         mapshowA.StartWaitForAnim(false);
         yield return null;
+        canInteract = true;
+        _isShowingMap = false;
+        changed.Clear();
+    }
+    
+    private void SetSlider(int index, float value)
+    {
+        if (index >= 0 && index < mapProgressionSlider.Count)
+            mapProgressionSlider[index].value = value;
     }
 
     public void StartUpdatemap()
     {
         StartCoroutine(UpdateMapProgression());
     }
-    
+
     IEnumerator UpdateMapProgression()
     {
         mapshowA.StartWaitForAnim(true);
         for (int i = 0; i < Progression.Count; i++)
         {
-            if (Progression[i])
+            if (Progression[i] && !changed.Contains(i))
             {
-                bool ischanged = false;
-                foreach (int e in changed)
-                {
-                    
-                    if (changed[e] == i) ischanged=true;
-                    
-                }
-
-                if (!ischanged)
-                {
-                    ButonMap[i].color =  ColoUnlock;
-                    if (i!=8) mapProgressionSlider[i].value = 1f;
-                }
+                ButonMap[i].color = ColoUnlock;
+                if (i < mapProgressionSlider.Count) SetSlider(i, 1f);
             }
         }
 
@@ -284,37 +287,41 @@ public class LevelSelection : MonoBehaviour
 
     void UpdateFleche()
     {
-        if (currentLevel  % 3 == 0 ) flecheLvl[0].SetActive(false);
+        if (currentLevel % 3 == 0) flecheLvl[0].SetActive(false);
         else
         {
             flecheLvl[0].SetActive(true);
             if (IsUnlocked(currentLevel - 1)) flecheLvl[0].GetComponent<Image>().color = Boutonflechecolo;
             else flecheLvl[0].GetComponent<Image>().color = Boutonflechecolobase;
         }
-        if (currentLevel  % 3 == 2 ) flecheLvl[1].SetActive(false);
+
+        if (currentLevel % 3 == 2) flecheLvl[1].SetActive(false);
         else
         {
             flecheLvl[1].SetActive(true);
             if (IsUnlocked(currentLevel + 1)) flecheLvl[1].GetComponent<Image>().color = Boutonflechecolo;
             else flecheLvl[1].GetComponent<Image>().color = Boutonflechecolobase;
-            
         }
-        if(currentLevel/3==0)flecheLvl[2].SetActive(false);
+
+        if (currentLevel / 3 == 0) flecheLvl[2].SetActive(false);
         else
         {
             flecheLvl[2].SetActive(true);
             if (currentLevel / 3 - 1 >= 0)
 
             {
-                flecheLvl[2].GetComponent<Image>().color = IsUnlocked((currentLevel/3-1)*3) ? Boutonflechecolo : Boutonflechecolobase;
+                flecheLvl[2].GetComponent<Image>().color =
+                    IsUnlocked((currentLevel / 3 - 1) * 3) ? Boutonflechecolo : Boutonflechecolobase;
             }
         }
-        if(currentLevel/3==2)flecheLvl[3].SetActive(false);
+
+        if (currentLevel / 3 == 2) flecheLvl[3].SetActive(false);
         else
         {
             flecheLvl[3].SetActive(true);
 
-            flecheLvl[3].GetComponent<Image>().color = IsUnlocked((currentLevel/3+1)*3) ? Boutonflechecolo : Boutonflechecolobase;
+            flecheLvl[3].GetComponent<Image>().color =
+                IsUnlocked((currentLevel / 3 + 1) * 3) ? Boutonflechecolo : Boutonflechecolobase;
         }
     }
 
@@ -322,13 +329,13 @@ public class LevelSelection : MonoBehaviour
     {
         if (runtimeMats == null) return;
         foreach (var m in runtimeMats)
-            if (m != null) Destroy(m);
+            if (m != null)
+                Destroy(m);
     }
 
     private void Update()
     {
-        if (!canInteract)return;
-        if (isOpen || Touchscreen.current == null)
+        if (!canInteract || isOpen || Touchscreen.current == null)
             return;
 
         var touch = Touchscreen.current.primaryTouch;
@@ -367,6 +374,7 @@ public class LevelSelection : MonoBehaviour
         BG.transform.position = BgPosition(actualFloor);
         ShowLeaderboard(currentLevel % LevelsPerFloor);
         Refresh();
+        UpdateFleche();
         PlayerState.Instance.SetLevel(lvl);
     }
 
@@ -381,9 +389,9 @@ public class LevelSelection : MonoBehaviour
 
         bool forward = dir > 0;
         int first = actualFloor * LevelsPerFloor;
-        
-        if (currentLevel  % size == 0 && dir == -1) return;
-        if (currentLevel  % size == 2 && dir == 1) return;
+
+        if (currentLevel % size == 0 && dir == -1) return;
+        if (currentLevel % size == 2 && dir == 1) return;
 
         previousLevel = currentLevel;
         currentLevel = first + (currentLevel - first + (forward ? 1 : size - 1)) % size;
@@ -419,7 +427,7 @@ public class LevelSelection : MonoBehaviour
         int from = next ? SlotPrevFloor : SlotNextFloor;
         SoundManager.Instance.PlaySound("Swipe");
         StartCoroutine(Transition(exit, exit, from));
-       UpdateFleche();
+        UpdateFleche();
         PlayerState.Instance.SetLevel(currentLevel);
     }
 
@@ -455,7 +463,9 @@ public class LevelSelection : MonoBehaviour
         Refresh();
         isChanging = false;
     }
+
     public List<Sprite> difficultySprite = new List<Sprite>();
+
     public void Refresh()
     {
         for (int i = 0; i < SlotCount; i++)
@@ -465,8 +475,12 @@ public class LevelSelection : MonoBehaviour
 
         if (currentLevel < PlayerIdentity.Instance.pb.Count)
         {
-            pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999  ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff") : "No PB";
-            pbRank.text =  PlayerIdentity.Instance.rank[currentLevel]>0?PlayerIdentity.Instance.rank[currentLevel].ToString(): "   ";
+            pb.text = PlayerIdentity.Instance.pb[currentLevel] < 999999
+                ? TimeSpan.FromSeconds(PlayerIdentity.Instance.pb[currentLevel]).ToString(@"mm\:ss\.ff")
+                : "No PB";
+            pbRank.text = PlayerIdentity.Instance.rank[currentLevel] > 0
+                ? PlayerIdentity.Instance.rank[currentLevel].ToString()
+                : "   ";
         }
 
         int y = 0;
@@ -475,19 +489,22 @@ public class LevelSelection : MonoBehaviour
             if (y < CurrentFight.Difficulty)
             {
                 e.sprite = difficultySprite[0];
-            } 
-            else 
+            }
+            else
             {
                 e.sprite = difficultySprite[1];
             }
 
             y++;
         }
+
         ennemyName.text = CurrentFight.title;
-        playButton.interactable = IsUnlocked(currentLevel);
+
+        playButton.interactable = IsUnlocked(currentLevel);;
         playButtonImage.color = CurrentFight.FirstColor;
         PlayerState.Instance.SetAccentColor(CurrentFight.FirstColor);
     }
+
     private int[] SlotLevels()
     {
         int first = actualFloor * LevelsPerFloor;
@@ -517,6 +534,7 @@ public class LevelSelection : MonoBehaviour
         anims[SlotCenter].SetBool(Unlocked, IsUnlocked(currentLevel));
         anims[SlotCenter].SetBool(Beaten, IsBeaten(currentLevel));
     }
+
     private void UpdateMaterials()
     {
         int count = Mathf.Min(materialsToApply.Count, Fights.Length);
@@ -527,25 +545,22 @@ public class LevelSelection : MonoBehaviour
                 materialsToApply[i].SetFloat(IsLocked, data.unlocked ? 0f : 1f);
                 matManager.Init(Fights[i].enemy.material, data.beaten, false);
                 materialsToApply[i].SetFloat(IsComplete, data.beaten ? 1f : 0f);
-                
-                int[] levels = SlotLevels();
-                displayedLevels = levels;
             }
         }
     }
-   /* private void LateUpdate()
-    {
-        if (displayedLevels == null) return;
+    /* private void LateUpdate()
+     {
+         if (displayedLevels == null) return;
 
-        for (int i = 0; i < SlotCount; i++)
-        {
-            int level = displayedLevels[i];
-            if (level < 0 || level >= runtimeMats.Length) continue;
+         for (int i = 0; i < SlotCount; i++)
+         {
+             int level = displayedLevels[i];
+             if (level < 0 || level >= runtimeMats.Length) continue;
 
-            if (materials[i].material != materialsToApply[level])
-                materials[i].material = materialsToApply[level];
-        }
-    }*/
+             if (materials[i].material != materialsToApply[level])
+                 materials[i].material = materialsToApply[level];
+         }
+     }*/
 
     private void SetMaterial(Image img, int level)
     {
@@ -554,7 +569,7 @@ public class LevelSelection : MonoBehaviour
 
         img.material = materialsToApply[level];
     }
-    
+
     private void SetController(Animator anim, int level)
     {
         if (level < 0 || level >= enemyAnim.Count || anim.runtimeAnimatorController == enemyAnim[level])
@@ -569,6 +584,7 @@ public class LevelSelection : MonoBehaviour
             anim.Update(0f);
         }
     }
+
     private void ShowLeaderboard(int index, bool refresh = true)
     {
         if (LeaderBoard.Count < LevelsPerFloor * 2)
@@ -585,14 +601,14 @@ public class LevelSelection : MonoBehaviour
         }
     }
 
-    private bool IsUnlocked(int level)
+    public static bool IsUnlocked(int level)
     {
         return level >= 0 && level < Fights.Length &&
                PlayerState.Instance.Fights.TryGetValue(Fights[level], out SaveData.FightSaveData d) &&
                d.unlocked;
     }
 
-    private bool IsBeaten(int level)
+    private static bool IsBeaten(int level)
     {
         return level >= 0 && level < Fights.Length &&
                PlayerState.Instance.Fights.TryGetValue(Fights[level], out SaveData.FightSaveData d) &&
@@ -605,11 +621,12 @@ public class LevelSelection : MonoBehaviour
         SoundManager.Instance.PlaySound("Combat");
         FightDataTransfer.Instance.SetData(CurrentFight);
     }
+
     public void PlayHitSound()
     {
         SoundManager.Instance.PlaySound("Hit");
     }
-    
+
     private void OnApplicationQuit()
     {
 #if UNITY_EDITOR

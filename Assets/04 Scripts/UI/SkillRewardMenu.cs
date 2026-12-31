@@ -26,6 +26,7 @@ public class SkillRewardMenu : MonoBehaviour
     [SerializeField] private float[] commonTimeSkips;
     [SerializeField] private float[] rareTimeSkips;
     [SerializeField] private float[] legendaryTimeSkips;
+    [SerializeField] private LevelSelection levelSelection;
 
     private SkillData _data;
 
@@ -62,6 +63,7 @@ public class SkillRewardMenu : MonoBehaviour
 
     public void Open()
     {
+        levelSelection.canInteract = false;
         gameObject.SetActive(true);
         equipButton.gameObject.SetActive(false);
         closeButton.gameObject.SetActive(false);
@@ -111,6 +113,7 @@ public class SkillRewardMenu : MonoBehaviour
 
     public void Close()
     {
+        levelSelection.canInteract = true;
         gameObject.SetActive(false);
     }
 

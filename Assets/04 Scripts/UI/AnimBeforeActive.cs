@@ -17,7 +17,7 @@ public class AnimBeforeActive : MonoBehaviour
     [SerializeField] private Color32 inventoryButtonColorUnlock;
     private static List<SkillData> ObtainedSkills;
     private static List<SkillData> EquippedSkills;
-    public InventoryWheel inventoryWheel;
+
     public void StartWaitForAnim(bool forOpen)
     {
         StartCoroutine(WaitForAnim(forOpen));
@@ -43,7 +43,6 @@ public class AnimBeforeActive : MonoBehaviour
 
     public IEnumerator WaitForAnim(bool forOpen)
     {
-        
         if (!forOpen)
         {
             

@@ -51,6 +51,8 @@ public class MainMenu : MonoBehaviour
 
     public void StartFight()
     {
+        if (!LevelSelection.IsUnlocked(levelSelection.currentLevel)) return;
+        
         _startFightCoroutine = StartCoroutine(StartFightCoroutine());
     }
 

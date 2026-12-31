@@ -67,6 +67,7 @@ MonoBehaviour:
       m_RotationOrder: 4
     attackSlowdownOutDuration: 0.2
   vibrations:
+    logVibrations: 0
     playerAttack:
       milliseconds: 90
       strength: 0.5
@@ -77,11 +78,11 @@ MonoBehaviour:
       milliseconds: 100
       strength: 1
     fillLevelsReached:
-    - milliseconds: 60
-      strength: 0.5
-    - milliseconds: 60
-      strength: 0.5
-    - milliseconds: 60
+    - milliseconds: 40
+      strength: 0.4
+    - milliseconds: 40
+      strength: 0.4
+    - milliseconds: 40
       strength: 0.5
   gameFights:
   - {fileID: 11400000, guid: 1e1fcf67c04cf9e48b8520e3838097fd, type: 2}
