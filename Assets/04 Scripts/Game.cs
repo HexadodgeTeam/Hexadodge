@@ -4,9 +4,9 @@ using UnityEngine;
 public class Game : MonoBehaviour
 {
     private static readonly int Attack = Animator.StringToHash("Attack");
-    
-    private const int MaxFrameRate = 60;
-    
+
+    public const int MaxFrameRate = 60;
+
     public static Game Instance { get; private set; }
     
     public static float TimeScale { private get; set; }

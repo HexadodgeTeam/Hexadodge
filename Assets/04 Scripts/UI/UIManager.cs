@@ -50,6 +50,7 @@ public class UIManager : MonoBehaviour
     private float _noAttackTimer = -1f;
     public float _timer = 0f;
     private bool _isTimerRunning = false;
+    private bool _isSwitchingToMainMenu;
     
     [Header("Events")]
     [SerializeField] private UnityEvent onWin;
@@ -143,15 +144,24 @@ public class UIManager : MonoBehaviour
 
     public void SwitchToMainMenu()
     {
-        StartCoroutine(SwitchAfterDelay(1f));
+        if (_isSwitchingToMainMenu) return;
+        _isSwitchingToMainMenu = true;
+
+        StartCoroutine(SwitchToMainMenuAfterDelay(1f));
     }
 
-    IEnumerator SwitchAfterDelay(float delay)
+    private IEnumerator SwitchToMainMenuAfterDelay(float delay)
     {
+        AsyncOperation load = SceneManager.LoadSceneAsync(mainMenuScene);
+
+        if (load == null) yield break;
+        
+        load.allowSceneActivation = false;
+
         yield return new WaitForSecondsRealtime(delay);
 
         Game.Instance.ResetTime();
-        SceneManager.LoadScene(mainMenuScene);
+        load.allowSceneActivation = true; // Load main menu whenever ready.
     }
     
     public void SetThresholdIndicators(float[] fractions, float[] offsets)

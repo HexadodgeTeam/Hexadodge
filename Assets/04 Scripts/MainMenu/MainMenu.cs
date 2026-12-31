@@ -18,7 +18,13 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private UnityEvent playEvent;
 
     private Coroutine _startFightCoroutine;
-    
+
+    private void Awake()
+    {
+        QualitySettings.vSyncCount = -1;
+        Application.targetFrameRate = Game.MaxFrameRate;
+    }
+
     private async void Start()
     {
         try
