@@ -2,18 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using NUnit.Framework;
-using UnityEditor;
 using UnityEngine;
 
 public class SubmitRunFonction : MonoBehaviour
 {
    [SerializeField] private UIManager forTimer;
    [SerializeField] private Fight forData;
-   [SerializeField] private List<int> item = new List<int>();
+   [SerializeField] private List<int> item = new();
    [SerializeField] private PlayerHealth forLife;
-   private List<int> pallierList = new List<int>();
-   private List<float> pallierTimer = new List<float>();
+   private List<int> pallierList = new();
+   private List<float> pallierTimer = new();
    private float timerA;
    private float timerB;
    private float lastPallierTime;
@@ -26,64 +24,81 @@ public class SubmitRunFonction : MonoBehaviour
 
    public void subRun()
    {
-      float timer = forTimer._timer;
-      for (int i = 0; i < 5; i++)
+      try
       {
-         if (PlayerState.Instance.EquippedSkills.Count > i)
+         // Don't register runs with cheat items equipped.
+         foreach (SkillData skill in PlayerState.Instance.EquippedSkills)
          {
-            item[i] = PlayerState.Instance.EquippedSkills[i].ID;
+            if (skill.isCheatItem)
+            {
+               Debug.Log("Run wasn't submitted because of cheat item.");
+               return;
+            }
          }
-         else
+         
+         float timer = forTimer._timer;
+         for (int i = 0; i < 5; i++)
          {
-            item[i] = -1;
+            if (PlayerState.Instance.EquippedSkills.Count > i)
+            {
+               item[i] = PlayerState.GetSkillId(PlayerState.Instance.EquippedSkills[i]);
+            }
+            else
+            {
+               item[i] = -1;
+            }
          }
-      }
       
-      string Lvl = forData.data.title;
-      string pallierSkillTime = BuildPallierString();
-      int restLife = forLife._health;
-      int x = -1;
-      switch (Lvl)
-      {
-         case "1-1" :
-            x = 0;
-            break;
-         case "1-2" :
-            x = 1;
-            break;
-         case "1-3" :
-            x = 2;
-            break;
-         case "2-1" :
-            x = 3;
-            break;
-         case "2-2" :
-            x = 4;
-            break;
-         case "2-3" :
-            x = 5;
-            break;
-         case "3-1" :
-            x = 6;
-            break;
-         case "3-2" :
-            x = 7;
-            break;
-         case "3-3" :
-            x = 8;
-            break;
-      }
-
-      if (x >= 0)
-      {
-         if (PlayerIdentity.Instance)
+         string Lvl = forData.data.title;
+         string pallierSkillTime = BuildPallierString();
+         int restLife = forLife._health;
+         int x = -1;
+         switch (Lvl)
          {
-            PlayerIdentity.Instance.SetPb(x, timer);
-            _ = PlayerIdentity.Instance.GetBestPosition(Lvl);
-            print("pb checked");
+            case "1-1" :
+               x = 0;
+               break;
+            case "1-2" :
+               x = 1;
+               break;
+            case "1-3" :
+               x = 2;
+               break;
+            case "2-1" :
+               x = 3;
+               break;
+            case "2-2" :
+               x = 4;
+               break;
+            case "2-3" :
+               x = 5;
+               break;
+            case "3-1" :
+               x = 6;
+               break;
+            case "3-2" :
+               x = 7;
+               break;
+            case "3-3" :
+               x = 8;
+               break;
          }
+
+         if (x >= 0)
+         {
+            if (PlayerIdentity.Instance)
+            {
+               PlayerIdentity.Instance.SetPb(x, timer);
+               _ = PlayerIdentity.Instance.GetBestPosition(Lvl);
+            }
+         }
+         _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
       }
-      _ = LevelLeaderboard.SubmitRun(Lvl, timer,item,pallierSkillTime,restLife);
+      catch (Exception e)
+      {
+         Debug.LogError(e);
+         throw;
+      }
    }
    private string BuildPallierString()
    {

@@ -90,13 +90,13 @@ public class PlayerState : MonoBehaviour
         };
 
         foreach (SkillData skill in ObtainedSkills)
-            saveData.obtainedSkillIds.Add(skill.ID);
+            saveData.obtainedSkillIds.Add(gameData.GetSkillID(skill));
         
         foreach (SkillData skill in EquippedSkills) 
-            saveData.equippedSkillIds.Add(skill.ID);
+            saveData.equippedSkillIds.Add(gameData.GetSkillID(skill));
         
         foreach (SkillData skill in UpcomingSkills)
-            saveData.upcomingSkillIds.Add(skill.ID);
+            saveData.upcomingSkillIds.Add(gameData.GetSkillID(skill));
         
         foreach ((_, SaveData.FightSaveData fightSaveData) in Fights)
             saveData.fights.Add(fightSaveData);
@@ -138,7 +138,7 @@ public class PlayerState : MonoBehaviour
     {
         if (!PlayerPrefs.HasKey(Level))
         {
-            PlayerPrefs.SetInt(Level, 0);
+            SetLevel(0);
         }
 
         return PlayerPrefs.GetInt(Level);
@@ -171,5 +171,10 @@ public class PlayerState : MonoBehaviour
     {
         PlayerSensitivity = sensitivity;
         PlayerPrefs.SetFloat("Sensitivity", sensitivity);
+    }
+
+    public static int GetSkillId(SkillData skill)
+    {
+        return Instance.gameData.GetSkillID(skill);
     }
 }

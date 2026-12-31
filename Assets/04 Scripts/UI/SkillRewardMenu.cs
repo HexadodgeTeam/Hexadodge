@@ -75,7 +75,7 @@ public class SkillRewardMenu : MonoBehaviour
         {
             Rarity.Rare => "Rare",
             Rarity.Legendary => "Legendary",
-            _ => "Common"
+            _ => "Commun"
         });
         SetSkillVisibility(true);
         PlayerState.Instance.ObtainedSkills.Add(PlayerState.Instance.UpcomingSkills[0]);

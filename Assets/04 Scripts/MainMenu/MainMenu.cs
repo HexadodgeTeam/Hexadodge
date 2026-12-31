@@ -104,11 +104,6 @@ public class MainMenu : MonoBehaviour
         PlayerState.Instance.ResetData();
     }
     
-    public void SetControlType(int value)
-    {
-        PlayerPrefs.SetInt("ControlType", value);
-    }
-    
     public void UpdateSensitivity(float value)
     {
         PlayerPrefs.SetFloat("Sensitivity", value);

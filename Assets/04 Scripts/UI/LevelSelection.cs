@@ -13,6 +13,8 @@ using Slider = UnityEngine.UI.Slider;
 
 public class LevelSelection : MonoBehaviour
 {
+    public const int LastLevel = 8;
+    
     private const int SlotCenter = 0;
     private const int SlotRight = 1;
     private const int SlotLeft = 2;

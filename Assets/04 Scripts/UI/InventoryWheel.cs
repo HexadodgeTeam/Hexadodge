@@ -255,7 +255,7 @@ public class InventoryWheel : MonoBehaviour
 
     private void InsertInInventoryById(SkillData skill)
     {
-        int insertAt = Mathf.Clamp(skill.ID, 0, ObtainedSkills.Count);
+        int insertAt = Mathf.Clamp(PlayerState.GetSkillId(skill), 0, ObtainedSkills.Count);
         ObtainedSkills.Insert(insertAt, skill);
     }
 

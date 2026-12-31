@@ -19,15 +19,17 @@ public class GameData : ScriptableObject
 
     public SkillData GetSkillByID(int id)
     {
-        foreach (SkillData s in gameSkills)
+        return gameSkills[id];
+    }
+
+    public int GetSkillID(SkillData skill)
+    {
+        for (var id = 0; id < gameSkills.Length; id++)
         {
-            if (s.ID == id)
-            {
-                return s;
-            }
+            if (skill == gameSkills[id]) return id;
         }
 
-        return null;
+        throw new IndexOutOfRangeException("Skill is not found in game skills. Please update game data.");
     }
 
     public FightData GetFightByID(int id)

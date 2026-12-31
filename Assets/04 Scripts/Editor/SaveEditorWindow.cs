@@ -93,7 +93,7 @@ public class SaveEditorWindow : EditorWindow
  
         foreach (int id in ids)
         {
-            SkillData skill = gameData.gameSkills.FirstOrDefault(s => s != null && s.ID == id);
+            SkillData skill = gameData.gameSkills.FirstOrDefault(s => s != null && gameData.GetSkillID(s) == id);
  
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -115,7 +115,7 @@ public class SaveEditorWindow : EditorWindow
  
     private void AddSkills(Func<SaveData, List<int>> getList)
     {
-        List<int> ids = skillsToAdd.Where(s => s != null).Select(s => s.ID).ToList();
+        List<int> ids = skillsToAdd.Where(s => s != null).Select(s => gameData.GetSkillID(s)).ToList();
         skillsToAdd.Clear();
         Write(SaveSystem.Load(), d =>
         {
@@ -156,7 +156,7 @@ public class SaveEditorWindow : EditorWindow
         Write(new SaveData
         {
             freshSave = false,
-            obtainedSkillIds = gameData.gameSkills.Select(s => s.ID).ToList(),
+            obtainedSkillIds = gameData.gameSkills.Select(s => gameData.GetSkillID(s)).ToList(),
             fights = gameData.gameFights
                 .Select(_ => new SaveData.FightSaveData { unlocked = true })
                 .ToList()
@@ -190,7 +190,7 @@ public class SaveEditorWindow : EditorWindow
     {
         if (!data.freshSave) return;
  
-        data.obtainedSkillIds = gameData.startSkills.Select(s => s.ID).ToList();
+        data.obtainedSkillIds = gameData.startSkills.Select(s => gameData.GetSkillID(s)).ToList();
  
         if (data.fights.Count == 0)
         {

@@ -75,14 +75,22 @@ public class Fight : AbstractFight
         player.TriggerAnim(Victory);
         UIManager.Instance.OnFightEnd();
         
-        if (data.nextFight)
+        if (data.nextFight) // Won not-final fight.
         {
             LevelLeaderboard.OnLevelStart(data.nextFight.title);
             StartCoroutine(SetFightCoroutine());
         }
-        else
+        else // Won whole fight series.
         {
             onWin.Invoke();
+            
+            // Set selected level to next series.
+            int lvl = PlayerState.Instance.GetLevel();
+            if (lvl != LevelSelection.LastLevel)
+            {
+                PlayerState.Instance.SetLevel(lvl + 1);
+            }
+            
             UIManager.Instance.SetRewards(PlayerState.Instance.UpcomingSkills);
             UIManager.Instance.WinSeries();
         }

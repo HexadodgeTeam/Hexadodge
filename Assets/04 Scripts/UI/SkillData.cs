@@ -1,18 +1,17 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "S_Name", menuName = "Scriptable Objects/Skills/Skill")]
 public class SkillData : ScriptableObject
 {
-    [Tooltip("Id de la compétence. Doit être unique, et correspondre à son emplacement dans la GameData.")]
-    public int ID;
-
     public string Name;
     [TextArea] public string Description;
     public Sprite Icon;
     public string lore;
     public Rarity rarity;
     public ConditionOnlyVisual conditionOnlyVisual;
+    
+    [Tooltip("Si true, tout combat fait avec cet item ne sera pas enregistré dans les scoreboards.")]
+    public bool isCheatItem;
 
     [Tooltip("Palier de la compétence (commence à 1 pour le premier palier).\n" +
              "Si 0, est actif en continu.")]

@@ -119,7 +119,6 @@ public class PlayerIdentity : MonoBehaviour
     public async Task<int?> GetBestPosition(string leaderboard)
     {
         await Init();
-
        
         var res = await Talo.Leaderboards.GetEntries(leaderboard, new GetEntriesOptions
         {
@@ -161,8 +160,7 @@ public class PlayerIdentity : MonoBehaviour
                 x = 8;
                 break;
         }
-
-
+        
         if (mine != null) SetRank(x, mine.position+1);
         return mine?.position;
     }
