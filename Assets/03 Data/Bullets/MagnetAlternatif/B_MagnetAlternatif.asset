@@ -35,7 +35,7 @@ MonoBehaviour:
     intangibleStart: 0.1
     intangibleEnd: 0.1
     impactType: 1
-    destroyOnImpact: 1
+    destroyOnImpact: 0
     paintExplosion: 0
     paintExplosionRadius: 0
     impactPower:
@@ -113,7 +113,7 @@ MonoBehaviour:
             m_PostInfinity: 2
             m_RotationOrder: 4
           m_ConstantMin: 0
-          m_ConstantMax: 360
+          m_ConstantMax: 300
       targetOffset:
         x:
           curve:
@@ -174,10 +174,11 @@ MonoBehaviour:
     emitters:
     - {fileID: 11400000, guid: 09157e6d9571b494bbba00d4e2f0ec10, type: 2}
     - {fileID: 11400000, guid: 68d523f8b62a220438382fa8500d48d0, type: 2}
+    - {fileID: 11400000, guid: 18c384bf0fa5e504696956ea0ce00354, type: 2}
     collider:
       shape: 1
       rectangleSize: {x: 1, y: 1}
-      circleRadius: 0.7
+      circleRadius: 0.5
       isWall: 0
   animation:
     period:
@@ -198,7 +199,7 @@ MonoBehaviour:
           m_RotationOrder: 4
         m_ConstantMin: 0
         m_ConstantMax: 0
-    sprite: {fileID: 4813676892495347629, guid: 49f906be25db25147bef34b0a0161aaa, type: 3}
+    sprite: {fileID: 1232015069, guid: 90016c8af43037f4cb92dc6e81a44eec, type: 3}
     enableSpriteOverLifetime: 0
     spriteOverLifetime: []
     spriteOverLifetimeCurve:
@@ -262,11 +263,11 @@ MonoBehaviour:
         key6: {r: 1, g: 0, b: 0, a: 0}
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
-        ctime1: 39321
-        ctime2: 44140
-        ctime3: 48380
-        ctime4: 53970
-        ctime5: 59753
+        ctime1: 55714
+        ctime2: 58547
+        ctime3: 60672
+        ctime4: 62419
+        ctime5: 64024
         ctime6: 65535
         ctime7: 0
         atime0: 0
